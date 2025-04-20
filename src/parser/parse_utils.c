@@ -1,0 +1,23 @@
+# include "../../includes/cub3d.h"
+
+char	*skip_spaces(char *line)
+{
+	while (*line == ' ')
+		line++;
+	return (line);
+}
+
+bool	is_empty_line(const char *line)
+{
+	return (line && (line[0] == '\n' || line[0] == '\0'));
+}
+
+void	free_split(char **arr)
+{
+	int	i;
+
+	i = 0;
+	while (arr[i])
+		free(arr[i++]);
+	free(arr);
+}

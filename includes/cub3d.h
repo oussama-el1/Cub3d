@@ -1,0 +1,60 @@
+# ifndef CUB3D_H
+# define CUB3D_H
+
+# include "../gnl/get_next_line.h"
+# include "../libft/libft.h"
+# include <stdbool.h>
+# include <fcntl.h>
+# include <stdio.h>
+# include <errno.h>
+# include <string.h>
+
+typedef struct s_color {
+	int	r;
+	int	g;
+	int	b;
+} t_color;
+
+typedef struct s_config {
+	char	*n_texture;
+	char	*s_texture;
+	char	*w_texture;
+	char	*e_texture;
+	t_color	floor_color;
+	t_color	ceiling_color;
+	int		config_count;
+} t_config;
+
+typedef struct s_map {
+	char	**lines;
+	int		width;
+	int		height;
+	int		p_x;
+	int		p_y;
+	char	p_dir;
+} t_map;
+
+typedef struct s_game {
+	t_map		map;
+	t_config	config;
+} t_game;
+
+
+char	*skip_spaces(char *line);
+bool	is_empty_line(const char *line);
+void	free_split(char **arr);
+
+int	parse_cub_file(const char *filepath, t_game *game);
+
+bool	parse_config_line(char *line, t_config *config);
+bool	parse_texture(char *line, char **texture_path);
+bool	parse_color(char *line, t_color *color);
+bool	is_config_line(const char *line);
+
+bool	start_map_parsing(char *line);
+bool	parse_map_lines(int fd, char *first_line, t_map *map);
+bool	add_map_line(t_map *map, char *line);
+
+
+
+# endif

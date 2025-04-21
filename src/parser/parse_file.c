@@ -61,8 +61,11 @@ int	parse_cub_file(const char *filepath, t_game *game)
 		{
 			if (game->config.config_count == 6)
 				return (parse_map_lines_helper(game, line, fd));
-			else if (is_config_line(line) && !parse_config_line_helper(game, line, fd))
-				return (0);
+			else if (is_config_line(line))
+			{
+				if (parse_config_line_helper(game, line, fd))
+					return (0);
+			}
 			else
 				invalid_line(line, fd);
 		}

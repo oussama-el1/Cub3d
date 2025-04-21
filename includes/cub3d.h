@@ -44,17 +44,16 @@ char	*skip_spaces(char *line);
 bool	is_empty_line(const char *line);
 void	free_split(char **arr);
 
-int	parse_cub_file(const char *filepath, t_game *game);
+int		parse_cub_file(const char *filepath, t_game *game);
 
 bool	parse_config_line(char *line, t_config *config);
+bool	is_config_line(const char *line);
+
 bool	parse_texture(char **splitted, char **texture_path);
 bool	parse_color(char **splitted, t_color *color);
-bool	is_config_line(const char *line);
 
 bool	start_map_parsing(char *line);
 bool	parse_map_lines(int fd, char *first_line, t_map *map);
 bool	add_map_line(t_map *map, char *line);
-
-
 
 # endif

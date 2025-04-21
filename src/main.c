@@ -1,6 +1,6 @@
 # include "../includes/cub3d.h"
 
-bool	validate_file_ext(const char *filename)
+bool	validate_file_ext(char *filename)
 {
 	int	len;
 

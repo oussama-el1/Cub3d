@@ -1,0 +1,47 @@
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+NAME = cub3d
+SRC = src/parser/parse_config.c \
+	  src/parser/parse_file.c \
+	  src/parser/parse_map.c \
+	  src/parser/parse_utils.c \
+	  src/parser/validate_map.c \
+	  src/main.c	  
+
+OBJ = $(SRC:.c=.o)
+HEADER = includes/cub3d.h
+
+GNL_SRCS = gnl/get_next_line.c gnl/get_next_line_utils.c
+GNL_OBJS = $(GNL_SRCS:.c=.o)
+GNL_HEADER = gnl/get_next_line.h
+
+LIBFT = libft/libft.a
+
+all: $(NAME)
+
+bonus: all
+
+$(NAME): $(OBJ) $(GNL_OBJS) $(LIBFT)
+	$(CC) $(OBJ) $(GNL_OBJS) -Llibft -lft -o $(NAME)
+
+$(LIBFT):
+	make -C libft bonus
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ): %.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(GNL_OBJS): %.o: %.c $(GNL_HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	make -C libft clean
+	rm -f $(OBJ) $(GNL_OBJS)
+
+fclean: clean
+	make -C libft fclean
+	rm -f $(NAME)
+
+re: fclean all

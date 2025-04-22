@@ -43,6 +43,8 @@ typedef struct s_game {
 char	*skip_spaces(char *line);
 bool	is_empty_line(const char *line);
 void	free_split(char **arr);
+int		ft_size(char **arr);
+void	remove_newline(char **line);
 
 int		parse_cub_file(const char *filepath, t_game *game);
 

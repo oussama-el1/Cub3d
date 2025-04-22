@@ -34,9 +34,10 @@ bool	find_player(t_map *map)
 	return (found);
 }
 
-bool	is_map_closed(t_map *map)
-{
-}
+// bool	is_map_closed(t_map *map)
+// {
+
+// }
 
 bool	validate_map(t_map *map)
 {
@@ -45,10 +46,10 @@ bool	validate_map(t_map *map)
 		printf("Error\nMap must contain exactly one player\n");
 		return (false);
 	}
-	if (!is_map_closed(map))
-	{
-		printf("Error\nMap is not closed by walls\n");
-		return (false);
-	}
+	// if (!is_map_closed(map))
+	// {
+	// 	printf("Error\nMap is not closed by walls\n");
+	// 	return (false);
+	// }
 	return (true);
 }

@@ -6,7 +6,8 @@ SRC = src/parser/parse_config.c \
 	  src/parser/parse_map.c \
 	  src/parser/parse_utils.c \
 	  src/parser/validate_map.c \
-	  src/main.c	  
+	  src/parser/parse_config_helper.c \
+	  src/main.c
 
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h

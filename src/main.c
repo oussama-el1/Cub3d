@@ -23,5 +23,9 @@ int	main(int ac, char **av)
 	if (!validate_file_ext(av[1]))
 		return (printf("Error\nInvalid file extention\n"), 1);
 	if (!parse_cub_file(av[1], &game))
+	{
+		printf("Error\nFailed to parse cub file\n");
 		return (1);
+	}
+	return (0);
 }

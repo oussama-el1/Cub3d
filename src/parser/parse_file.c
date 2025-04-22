@@ -1,6 +1,6 @@
 # include "../../includes/cub3d.h"
 
-static int parse_map_lines_helper(t_game *game,
+static int	parse_map_lines_helper(t_game *game,
 			char *line, int fd)
 {
 	if (!parse_map_lines(fd, line, &game->map))
@@ -11,6 +11,23 @@ static int parse_map_lines_helper(t_game *game,
 	}
 	free(line);
 	close(fd);
+	printf("width : %d\n", game->map.width);
+	printf("height : %d\n", game->map.height);
+	while (*(game->map.lines))
+	{
+		printf("%s\n", *(game->map.lines));
+		game->map.lines++;
+	}
+	// if (!pad_map_lines(&game->map))
+	// {
+	// 	printf("Error\nFailed to pad map lines\n");
+	// 	return (0);
+	// }
+	// if (!validate_map(&game->map))
+	// {
+	// 	printf("Error\nInvalid map structure\n");
+	// 	return (0);
+	// }
 	return (1);
 }
 
@@ -35,14 +52,17 @@ static int invalid_line(char *line, int fd)
 	return (0);
 }
 
-static void	init_game(t_config *cfg)
+static void	init_game(t_game *g)
 {
-	cfg->n_texture = NULL;
-	cfg->s_texture = NULL;
-	cfg->e_texture = NULL;
-	cfg->w_texture = NULL;
-	cfg->floor_color = (t_color){-1, -1, -1};
-	cfg->ceiling_color = (t_color){-1, -1, -1};
+	g->config.n_texture = NULL;
+	g->config.s_texture = NULL;
+	g->config.e_texture = NULL;
+	g->config.w_texture = NULL;
+	g->config.floor_color = (t_color){-1, -1, -1};
+	g->config.ceiling_color = (t_color){-1, -1, -1};
+	g->map.height = 0;
+	g->map.width = 0;
+	g->map.lines = NULL;
 }
 
 int	parse_cub_file(const char *filepath, t_game *game)
@@ -53,17 +73,19 @@ int	parse_cub_file(const char *filepath, t_game *game)
 	fd = open(filepath, O_RDONLY);
 	if (fd < 0)
 		return (printf("Error\n%s\n", strerror(errno)), 0);
-	init_game(&game->config);
+	init_game(game);
 	line = get_next_line(fd);
 	while (line)
 	{
+		remove_newline(&line);
+		printf("current line: %s", line);
 		if (!is_empty_line(line))
 		{
 			if (game->config.config_count == 6)
 				return (parse_map_lines_helper(game, line, fd));
 			else if (is_config_line(line))
 			{
-				if (parse_config_line_helper(game, line, fd))
+				if (!parse_config_line_helper(game, line, fd))
 					return (0);
 			}
 			else

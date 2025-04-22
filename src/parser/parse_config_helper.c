@@ -5,11 +5,16 @@ bool	parse_texture(char **splitted, char **texture_path)
 	if (ft_size(splitted) != 2)
 	{
 		free_split(splitted);
+		printf("Error\nInvalid texture format\n");
 		return (false);
 	}
 	*texture_path = ft_strdup(splitted[1]);
 	if (!*texture_path)
+	{
+		free_split(splitted);
+		printf("Error\nFailed to allocate memory for texture path\n");
 		return (false);
+	}
 	return (true);
 }
 
@@ -53,14 +58,20 @@ static bool	validate_rgb_values(char **rgb, t_color *color)
 	int	b;
 
 	if (ft_size(rgb) != 3)
+	{
+		printf("Error\nInvalid RGB format\n");
 		return (false);
+	}
 	if (!is_valid_number(rgb[0]) || !is_valid_number(rgb[1]) || !is_valid_number(rgb[2]))
-		return (false);
+		return (printf("Error\nInvalid RGB format\n"), false);
 	r = ft_atoi(rgb[0]);
 	g = ft_atoi(rgb[1]);
 	b = ft_atoi(rgb[2]);
 	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
+	{
+		printf("Error\nRGB values must be between 0 and 255\n");
 		return (false);
+	}
 	color->r = r;
 	color->g = g;
 	color->b = b;
@@ -74,13 +85,18 @@ bool	parse_color(char **splitted, t_color *color)
 	bool	status;
 
 	if (ft_size(splitted) < 2)
-		return (false);
+		return (printf("Error\nInvalid RGB format\n"), false);
 	if (ft_size(splitted) > 2)
-		rgb_str = join_color_tokens(&splitted[2]);
+		rgb_str = join_color_tokens(&splitted[1]);
 	else
 		rgb_str = ft_strdup(splitted[1]);
 	if (!rgb_str)
-		return (false);
+		return (free_split(splitted), false);
+	if (rgb_str[0] == ',' || rgb_str[ft_strlen(rgb_str) - 1] == ',')
+	{
+		printf("Error\nInvalid RGB format\n");
+		return (free(rgb_str), free_split(splitted), false);
+	}
 	rgb = ft_split(rgb_str, ',');
 	free(rgb_str);
 	if (!rgb)

@@ -11,13 +11,6 @@ static int	parse_map_lines_helper(t_game *game,
 	}
 	free(line);
 	close(fd);
-	printf("width : %d\n", game->map.width);
-	printf("height : %d\n", game->map.height);
-	while (*(game->map.lines))
-	{
-		printf("%s\n", *(game->map.lines));
-		game->map.lines++;
-	}
 	// if (!pad_map_lines(&game->map))
 	// {
 	// 	printf("Error\nFailed to pad map lines\n");
@@ -75,10 +68,11 @@ int	parse_cub_file(const char *filepath, t_game *game)
 		return (printf("Error\n%s\n", strerror(errno)), 0);
 	init_game(game);
 	line = get_next_line(fd);
+	if (!line)
+		return (printf("Error\nEmpty file\n"), close(fd), 0);
 	while (line)
 	{
 		remove_newline(&line);
-		printf("current line: %s", line);
 		if (!is_empty_line(line))
 		{
 			if (game->config.config_count == 6)
@@ -89,7 +83,7 @@ int	parse_cub_file(const char *filepath, t_game *game)
 					return (0);
 			}
 			else
-				invalid_line(line, fd);
+				return (invalid_line(line, fd));
 		}
 		free(line);
 		line = get_next_line(fd);

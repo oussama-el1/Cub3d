@@ -38,7 +38,7 @@ bool is_map_last(int fd)
 	char	*line;
 
 	line = get_next_line(fd);
-	while (is_empty_line(line))
+	while (line && is_empty_line(line))
 	{
 		free(line);
 		line = get_next_line(fd);

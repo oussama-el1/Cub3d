@@ -9,7 +9,7 @@ char	*skip_spaces(char *line)
 
 bool	is_empty_line(const char *line)
 {
-	return (line && (line[0] == '\n' || line[0] == '\0'));
+	return (line[0] == '\n' || line[0] == '\0');
 }
 
 void	free_split(char **arr)

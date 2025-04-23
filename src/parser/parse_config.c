@@ -39,7 +39,9 @@ bool	parse_config_line(char *line, t_config *config)
 	char	**splitted;
 
 	splitted = ft_split(line, ' ');
-	if (!splitted || !*splitted)
+	if (!splitted)
+		return (false);
+	if (!*splitted)
 		return (free_split(splitted), false);
 	if (texture_identifier(splitted[0]))
 	{

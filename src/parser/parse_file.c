@@ -3,7 +3,7 @@
 static int	parse_map_lines_helper(t_game *game,
 			char *line, int fd)
 {
-	while (is_empty_line(line))
+	while (line && is_empty_line(line))
 	{
 		free(line);
 		line = get_next_line(fd);

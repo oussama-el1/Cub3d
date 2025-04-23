@@ -10,6 +10,29 @@ bool	validate_file_ext(char *filename)
 	return (!ft_strcmp(filename + len - 4, ".cub"));
 }
 
+void	free_game(t_game *game)
+{
+	int	i;
+
+	if (game->config.n_texture)
+		free(game->config.n_texture);
+	if (game->config.s_texture)
+		free(game->config.s_texture);
+	if (game->config.e_texture)
+		free(game->config.e_texture);
+	if (game->config.w_texture)
+		free(game->config.w_texture);
+	if (game->map.lines)
+	{
+		i = 0;
+		while (i < game->map.height)
+		{
+			free(game->map.lines[i]);
+			i++;
+		}
+		free(game->map.lines);
+	}
+}
 
 int	main(int ac, char **av)
 {
@@ -23,7 +46,10 @@ int	main(int ac, char **av)
 	if (!validate_file_ext(av[1]))
 		return (printf("Error\nInvalid file extention\n"), 1);
 	if (!parse_cub_file(av[1], &game))
+	{
+		free_game(&game);
 		return (1);
+	}
 	printf("---------- parsing result ----------\n");
 	printf("North texture: %s\n", game.config.n_texture);
 	printf("South texture: %s\n", game.config.s_texture);

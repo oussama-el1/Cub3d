@@ -20,7 +20,6 @@ static bool	creat_padding(char **temp, int len)
 bool	pad_map_lines(t_map *map)
 {
 	int		i;
-	int		j;
 	int		len;
 	char	*temp;
 	char	*new_line;
@@ -29,7 +28,6 @@ bool	pad_map_lines(t_map *map)
 	i = 0;
 	while (i < map->height)
 	{
-		j = 0;
 		len = ft_strlen(map->lines[i]);
 		if (len < map->width)
 		{

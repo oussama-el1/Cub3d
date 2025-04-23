@@ -38,8 +38,6 @@ void	remove_newline(char **line)
 
 	temp = *line;
 	if (temp && temp[ft_strlen(temp) - 1] == '\n')
-	{
 		temp[ft_strlen(temp) - 1] = '\0';
-	}
 	*line = temp;
 }

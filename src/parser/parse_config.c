@@ -59,6 +59,7 @@ bool	parse_config_line(char *line, t_config *config)
 		else if (!ft_strcmp(splitted[0], "C") && config->ceiling_color.r == -1)
 			return parse_color(splitted, &config->ceiling_color);
 	}
+	printf("Duplicate config identifier: %s\n", splitted[0]);
 	free_split(splitted);
 	return (false);
 }

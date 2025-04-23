@@ -33,11 +33,31 @@ bool	add_map_line(t_map *map, char *line)
 	return (true);
 }
 
+bool is_map_last(int fd)
+{
+	char	*line;
+
+	line = get_next_line(fd);
+	while (is_empty_line(line))
+	{
+		free(line);
+		line = get_next_line(fd);
+	}
+	if (line)
+	{
+		free(line);
+		printf("Error:\nNew line in the map\n");
+		return (false);
+	}
+	return (true);
+}
+
 bool	parse_map_lines(int fd, char *first_line, t_map *map)
 {
 	char	*line;
 	int		len;
 
+	remove_newline(&first_line);
 	len = ft_strlen(first_line);
 	if (len > map->width)
 		map->width = len;
@@ -50,7 +70,7 @@ bool	parse_map_lines(int fd, char *first_line, t_map *map)
 		if (is_empty_line(line))
 		{
 			free(line);
-			return (false);
+			return (is_map_last(fd));
 		}
 		len = ft_strlen(line);
 		if (len > map->width)

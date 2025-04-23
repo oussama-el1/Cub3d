@@ -78,6 +78,26 @@ static bool	validate_rgb_values(char **rgb, t_color *color)
 	return (true);
 }
 
+static bool valid_rgb_format(char *rgb_str)
+{
+	int	i;
+	if (rgb_str[0] == '\0')
+		return (false);
+	i = 0;
+	while (rgb_str[i])
+	{
+		if (rgb_str[i] == ',')
+		{
+			if (i == 0 || rgb_str[i + 1] == '\0')
+				return (false);
+			if (rgb_str[i + 1] == ',')
+				return (false);
+		}
+		i++;
+	}
+	return (true);
+}
+
 bool	parse_color(char **splitted, t_color *color)
 {
 	char	*rgb_str;
@@ -92,7 +112,7 @@ bool	parse_color(char **splitted, t_color *color)
 		rgb_str = ft_strdup(splitted[1]);
 	if (!rgb_str)
 		return (free_split(splitted), false);
-	if (rgb_str[0] == ',' || rgb_str[ft_strlen(rgb_str) - 1] == ',')
+	if (!valid_rgb_format(rgb_str))
 	{
 		printf("Error\nInvalid RGB format\n");
 		return (free(rgb_str), free_split(splitted), false);

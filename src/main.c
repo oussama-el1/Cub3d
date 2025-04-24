@@ -1,4 +1,16 @@
-# include "../includes/cub3d.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/04/24 16:42:51 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/cub3d.h"
 
 bool	validate_file_ext(char *filename)
 {
@@ -34,22 +46,11 @@ void	free_game(t_game *game)
 	}
 }
 
-int	main(int ac, char **av)
+void	print_map(t_game game)
 {
-	t_game	game;
+	int	i;
 
-	if (ac != 2)
-	{
-		printf("Error\nInvalid number of arguments\nUsage: ./cub3D ./map.cub\n");
-		return (1);
-	}
-	if (!validate_file_ext(av[1]))
-		return (printf("Error\nInvalid file extention\n"), 1);
-	if (!parse_cub_file(av[1], &game))
-	{
-		free_game(&game);
-		return (1);
-	}
+	i = 0;
 	printf("---------- parsing result ----------\n");
 	printf("North texture: %s\n", game.config.n_texture);
 	printf("South texture: %s\n", game.config.s_texture);
@@ -61,9 +62,32 @@ int	main(int ac, char **av)
 		game.config.ceiling_color.g, game.config.ceiling_color.b);
 	printf("Map height: %d\n", game.map.height);
 	printf("Map width: %d\n", game.map.width);
-	for (int i = 0; i < game.map.height; i++)
+	while (i < game.map.height)
+	{
 		printf("Map line %d: %s|\n", i + 1, game.map.lines[i]);
+		i++;
+	}
 	printf("---------- end of parsing result ----------\n");
+}
+
+int	main(int ac, char **av)
+{
+	t_game	game;
+
+	if (ac != 2)
+	{
+		printf("Error\nInvalid number of \
+			arguments\nUsage: ./cub3D ./map.cub\n");
+		return (1);
+	}
+	if (!validate_file_ext(av[1]))
+		return (printf("Error\nInvalid file extention\n"), 1);
+	if (!parse_cub_file(av[1], &game))
+	{
+		free_game(&game);
+		return (1);
+	}
+	print_map(game);
 	free_game(&game);
 	return (0);
 }

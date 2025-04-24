@@ -1,4 +1,16 @@
-# include "../../includes/cub3d.h" 
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   validate_map.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/04/24 17:21:00 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3d.h"
 
 bool	validate_map(t_map *map);
 bool	is_map_char(char c);
@@ -9,6 +21,24 @@ bool	is_map_char(char c)
 {
 	return (c == '0' || c == '1' || c == 'N'
 		|| c == 'S' || c == 'E' || c == 'W' || c == ' ');
+}
+
+static bool	find_player_helper(t_map *map, int i, int j, int *found)
+{
+	if (!is_map_char(map->lines[i][j]))
+	{
+		printf("Error\nInvalid character in map: %c\n", map->lines[i][j]);
+		return (false);
+	}
+	else if (map->lines[i][j] == 'N' || map->lines[i][j] == 'S'
+		|| map->lines[i][j] == 'E' || map->lines[i][j] == 'W')
+	{
+		(*found)++;
+		map->p_x = j;
+		map->p_y = i;
+		map->p_dir = map->lines[i][j];
+	}
+	return (true);
 }
 
 bool	find_player(t_map *map)
@@ -24,19 +54,8 @@ bool	find_player(t_map *map)
 		j = 0;
 		while (j < map->width)
 		{
-			if (!is_map_char(map->lines[i][j]))
-			{
-				printf("Error\nInvalid character in map: %c\n", map->lines[i][j]);
+			if (!find_player_helper(map, i, j, &found))
 				return (false);
-			}
-			else if (map->lines[i][j] == 'N' || map->lines[i][j] == 'S'
-				|| map->lines[i][j] == 'E' || map->lines[i][j] == 'W')
-			{
-				found++;
-				map->p_x = j;
-				map->p_y = i;
-				map->p_dir = map->lines[i][j];
-			}
 			j++;
 		}
 		i++;
@@ -58,19 +77,20 @@ bool	is_map_closed(t_map *map)
 	y = 0;
 	while (y < map->height)
 	{
-		x = 0;
-		while (x < map->width)
+		x = -1;
+		while (++x < map->width)
 		{
 			c = map->lines[y][x];
 			if (c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W')
 			{
-				if (y == 0 || y == map->height - 1 || x == 0 || x == map->width - 1)
+				if (y == 0 || y == map->height - 1
+					|| x == 0 || x == map->width - 1)
 					return (false);
-				if (map->lines[y - 1][x] == ' ' || map->lines[y + 1][x] == ' ' ||
-					map->lines[y][x - 1] == ' ' || map->lines[y][x + 1] == ' ')
+				if (map->lines[y - 1][x] == ' ' || map->lines[y + 1][x] == ' '
+					|| map->lines[y][x - 1] == ' '
+					|| map->lines[y][x + 1] == ' ')
 					return (false);
 			}
-			x++;
 		}
 		y++;
 	}

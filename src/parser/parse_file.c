@@ -1,4 +1,29 @@
-# include "../../includes/cub3d.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_file.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/04/24 17:00:03 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3d.h"
+
+static void	init_game(t_game *g)
+{
+	g->config.n_texture = NULL;
+	g->config.s_texture = NULL;
+	g->config.e_texture = NULL;
+	g->config.w_texture = NULL;
+	g->config.floor_color = (t_color){-1, -1, -1};
+	g->config.ceiling_color = (t_color){-1, -1, -1};
+	g->map.height = 0;
+	g->map.width = 0;
+	g->map.lines = NULL;
+}
 
 static int	parse_map_lines_helper(t_game *game,
 			char *line, int fd)
@@ -9,11 +34,7 @@ static int	parse_map_lines_helper(t_game *game,
 		line = get_next_line(fd);
 	}
 	if (!line)
-	{
-		printf("Error\nEmpty map\n");
-		close(fd);
-		return (0);
-	}
+		return (printf("Error\nEmpty map\n"), close(fd), 0);
 	if (!parse_map_lines(fd, line, &game->map))
 	{
 		free(line);
@@ -32,38 +53,52 @@ static int	parse_map_lines_helper(t_game *game,
 	return (1);
 }
 
-static int	parse_config_line_helper(t_game *game,
-			char *line, int fd)
+static int	handle_config_line(t_game *game, char *line, int fd)
 {
-	if (!parse_config_line(line, &game->config))
+	remove_newline(&line);
+	if (!is_empty_line(line))
 	{
-		free(line);
-		close(fd);
-		return (0);
+		if (is_config_line(line))
+		{
+			if (!parse_config_line(line, &game->config))
+			{
+				free(line);
+				close(fd);
+				return (0);
+			}
+			else
+				game->config.config_count++;
+		}
+		else
+		{
+			free(line);
+			close(fd);
+			printf("Error\nInvalid config or misplaced line\n");
+			return (0);
+		}
 	}
-	game->config.config_count++;
+	free(line);
 	return (1);
 }
 
-static int invalid_line(char *line, int fd)
+static int	parse_config_section(t_game *game, int fd, char **line)
 {
-	printf("Error\nInvalid config or misplaced line: %s\n", line);
-	free(line);
-	close(fd);
-	return (0);
-}
-
-static void	init_game(t_game *g)
-{
-	g->config.n_texture = NULL;
-	g->config.s_texture = NULL;
-	g->config.e_texture = NULL;
-	g->config.w_texture = NULL;
-	g->config.floor_color = (t_color){-1, -1, -1};
-	g->config.ceiling_color = (t_color){-1, -1, -1};
-	g->map.height = 0;
-	g->map.width = 0;
-	g->map.lines = NULL;
+	*line = get_next_line(fd);
+	if (!*line)
+		return (printf("Error\nEmpty file\n"), close(fd), 0);
+	while (*line && game->config.config_count < 6)
+	{
+		if (!handle_config_line(game, *line, fd))
+			return (0);
+		*line = get_next_line(fd);
+	}
+	if (game->config.config_count < 6)
+	{
+		free(*line);
+		close(fd);
+		return (printf("Error\nMissing configuration lines\n"), 0);
+	}
+	return (1);
 }
 
 int	parse_cub_file(const char *filepath, t_game *game)
@@ -75,35 +110,8 @@ int	parse_cub_file(const char *filepath, t_game *game)
 	fd = open(filepath, O_RDONLY);
 	if (fd < 0)
 		return (printf("Error\n%s\n", strerror(errno)), 0);
-	line = get_next_line(fd);
-	if (!line)
-	{
-		printf("Error\nEmpty file\n");
-		close(fd);
+	if (!parse_config_section(game, fd, &line))
 		return (0);
-	}
-	while (line && game->config.config_count < 6)
-	{
-		remove_newline(&line);
-		if (!is_empty_line(line))
-		{
-			if (is_config_line(line))
-			{
-				if (!parse_config_line_helper(game, line, fd))
-					return (0);
-			}
-			else
-				return (invalid_line(line, fd));
-		}
-		free(line);
-		line = get_next_line(fd);
-	}
-	if (game->config.config_count < 6)
-	{
-		free(line);
-		close(fd);
-		return (printf("Error\nMissing configuration lines\n"), 0);
-	}
 	if (!parse_map_lines_helper(game, line, fd))
 		return (0);
 	return (1);

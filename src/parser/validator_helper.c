@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   validator_helper.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/24 17:21:45 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/04/24 17:22:16 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../includes/cub3d.h"
 
 static bool	creat_padding(char **temp, int len)
@@ -32,16 +44,10 @@ bool	pad_map_lines(t_map *map)
 		if (len < map->width)
 		{
 			if (!creat_padding(&temp, map->width - len))
-			{
-				free(temp);
-				return (false);
-			}
+				return (free(temp), false);
 			new_line = ft_strjoin_and_free(map->lines[i], temp);
 			if (!new_line)
-			{
-				free(temp);
-				return (false);
-			}
+				return (free(temp), false);
 			map->lines[i] = new_line;
 			free(temp);
 		}

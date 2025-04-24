@@ -8,6 +8,7 @@ SRC = src/parser/parse_config.c \
 	  src/parser/validate_map.c \
 	  src/parser/parse_config_helper.c \
 	  src/parser/validator_helper.c \
+	  src/utils/errors.c \
 	  src/main.c
 
 OBJ = $(SRC:.c=.o)

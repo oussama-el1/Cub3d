@@ -1,4 +1,16 @@
-# ifndef CUB3D_H
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/04/24 17:24:23 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUB3D_H
 # define CUB3D_H
 
 # include "../gnl/get_next_line.h"
@@ -9,13 +21,15 @@
 # include <errno.h>
 # include <string.h>
 
-typedef struct s_color {
+typedef struct s_color
+{
 	int	r;
 	int	g;
 	int	b;
-} t_color;
+}	t_color;
 
-typedef struct s_config {
+typedef struct s_config
+{
 	char	*n_texture;
 	char	*s_texture;
 	char	*w_texture;
@@ -23,28 +37,30 @@ typedef struct s_config {
 	t_color	floor_color;
 	t_color	ceiling_color;
 	int		config_count;
-} t_config;
+}	t_config;
 
-typedef struct s_map {
+typedef struct s_map
+{
 	char	**lines;
 	int		width;
 	int		height;
 	int		p_x;
 	int		p_y;
 	char	p_dir;
-} t_map;
+}	t_map;
 
-typedef struct s_game {
+typedef struct s_game
+{
 	t_map		map;
 	t_config	config;
-} t_game;
-
+}	t_game;
 
 char	*skip_spaces(char *line);
 bool	is_empty_line(const char *line);
 void	free_split(char **arr);
 int		ft_size(char **arr);
 void	remove_newline(char **line);
+bool	is_valid_number(char *str);
 
 int		parse_cub_file(const char *filepath, t_game *game);
 
@@ -64,4 +80,4 @@ bool	is_map_char(char c);
 bool	is_map_closed(t_map *map);
 bool	find_player(t_map *map);
 
-# endif
+#endif

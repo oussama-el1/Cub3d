@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_config_helper.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/24 17:05:39 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/04/24 17:06:19 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../includes/cub3d.h"
 
 bool	parse_texture(char **splitted, char **texture_path)
@@ -16,22 +28,6 @@ bool	parse_texture(char **splitted, char **texture_path)
 		return (false);
 	}
 	free_split(splitted);
-	return (true);
-}
-
-bool is_valid_number(char *str)
-{
-	int i;
-
-	i = 0;
-	if (str[i] == '+')
-		i++;
-	while (str[i])
-	{
-		if (!ft_isdigit(str[i]))
-			return (false);
-		i++;
-	}
 	return (true);
 }
 
@@ -63,7 +59,8 @@ static bool	validate_rgb_values(char **rgb, t_color *color)
 		printf("Error\nInvalid RGB format\n");
 		return (false);
 	}
-	if (!is_valid_number(rgb[0]) || !is_valid_number(rgb[1]) || !is_valid_number(rgb[2]))
+	if (!is_valid_number(rgb[0]) || !is_valid_number(rgb[1])
+		|| !is_valid_number(rgb[2]))
 		return (printf("Error\nInvalid RGB format\n"), false);
 	r = ft_atoi(rgb[0]);
 	g = ft_atoi(rgb[1]);
@@ -79,9 +76,10 @@ static bool	validate_rgb_values(char **rgb, t_color *color)
 	return (true);
 }
 
-static bool valid_rgb_format(char *rgb_str)
+static bool	valid_rgb_format(char *rgb_str)
 {
 	int	i;
+
 	if (rgb_str[0] == '\0')
 		return (false);
 	i = 0;

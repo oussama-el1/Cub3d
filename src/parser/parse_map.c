@@ -1,4 +1,16 @@
-# include "../../includes/cub3d.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_map.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/24 17:11:35 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/04/24 17:12:28 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3d.h"
 
 bool	start_map_parsing(char *line);
 bool	parse_map_lines(int fd, char *first_line, t_map *map);
@@ -33,7 +45,7 @@ bool	add_map_line(t_map *map, char *line)
 	return (true);
 }
 
-bool is_map_last(int fd)
+static bool	is_map_last(int fd)
 {
 	char	*line;
 
@@ -68,18 +80,12 @@ bool	parse_map_lines(int fd, char *first_line, t_map *map)
 	{
 		remove_newline(&line);
 		if (is_empty_line(line))
-		{
-			free(line);
-			return (is_map_last(fd));
-		}
+			return (free(line), is_map_last(fd));
 		len = ft_strlen(line);
 		if (len > map->width)
 			map->width = len;
 		if (!add_map_line(map, line))
-		{
-			free(line);
-			return (false);
-		}
+			return (free(line), false);
 		free(line);
 		line = get_next_line(fd);
 	}

@@ -71,11 +71,10 @@ int	parse_cub_file(const char *filepath, t_game *game)
 	int		fd;
 	char	*line;
 
+	init_game(game);
 	fd = open(filepath, O_RDONLY);
 	if (fd < 0)
 		return (printf("Error\n%s\n", strerror(errno)), 0);
-
-	init_game(game);
 	line = get_next_line(fd);
 	if (!line)
 	{

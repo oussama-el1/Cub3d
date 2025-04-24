@@ -70,6 +70,7 @@ bool	is_map_closed(t_map *map)
 					map->lines[y][x - 1] == ' ' || map->lines[y][x + 1] == ' ')
 					return (false);
 			}
+			x++;
 		}
 		y++;
 	}
@@ -80,10 +81,9 @@ bool	validate_map(t_map *map)
 {
 	if (!find_player(map))
 		return (false);
-	printf("Player found at (%d, %d) facing %c\n", map->p_x, map->p_y, map->p_dir);
 	if (!is_map_closed(map))
 	{
-		printf("Error\nMap is not closed by walls\n");
+		printf("Error\nMap is not surrounded by walls\n");
 		return (false);
 	}
 	return (true);

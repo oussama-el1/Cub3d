@@ -15,6 +15,7 @@ bool	parse_texture(char **splitted, char **texture_path)
 		printf("Error\nFailed to allocate memory for texture path\n");
 		return (false);
 	}
+	free_split(splitted);
 	return (true);
 }
 

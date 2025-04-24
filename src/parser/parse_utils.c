@@ -34,10 +34,6 @@ int ft_size(char **arr)
 
 void	remove_newline(char **line)
 {
-	char	*temp;
-
-	temp = *line;
-	if (temp && temp[ft_strlen(temp) - 1] == '\n')
-		temp[ft_strlen(temp) - 1] = '\0';
-	*line = temp;
+	if ((*line) && (*line)[ft_strlen(*line) - 1] == '\n')
+		(*line)[ft_strlen(*line) - 1] = '\0';
 }

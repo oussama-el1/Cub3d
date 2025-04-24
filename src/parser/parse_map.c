@@ -46,7 +46,7 @@ bool is_map_last(int fd)
 	if (line)
 	{
 		free(line);
-		printf("Error:\nMisplaced line in or after map\n");
+		printf("Error\nInvalid map format\n");
 		return (false);
 	}
 	return (true);

@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 16:42:51 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/04/25 21:28:20 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,8 @@ int	main(int ac, char **av)
 
 	if (ac != 2)
 	{
-		printf("Error\nInvalid number of \
-			arguments\nUsage: ./cub3D ./map.cub\n");
+		printf("Error\nInvalid number of");
+		printf("arguments\nUsage: ./cub3D ./map.cub\n");
 		return (1);
 	}
 	if (!validate_file_ext(av[1]))

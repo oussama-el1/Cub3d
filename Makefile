@@ -14,6 +14,11 @@ SRC = src/parser/parse_config.c \
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
 
+MLX42_DIR = MLX42
+MLX42_LIB = $(MLX42_DIR)/build/libmlx42.a
+MLX42_INC = -I$(MLX42_DIR)/include
+MLX42_FLAGS = -ldl $(MLX42_DIR)/build/_deps/glfw-build/src/libglfw3.a -pthread -lm
+
 GNL_SRCS = gnl/get_next_line.c gnl/get_next_line_utils.c
 GNL_OBJS = $(GNL_SRCS:.c=.o)
 GNL_HEADER = gnl/get_next_line.h
@@ -27,6 +32,10 @@ bonus: all
 $(NAME): $(OBJ) $(GNL_OBJS) $(LIBFT)
 	$(CC) $(OBJ) $(GNL_OBJS) -Llibft -lft -o $(NAME)
 
+$(NAME): $(OBJ) $(GNL_OBJS) $(LIBFT) $(MLX42_LIB)
+	$(CC) $(CFLAGS) $(OBJ) $(GNL_OBJS) -Llibft -lft $(MLX42_LIB) $(MLX42_INC) $(MLX42_FLAGS) -o $(NAME)
+
+
 $(LIBFT):
 	make -C libft bonus
 
@@ -38,6 +47,10 @@ $(OBJ): %.o: %.c $(HEADER)
 
 $(GNL_OBJS): %.o: %.c $(GNL_HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(MLX42_LIB):
+	cmake -B $(MLX42_DIR)/build $(MLX42_DIR)
+	cmake --build $(MLX42_DIR)/build -j4
 
 clean:
 	make -C libft clean

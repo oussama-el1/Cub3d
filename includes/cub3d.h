@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 17:24:23 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/04/26 04:01:40 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <stdio.h>
 # include <errno.h>
 # include <string.h>
+# include "../MLX42/include/MLX42/MLX42.h"
 
 typedef struct s_color
 {

@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/26 04:01:57 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/04/26 06:03:52 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,12 @@
 
 static void	init_game(t_game *g)
 {
+	g->img = NULL;
+	g->mlx = NULL;
+	g->config.n_texture_ptr = NULL;
+	g->config.s_texture_ptr = NULL;
+	g->config.w_texture_ptr = NULL;
+	g->config.e_texture_ptr = NULL;
 	g->config.n_texture = NULL;
 	g->config.s_texture = NULL;
 	g->config.e_texture = NULL;
@@ -101,6 +107,22 @@ static int	parse_config_section(t_game *game, int fd, char **line)
 	return (1);
 }
 
+bool	load_textures(t_game *game)
+{
+	game->config.n_texture_ptr = mlx_load_png(game->config.n_texture);
+	game->config.s_texture_ptr = mlx_load_png(game->config.s_texture);
+	game->config.e_texture_ptr = mlx_load_png(game->config.e_texture);
+	game->config.w_texture_ptr = mlx_load_png(game->config.w_texture);
+	if (!game->config.n_texture_ptr || !game->config.s_texture_ptr
+		|| !game->config.e_texture_ptr || !game->config.w_texture_ptr)
+	{
+		delete_textures(game);
+		printf("Error\n%s\n", mlx_strerror(mlx_errno));
+		return (0);
+	}
+	return (1);
+}
+
 int	parse_cub_file(const char *filepath, t_game *game)
 {
 	int		fd;
@@ -113,6 +135,8 @@ int	parse_cub_file(const char *filepath, t_game *game)
 	if (!parse_config_section(game, fd, &line))
 		return (0);
 	if (!parse_map_lines_helper(game, line, fd))
+		return (0);
+	if (!load_textures(game))
 		return (0);
 	return (1);
 }

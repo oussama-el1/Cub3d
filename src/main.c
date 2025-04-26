@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/25 21:28:20 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/04/26 05:58:51 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,18 @@ bool	validate_file_ext(char *filename)
 	if (len < 4)
 		return (false);
 	return (!ft_strcmp(filename + len - 4, ".cub"));
+}
+
+void	delete_textures(t_game *game)
+{
+	if (game->config.n_texture_ptr)
+		mlx_delete_texture(game->config.n_texture_ptr);
+	if (game->config.s_texture_ptr)
+		mlx_delete_texture(game->config.s_texture_ptr);
+	if (game->config.e_texture_ptr)
+		mlx_delete_texture(game->config.e_texture_ptr);
+	if (game->config.w_texture_ptr)
+		mlx_delete_texture(game->config.w_texture_ptr);
 }
 
 void	free_game(t_game *game)
@@ -44,6 +56,11 @@ void	free_game(t_game *game)
 		}
 		free(game->map.lines);
 	}
+	delete_textures(game);
+	if (game->mlx)
+		mlx_terminate(game->mlx);
+	if (game->img)
+		mlx_delete_image(game->mlx, game->img);
 }
 
 void	print_map(t_game game)
@@ -70,10 +87,16 @@ void	print_map(t_game game)
 	printf("---------- end of parsing result ----------\n");
 }
 
+void f()
+{
+	system("leaks cub3d");
+}
+
 int	main(int ac, char **av)
 {
 	t_game	game;
 
+	atexit(f);
 	if (ac != 2)
 	{
 		printf("Error\nInvalid number of");
@@ -83,6 +106,11 @@ int	main(int ac, char **av)
 	if (!validate_file_ext(av[1]))
 		return (printf("Error\nInvalid file extention\n"), 1);
 	if (!parse_cub_file(av[1], &game))
+	{
+		free_game(&game);
+		return (1);
+	}
+	if (!init_mlx(&game))
 	{
 		free_game(&game);
 		return (1);

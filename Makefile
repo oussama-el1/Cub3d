@@ -30,7 +30,7 @@ UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
 	MLX42_FLAGS = -framework Cocoa -framework OpenGL -framework IOKit -framework CoreVideo /mnt/homes/${USER}/.brew/opt/glfw/lib/libglfw3.a
 else
-	MLX42_FLAGS = -ldl $(MLX42_DIR)/build/_deps/glfw-build/src/libglfw3.a -pthread -lm
+	MLX42_FLAGS = -ldl $(MLX42_DIR)/build/_deps/glfw-build/src/libglfw3.a -pthread -lm -lX11
 endif
 
 all: $(NAME)

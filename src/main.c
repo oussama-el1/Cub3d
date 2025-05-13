@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/26 05:58:51 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/13 18:57:03 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,16 +87,10 @@ void	print_map(t_game game)
 	printf("---------- end of parsing result ----------\n");
 }
 
-void f()
-{
-	system("leaks cub3d");
-}
-
 int	main(int ac, char **av)
 {
 	t_game	game;
 
-	atexit(f);
 	if (ac != 2)
 	{
 		printf("Error\nInvalid number of");

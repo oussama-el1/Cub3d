@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/26 06:03:52 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/13 19:17:27 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,11 @@ static void	init_game(t_game *g)
 	g->map.lines = NULL;
 }
 
-static int	parse_map_lines_helper(t_game *game,
-			char *line, int fd)
+static int	parse_map_lines_helper(t_game *game, int fd)
 {
+	char	*line;
+
+	line = get_next_line(fd);
 	while (line && is_empty_line(line))
 	{
 		free(line);
@@ -87,20 +89,23 @@ static int	handle_config_line(t_game *game, char *line, int fd)
 	return (1);
 }
 
-static int	parse_config_section(t_game *game, int fd, char **line)
+static int	parse_config_section(t_game *game, int fd)
 {
-	*line = get_next_line(fd);
-	if (!*line)
+	char	*line;
+
+	line = get_next_line(fd);
+	if (!line)
 		return (printf("Error\nEmpty file\n"), close(fd), 0);
-	while (*line && game->config.config_count < 6)
+	while (line && game->config.config_count <= 6)
 	{
-		if (!handle_config_line(game, *line, fd))
+		if (!handle_config_line(game, line, fd))
 			return (0);
-		*line = get_next_line(fd);
+		if (game->config.config_count <= 6)
+			line = get_next_line(fd);
 	}
-	if (game->config.config_count < 6)
+	if (game->config.config_count <= 6)
 	{
-		free(*line);
+		free(line);
 		close(fd);
 		return (printf("Error\nMissing configuration lines\n"), 0);
 	}
@@ -126,15 +131,14 @@ bool	load_textures(t_game *game)
 int	parse_cub_file(const char *filepath, t_game *game)
 {
 	int		fd;
-	char	*line;
 
 	init_game(game);
 	fd = open(filepath, O_RDONLY);
 	if (fd < 0)
 		return (printf("Error\n%s\n", strerror(errno)), 0);
-	if (!parse_config_section(game, fd, &line))
+	if (!parse_config_section(game, fd))
 		return (0);
-	if (!parse_map_lines_helper(game, line, fd))
+	if (!parse_map_lines_helper(game, fd))
 		return (0);
 	if (!load_textures(game))
 		return (0);

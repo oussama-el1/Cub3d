@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/26 06:02:31 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/13 18:57:22 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 # include <string.h>
 # include "../MLX42/include/MLX42/MLX42.h"
 
-# define WIdTH 8000225
+# define WIdTH 800
 # define HEIGHT 600
 
 typedef struct s_color

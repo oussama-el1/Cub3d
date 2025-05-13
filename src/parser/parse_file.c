@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/13 19:17:27 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/13 20:48:37 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,7 +121,6 @@ bool	load_textures(t_game *game)
 	if (!game->config.n_texture_ptr || !game->config.s_texture_ptr
 		|| !game->config.e_texture_ptr || !game->config.w_texture_ptr)
 	{
-		delete_textures(game);
 		printf("Error\n%s\n", mlx_strerror(mlx_errno));
 		return (0);
 	}

@@ -10,7 +10,8 @@ SRC = src/parser/parse_config.c \
       src/parser/parse_config_helper.c \
       src/parser/validator_helper.c \
       src/utils/errors.c \
-	  src/init/init_mlx.c \
+      src/graphics/init_mlx.c \
+      src/graphics/render.c \
       src/main.c
 
 OBJ = $(SRC:.c=.o)
@@ -46,7 +47,7 @@ $(MLX42_LIB):
 	cmake --build $(MLX42_DIR)/build -j4
 
 %.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) -I$(MLX42_DIR)/include -c $< -o $@
+	$(CC) $(CFLAGS) $(MLX42_INC) -c $< -o $@
 
 $(GNL_OBJS): %.o: %.c $(GNL_HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@

@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 17:21:00 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/16 18:31:03 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,14 @@ static bool	find_player_helper(t_map *map, int i, int j, int *found)
 		map->p_x = j;
 		map->p_y = i;
 		map->p_dir = map->lines[i][j];
+		if (map->p_dir == 'N')
+			map->rotation_angle = 3 * M_PI / 2;
+		else if (map->p_dir == 'S')
+			map->rotation_angle = M_PI / 2;
+		else if (map->p_dir == 'E')
+			map->rotation_angle = 0;
+		else if (map->p_dir == 'W')
+			map->rotation_angle = M_PI;
 	}
 	return (true);
 }

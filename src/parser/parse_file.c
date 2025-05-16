@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/13 20:48:37 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/16 11:56:57 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 static void	init_game(t_game *g)
 {
 	g->img = NULL;
+	g->p_img = NULL;
 	g->mlx = NULL;
 	g->config.n_texture_ptr = NULL;
 	g->config.s_texture_ptr = NULL;

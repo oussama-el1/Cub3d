@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/13 18:57:22 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/16 18:29:52 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,14 @@
 # include <stdio.h>
 # include <errno.h>
 # include <string.h>
+# include <math.h>
 # include "../MLX42/include/MLX42/MLX42.h"
 
-# define WIdTH 800
-# define HEIGHT 600
+# define WIDTH 1200
+# define HEIGHT 800
+# define M_PI 3.14159265358979323846
+# define ROT_SPEED 0.05
+# define FOV (60 * (M_PI / 180))
 
 typedef struct s_color
 {
@@ -47,14 +51,18 @@ typedef struct s_config
 	int				config_count;
 }	t_config;
 
+
 typedef struct s_map
 {
-	char	**lines;
-	int		width;
-	int		height;
-	int		p_x;
-	int		p_y;
-	char	p_dir;
+	char			**lines;
+	int				width;
+	int				height;
+	int				tile_width;
+	int				tile_height;
+	float			p_x;
+	float			p_y;
+	float			rotation_angle;
+	char			p_dir;
 }	t_map;
 
 typedef struct s_game
@@ -63,6 +71,7 @@ typedef struct s_game
 	t_config		config;
 	mlx_t			*mlx;
 	mlx_image_t		*img;
+	mlx_image_t		*p_img;
 }	t_game;
 
 char	*skip_spaces(char *line);
@@ -94,5 +103,9 @@ bool	find_player(t_map *map);
 void	delete_textures(t_game *game);
 bool	init_mlx(t_game *game);
 
+void	set_background(t_game *game);
+void	draw_player(t_game *game);
+void	key_hook(mlx_key_data_t keydata, void* param);
+void	draw_2dMap(t_game *game);
 
 #endif

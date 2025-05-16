@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/13 20:49:03 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/16 11:10:59 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,7 @@ int	main(int ac, char **av)
 		return (1);
 	}
 	print_map(game);
+	mlx_loop(game.mlx);
 	free_game(&game);
 	return (0);
 }

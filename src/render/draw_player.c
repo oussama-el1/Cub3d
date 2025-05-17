@@ -1,0 +1,96 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   draw_player.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/17 18:33:25 by oel-hadr          #+#    #+#             */
+/*   Updated: 2025/05/17 19:03:19 by oel-hadr         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3d.h"
+
+static void	draw_thick_pixel(t_game *game, int x, int y)
+{
+	int	ox;
+	int	oy;
+	int	px;
+	int	py;
+
+	ox = -1;
+	while (ox <= 1)
+	{
+		oy = -1;
+		while (oy <= 1)
+		{
+			px = x + ox;
+			py = y + oy;
+			if (px >= 0 && px < game->map.tile_width / 2
+				&& py >= 0 && py < game->map.tile_height / 2)
+				mlx_put_pixel(game->p_img, px, py, (uint32_t)0xFF0000FF);
+			oy++;
+		}
+		ox++;
+	}
+}
+
+static void	draw_direction_line(t_game *game, t_line *line)
+{
+	int	i;
+
+	i = 0;
+	while (i < line->steps)
+	{
+		draw_thick_pixel(game, (int)line->x, (int)line->y);
+		line->x += line->x_inc;
+		line->y += line->y_inc;
+		i++;
+	}
+}
+
+static void	draw_direction(t_game *game)
+{
+	t_line	line;
+	int		cx;
+	int		cy;
+	float	end_x;
+	float	end_y;
+
+	cx = game->map.tile_width / 4;
+	cy = game->map.tile_height / 4;
+	end_x = cx + cosf(game->map.p_a) * cx;
+	end_y = cy + sinf(game->map.p_a) * cy;
+	line.x = cx;
+	line.y = cy;
+	line.x_inc = (end_x - cx) / fmaxf(fabsf(end_x - cx), fabsf(end_y - cy));
+	line.y_inc = (end_y - cy) / fmaxf(fabsf(end_x - cx), fabsf(end_y - cy));
+	line.steps = (int)fmaxf(fabsf(end_x - cx), fabsf(end_y - cy));
+	draw_direction_line(game, &line);
+}
+
+void	draw_player(t_game *game)
+{
+	int			x;
+	int			y;
+	mlx_image_t	*player;
+
+	player = mlx_new_image(game->mlx, game->map.tile_width / 2, game->map.tile_height / 2);
+	if (!player)
+		return;
+	y = 0;
+	while (y < game->map.tile_height / 2)
+	{
+		x = 0;
+		while (x < game->map.tile_width / 2)
+		{
+			mlx_put_pixel(player, x, y, (uint32_t)0x537D5DFF);
+			x++;
+		}
+		y++;
+	}
+	game->p_img = player;
+	draw_direction(game);
+	mlx_image_to_window(game->mlx, game->p_img, game->map.p_x, game->map.p_y);
+}

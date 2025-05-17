@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/17 15:01:54 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/17 18:29:02 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,16 @@
 # define WIDTH 1200
 # define HEIGHT 800
 # define PI 3.14159265358979323846
+
+
+typedef struct s_line
+{
+	float	x;
+	float	y;
+	float	x_inc;
+	float	y_inc;
+	int		steps;
+}	t_line;
 
 typedef struct s_color
 {

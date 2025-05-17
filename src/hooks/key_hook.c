@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/17 16:15:33 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/17 18:48:37 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,27 +37,19 @@ bool	is_walkable(t_game *game, float x, float y)
 	return (true);
 }
 
-void key_hook(mlx_key_data_t keydata, void *param)
+void	check_key(t_game *game, mlx_key_data_t keydata, float *next_x, float *next_y)
 {
-	t_game *game = (t_game *)param;
-
-	if (keydata.action != MLX_PRESS && keydata.action != MLX_REPEAT)
-		return;
-
-	float next_x = game->map.p_x;
-	float next_y = game->map.p_y;
-
 	if (keydata.key == MLX_KEY_ESCAPE)
 		mlx_close_window(game->mlx);
 	else if (keydata.key == MLX_KEY_UP)
 	{
-		next_x += game->map.p_dx;
-		next_y += game->map.p_dy;
+		*next_x += game->map.p_dx;
+		*next_y += game->map.p_dy;
 	}
 	else if (keydata.key == MLX_KEY_DOWN)
 	{
-		next_x -= game->map.p_dx;
-		next_y -= game->map.p_dy;
+		*next_x -= game->map.p_dx;
+		*next_y -= game->map.p_dy;
 	}
 	else if (keydata.key == MLX_KEY_LEFT)
 	{
@@ -71,10 +63,21 @@ void key_hook(mlx_key_data_t keydata, void *param)
 		if (game->map.p_a > 2 * PI)
 			game->map.p_a -= 2 * PI;
 	}
+}
 
+void	key_hook(mlx_key_data_t keydata, void *param)
+{
+	float	next_x;
+	float	next_y;
+	t_game	*game;
+	if (keydata.action != MLX_PRESS && keydata.action != MLX_REPEAT)
+		return;
+	game = (t_game *)param;
+	next_x = game->map.p_x;
+	next_y = game->map.p_y;
+	check_key(game, keydata, &next_x, &next_y);
 	game->map.p_dx = cosf(game->map.p_a) * 5;
 	game->map.p_dy = sinf(game->map.p_a) * 5;
-
 	if (keydata.key == MLX_KEY_UP || keydata.key == MLX_KEY_DOWN)
 	{
 		if (is_walkable(game, next_x, next_y))
@@ -83,7 +86,6 @@ void key_hook(mlx_key_data_t keydata, void *param)
 			game->map.p_y = next_y;
 		}
 	}
-
 	if (game->p_img)
 		mlx_delete_image(game->mlx, game->p_img);
 	draw_player(game);

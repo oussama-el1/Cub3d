@@ -14,6 +14,7 @@ SRC = src/parser/parse_config.c \
       src/graphics/render.c \
 	  src/raycasting/raycaster.c \
 	  src/hooks/key_hook.c \
+	  src/render/draw_player.c \
       src/main.c
 
 OBJ = $(SRC:.c=.o)

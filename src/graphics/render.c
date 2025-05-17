@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 21:33:54 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/17 18:33:41 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/17 19:58:09 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	set_background(t_game *game)
 
 	x = 0;
 	y = 0;
-	color = (220 << 24) | (220 << 16) | (220 << 8) | 255;
+	color = 0xDCDCDC; 
 	while (y < HEIGHT)
 	{
 		x = 0;

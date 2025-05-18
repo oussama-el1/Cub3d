@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/17 18:29:02 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/18 11:36:08 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@
 # define WIDTH 1200
 # define HEIGHT 800
 # define PI 3.14159265358979323846
-
 
 typedef struct s_line
 {
@@ -58,7 +57,6 @@ typedef struct s_config
 	t_color			ceiling_color;
 	int				config_count;
 }	t_config;
-
 
 typedef struct s_map
 {
@@ -93,6 +91,7 @@ bool	is_valid_number(char *str);
 
 int		parse_cub_file(const char *filepath, t_game *game);
 
+bool	load_textures(t_game *game);
 bool	parse_config_line(char *line, t_config *config);
 bool	is_config_line(const char *line);
 
@@ -115,7 +114,7 @@ bool	init_mlx(t_game *game);
 
 void	set_background(t_game *game);
 void	draw_player(t_game *game);
-void	key_hook(mlx_key_data_t keydata, void* param);
-void	draw_2dMap(t_game *game);
+void	key_hook(mlx_key_data_t keydata, void *param);
+void	draw_2dmap(t_game *game);
 
 #endif

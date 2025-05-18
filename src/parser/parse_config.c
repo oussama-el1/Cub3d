@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 17:10:22 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/18 11:27:10 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,21 @@
 
 bool	parse_config_line(char *line, t_config *config);
 bool	is_config_line(const char *line);
+
+bool	load_textures(t_game *game)
+{
+	game->config.n_texture_ptr = mlx_load_png(game->config.n_texture);
+	game->config.s_texture_ptr = mlx_load_png(game->config.s_texture);
+	game->config.e_texture_ptr = mlx_load_png(game->config.e_texture);
+	game->config.w_texture_ptr = mlx_load_png(game->config.w_texture);
+	if (!game->config.n_texture_ptr || !game->config.s_texture_ptr
+		|| !game->config.e_texture_ptr || !game->config.w_texture_ptr)
+	{
+		printf("Error\n%s\n", mlx_strerror(mlx_errno));
+		return (0);
+	}
+	return (1);
+}
 
 static bool	texture_identifier(char *id)
 {

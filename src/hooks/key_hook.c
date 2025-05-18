@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/17 18:48:37 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/18 11:19:42 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,30 +14,33 @@
 
 bool	is_walkable(t_game *game, float x, float y)
 {
-	int	px, py;
-	int	tile_w = game->map.tile_width;
-	int	tile_h = game->map.tile_height;
-	int	player_w = tile_w / 2;
-	int	player_h = tile_h / 2;
+	int	px;
+	int	py;
+	int	i;
+	int	j;
 
-	for (int i = 0; i < player_h; i++)
+	i = 0;
+	while (i < game->map.tile_height / 2)
 	{
-		for (int j = 0; j < player_w; j++)
+		j = 0;
+		while (j < game->map.tile_width / 2)
 		{
-			px = (int)(x + j) / tile_w;
-			py = (int)(y + i) / tile_h;
-
-			if (px < 0 || px >= game->map.width || py < 0 || py >= game->map.height)
+			px = (int)(x + j) / game->map.tile_width;
+			py = (int)(y + i) / game->map.tile_height;
+			if (px < 0 || px >= game->map.width
+				|| py < 0 || py >= game->map.height)
 				return (false);
-
 			if (game->map.lines[py][px] == '1')
 				return (false);
+			j++;
 		}
+		i++;
 	}
 	return (true);
 }
 
-void	check_key(t_game *game, mlx_key_data_t keydata, float *next_x, float *next_y)
+void	check_key(t_game *game, mlx_key_data_t keydata,
+			float *next_x, float *next_y)
 {
 	if (keydata.key == MLX_KEY_ESCAPE)
 		mlx_close_window(game->mlx);
@@ -70,8 +73,9 @@ void	key_hook(mlx_key_data_t keydata, void *param)
 	float	next_x;
 	float	next_y;
 	t_game	*game;
+
 	if (keydata.action != MLX_PRESS && keydata.action != MLX_REPEAT)
-		return;
+		return ;
 	game = (t_game *)param;
 	next_x = game->map.p_x;
 	next_y = game->map.p_y;

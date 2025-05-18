@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 18:33:25 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/17 19:03:19 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/18 11:31:21 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,9 +76,10 @@ void	draw_player(t_game *game)
 	int			y;
 	mlx_image_t	*player;
 
-	player = mlx_new_image(game->mlx, game->map.tile_width / 2, game->map.tile_height / 2);
+	player = mlx_new_image(game->mlx,
+			game->map.tile_width / 2, game->map.tile_height / 2);
 	if (!player)
-		return;
+		return ;
 	y = 0;
 	while (y < game->map.tile_height / 2)
 	{

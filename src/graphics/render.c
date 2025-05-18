@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 21:33:54 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/17 19:58:09 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/18 11:20:08 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	set_background(t_game *game)
 
 	x = 0;
 	y = 0;
-	color = 0xDCDCDC; 
+	color = 0xDCDCDC;
 	while (y < HEIGHT)
 	{
 		x = 0;
@@ -33,7 +33,7 @@ void	set_background(t_game *game)
 	}
 }
 
-static void	draw_2dMap_helper(t_game *game, int x, int y, uint32_t color)
+static void	draw_2dmap_helper(t_game *game, int x, int y, uint32_t color)
 {
 	int	dx;
 	int	dy;
@@ -58,7 +58,7 @@ static void	draw_2dMap_helper(t_game *game, int x, int y, uint32_t color)
 	}
 }
 
-void	draw_2dMap(t_game *game)
+void	draw_2dmap(t_game *game)
 {
 	int			x;
 	int			y;
@@ -78,7 +78,7 @@ void	draw_2dMap(t_game *game)
 				color = 0xFFFFFFFF;
 			else
 				color = 0x000000FF;
-			draw_2dMap_helper(game, x, y, color);
+			draw_2dmap_helper(game, x, y, color);
 			x++;
 		}
 		y++;

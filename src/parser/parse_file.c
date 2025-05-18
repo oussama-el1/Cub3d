@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/16 11:56:57 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/18 11:25:37 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,7 @@ static int	parse_map_lines_helper(t_game *game, int fd)
 	if (!line)
 		return (printf("Error\nEmpty map\n"), close(fd), 0);
 	if (!parse_map_lines(fd, line, &game->map))
-	{
-		free(line);
-		close(fd);
-		return (0);
-	}
+		return (free(line), close(fd), 0);
 	free(line);
 	close(fd);
 	if (!pad_map_lines(&game->map))
@@ -109,21 +105,6 @@ static int	parse_config_section(t_game *game, int fd)
 		free(line);
 		close(fd);
 		return (printf("Error\nMissing configuration lines\n"), 0);
-	}
-	return (1);
-}
-
-bool	load_textures(t_game *game)
-{
-	game->config.n_texture_ptr = mlx_load_png(game->config.n_texture);
-	game->config.s_texture_ptr = mlx_load_png(game->config.s_texture);
-	game->config.e_texture_ptr = mlx_load_png(game->config.e_texture);
-	game->config.w_texture_ptr = mlx_load_png(game->config.w_texture);
-	if (!game->config.n_texture_ptr || !game->config.s_texture_ptr
-		|| !game->config.e_texture_ptr || !game->config.w_texture_ptr)
-	{
-		printf("Error\n%s\n", mlx_strerror(mlx_errno));
-		return (0);
 	}
 	return (1);
 }

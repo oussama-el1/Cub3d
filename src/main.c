@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/16 11:10:59 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 18:09:06 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,14 @@ void	free_game(t_game *game)
 		free(game->config.e_texture);
 	if (game->config.w_texture)
 		free(game->config.w_texture);
-	if (game->map.lines)
+	if (game->map.map)
 	{
 		i = 0;
 		while (i < game->map.height)
 		{
-			free(game->map.lines[i]);
+			free(game->map.map[i]);
 			i++;
 		}
-		free(game->map.lines);
 	}
 	delete_textures(game);
 	if (game->mlx)
@@ -81,7 +80,7 @@ void	print_map(t_game game)
 	printf("Map width: %d\n", game.map.width);
 	while (i < game.map.height)
 	{
-		printf("Map line %d: %s|\n", i + 1, game.map.lines[i]);
+		printf("Map line %d: %s|\n", i + 1, game.map.map[i]);
 		i++;
 	}
 	printf("---------- end of parsing result ----------\n");

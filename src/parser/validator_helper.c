@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:21:45 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 17:22:16 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 19:11:06 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,18 +40,41 @@ bool	pad_map_lines(t_map *map)
 	i = 0;
 	while (i < map->height)
 	{
-		len = ft_strlen(map->lines[i]);
+		len = ft_strlen(map->map[i]);
 		if (len < map->width)
 		{
 			if (!creat_padding(&temp, map->width - len))
 				return (free(temp), false);
-			new_line = ft_strjoin_and_free(map->lines[i], temp);
+			new_line = ft_strjoin_and_free(map->map[i], temp);
 			if (!new_line)
 				return (free(temp), false);
-			map->lines[i] = new_line;
+			map->map[i] = new_line;
 			free(temp);
 		}
 		i++;
 	}
 	return (true);
+}
+
+void	init_game(t_game *g)
+{
+	g->img = NULL;
+	g->p_img = NULL;
+	g->mlx = NULL;
+	g->map.lines = NULL;
+	g->map.map = NULL;
+	g->config.config_count = 0;
+	g->config.n_texture_ptr = NULL;
+	g->config.s_texture_ptr = NULL;
+	g->config.w_texture_ptr = NULL;
+	g->config.e_texture_ptr = NULL;
+	g->config.n_texture = NULL;
+	g->config.s_texture = NULL;
+	g->config.e_texture = NULL;
+	g->config.w_texture = NULL;
+	g->config.floor_color = (t_color){-1, -1, -1};
+	g->config.ceiling_color = (t_color){-1, -1, -1};
+	g->map.height = 0;
+	g->map.width = 0;
+	g->map.lines = NULL;
 }

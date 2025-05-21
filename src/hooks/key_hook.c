@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:19:42 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 17:38:59 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ bool	is_walkable(t_game *game, float x, float y)
 			if (px < 0 || px >= game->map.width
 				|| py < 0 || py >= game->map.height)
 				return (false);
-			if (game->map.lines[py][px] == '1')
+			if (game->map.map[py][px] == '1')
 				return (false);
 			j++;
 		}
@@ -46,25 +46,25 @@ void	check_key(t_game *game, mlx_key_data_t keydata,
 		mlx_close_window(game->mlx);
 	else if (keydata.key == MLX_KEY_UP)
 	{
-		*next_x += game->map.p_dx;
-		*next_y += game->map.p_dy;
+		*next_x += game->map.player.dx;
+		*next_y += game->map.player.dy;
 	}
 	else if (keydata.key == MLX_KEY_DOWN)
 	{
-		*next_x -= game->map.p_dx;
-		*next_y -= game->map.p_dy;
+		*next_x -= game->map.player.dx;
+		*next_y -= game->map.player.dy;
 	}
 	else if (keydata.key == MLX_KEY_LEFT)
 	{
-		game->map.p_a -= 0.1;
-		if (game->map.p_a < 0)
-			game->map.p_a += 2 * PI;
+		game->map.player.a -= 0.1;
+		if (game->map.player.a < 0)
+			game->map.player.a += 2 * PI;
 	}
 	else if (keydata.key == MLX_KEY_RIGHT)
 	{
-		game->map.p_a += 0.1;
-		if (game->map.p_a > 2 * PI)
-			game->map.p_a -= 2 * PI;
+		game->map.player.a += 0.1;
+		if (game->map.player.a > 2 * PI)
+			game->map.player.a -= 2 * PI;
 	}
 }
 
@@ -77,17 +77,17 @@ void	key_hook(mlx_key_data_t keydata, void *param)
 	if (keydata.action != MLX_PRESS && keydata.action != MLX_REPEAT)
 		return ;
 	game = (t_game *)param;
-	next_x = game->map.p_x;
-	next_y = game->map.p_y;
+	next_x = game->map.player.x;
+	next_y = game->map.player.y;
 	check_key(game, keydata, &next_x, &next_y);
-	game->map.p_dx = cosf(game->map.p_a) * 5;
-	game->map.p_dy = sinf(game->map.p_a) * 5;
+	game->map.player.dx = cosf(game->map.player.a) * 5;
+	game->map.player.dy = sinf(game->map.player.a) * 5;
 	if (keydata.key == MLX_KEY_UP || keydata.key == MLX_KEY_DOWN)
 	{
 		if (is_walkable(game, next_x, next_y))
 		{
-			game->map.p_x = next_x;
-			game->map.p_y = next_y;
+			game->map.player.x = next_x;
+			game->map.player.y = next_y;
 		}
 	}
 	if (game->p_img)

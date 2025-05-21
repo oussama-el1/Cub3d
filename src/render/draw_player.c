@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 18:33:25 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:31:21 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 15:18:23 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ static void	draw_direction(t_game *game)
 
 	cx = game->map.tile_width / 4;
 	cy = game->map.tile_height / 4;
-	end_x = cx + cosf(game->map.p_a) * cx;
-	end_y = cy + sinf(game->map.p_a) * cy;
+	end_x = cx + cosf(game->map.player.a) * cx;
+	end_y = cy + sinf(game->map.player.a) * cy;
 	line.x = cx;
 	line.y = cy;
 	line.x_inc = (end_x - cx) / fmaxf(fabsf(end_x - cx), fabsf(end_y - cy));
@@ -93,5 +93,6 @@ void	draw_player(t_game *game)
 	}
 	game->p_img = player;
 	draw_direction(game);
-	mlx_image_to_window(game->mlx, game->p_img, game->map.p_x, game->map.p_y);
+	mlx_image_to_window(game->mlx, game->p_img,
+		game->map.player.x, game->map.player.y);
 }

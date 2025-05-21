@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/01 05:44:43 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/13 17:41:04 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 15:19:56 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ char	*get_next_line(int fd)
 	if (!ft_strchr(rest_string, '\n'))
 	{
 		if (!read_from_file(&rest_string, fd))
-		return (NULL);
+			return (NULL);
 	}
 	if (!rest_string)
 		return (NULL);

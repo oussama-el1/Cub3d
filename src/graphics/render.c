@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 21:33:54 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:20:08 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 17:38:50 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,15 +66,15 @@ void	draw_2dmap(t_game *game)
 
 	game->map.tile_width = WIDTH / game->map.width;
 	game->map.tile_height = HEIGHT / game->map.height;
-	game->map.p_x = game->map.p_x * game->map.tile_width;
-	game->map.p_y = game->map.p_y * game->map.tile_height;
+	game->map.player.x = game->map.player.x * game->map.tile_width;
+	game->map.player.y = game->map.player.y * game->map.tile_height;
 	y = 0;
 	while (y < game->map.height)
 	{
 		x = 0;
 		while (x < game->map.width)
 		{
-			if (game->map.lines[y][x] == '1')
+			if (game->map.map[y][x] == '1')
 				color = 0xFFFFFFFF;
 			else
 				color = 0x000000FF;

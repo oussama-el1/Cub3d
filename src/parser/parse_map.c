@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:11:35 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 17:12:28 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 17:58:19 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,30 +17,15 @@ bool	parse_map_lines(int fd, char *first_line, t_map *map);
 bool	add_map_line(t_map *map, char *line);
 
 bool	add_map_line(t_map *map, char *line)
-{
-	char	**new_lines;
+{	
+	t_list	*node;
 	char	*dup;
-	int		i;
 
 	dup = ft_strdup(line);
 	if (!dup)
 		return (false);
-	new_lines = malloc(sizeof(char *) * (map->height + 2));
-	if (!new_lines)
-	{
-		free(dup);
-		return (false);
-	}
-	i = 0;
-	while (i < map->height)
-	{
-		new_lines[i] = map->lines[i];
-		i++;
-	}
-	new_lines[i++] = dup;
-	new_lines[i] = NULL;
-	free(map->lines);
-	map->lines = new_lines;
+	node = ft_lstnew(dup);
+	ft_lstadd_back(&map->lines, node);
 	map->height++;
 	return (true);
 }

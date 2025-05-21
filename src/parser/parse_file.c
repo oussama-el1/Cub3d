@@ -6,30 +6,33 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:25:37 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 19:10:27 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
-static void	init_game(t_game *g)
+static bool	create_2dmap(t_map *map)
 {
-	g->img = NULL;
-	g->p_img = NULL;
-	g->mlx = NULL;
-	g->config.n_texture_ptr = NULL;
-	g->config.s_texture_ptr = NULL;
-	g->config.w_texture_ptr = NULL;
-	g->config.e_texture_ptr = NULL;
-	g->config.n_texture = NULL;
-	g->config.s_texture = NULL;
-	g->config.e_texture = NULL;
-	g->config.w_texture = NULL;
-	g->config.floor_color = (t_color){-1, -1, -1};
-	g->config.ceiling_color = (t_color){-1, -1, -1};
-	g->map.height = 0;
-	g->map.width = 0;
-	g->map.lines = NULL;
+	t_list	*curr;
+	char	**newmap;
+	int		i;
+
+	newmap = (char **)malloc(sizeof(char *) * map->height + 1);
+	if (!newmap)
+		return (false);
+	i = 0;
+	curr = map->lines;
+	while (curr)
+	{
+		newmap[i] = ft_strdup((char *)curr->content);
+		curr = curr->next;
+		i++;
+	}
+	newmap[i] = NULL;
+	map->map = newmap;
+	ft_lstclear(&map->lines, free);
+	return (true);
 }
 
 static int	parse_map_lines_helper(t_game *game, int fd)
@@ -48,6 +51,8 @@ static int	parse_map_lines_helper(t_game *game, int fd)
 		return (free(line), close(fd), 0);
 	free(line);
 	close(fd);
+	if (!create_2dmap(&game->map))
+		return (false);
 	if (!pad_map_lines(&game->map))
 	{
 		printf("Error\nFailed to pad map lines\n");
@@ -93,14 +98,14 @@ static int	parse_config_section(t_game *game, int fd)
 	line = get_next_line(fd);
 	if (!line)
 		return (printf("Error\nEmpty file\n"), close(fd), 0);
-	while (line && game->config.config_count <= 6)
+	while (line && game->config.config_count < 6)
 	{
 		if (!handle_config_line(game, line, fd))
 			return (0);
-		if (game->config.config_count <= 6)
+		if (game->config.config_count != 6)
 			line = get_next_line(fd);
 	}
-	if (game->config.config_count <= 6)
+	if (game->config.config_count < 6)
 	{
 		free(line);
 		close(fd);

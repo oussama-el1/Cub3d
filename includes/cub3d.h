@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:36:08 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/21 19:10:56 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,19 +58,25 @@ typedef struct s_config
 	int				config_count;
 }	t_config;
 
+typedef struct s_player
+{
+	float			x;
+	float			y;
+	float			a;
+	float			dx;
+	float			dy;
+	char			dir;
+}	t_player;
+
 typedef struct s_map
 {
-	char			**lines;
-	int				width;
-	int				height;
-	int				tile_width;
-	int				tile_height;
-	float			p_x;
-	float			p_y;
-	float			p_a;
-	float			p_dx;
-	float			p_dy;
-	char			p_dir;
+	t_list		*lines;
+	char		**map;
+	int			width;
+	int			height;
+	int			tile_width;
+	int			tile_height;
+	t_player	player;
 }	t_map;
 
 typedef struct s_game
@@ -88,6 +94,7 @@ void	free_split(char **arr);
 int		ft_size(char **arr);
 void	remove_newline(char **line);
 bool	is_valid_number(char *str);
+void	init_game(t_game *g);
 
 int		parse_cub_file(const char *filepath, t_game *game);
 

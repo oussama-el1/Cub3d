@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 19:10:56 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/22 20:45:58 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define CUB3D_H
 
 # include "../gnl/get_next_line.h"
-# include "../libft/libft.h"
+# include "../lib/libft.h"
 # include <stdbool.h>
 # include <fcntl.h>
 # include <stdio.h>

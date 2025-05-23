@@ -24,7 +24,7 @@ GNL_SRCS = gnl/get_next_line.c gnl/get_next_line_utils.c
 GNL_OBJS = $(GNL_SRCS:.c=.o)
 GNL_HEADER = gnl/get_next_line.h
 
-LIBFT = libft/libft.a
+LIBFT = lib/libft.a
 
 MLX42_DIR = MLX42
 MLX42_LIB = $(MLX42_DIR)/build/libmlx42.a
@@ -32,7 +32,7 @@ MLX42_INC = -I$(MLX42_DIR)/include
 
 UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
-	MLX42_FLAGS = -framework Cocoa -framework OpenGL -framework IOKit -framework CoreVideo /mnt/homes/${USER}/.brew/opt/glfw/lib/libglfw3.a
+	MLX42_FLAGS = -framework Cocoa -framework OpenGL -framework IOKit -framework CoreVideo /mnt/homes/${USER}/homebrew/opt/glfw/lib/libglfw3.a
 else
 	MLX42_FLAGS = -ldl $(MLX42_DIR)/build/_deps/glfw-build/src/libglfw3.a -pthread -lm -lX11
 endif
@@ -40,10 +40,10 @@ endif
 all: $(NAME)
 
 $(NAME): $(OBJ) $(GNL_OBJS) $(LIBFT) $(MLX42_LIB)
-	$(CC) $(CFLAGS) $(OBJ) $(GNL_OBJS) -Llibft -lft $(MLX42_LIB) $(MLX42_INC) $(MLX42_FLAGS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJ) $(GNL_OBJS) -Llib -lft $(MLX42_LIB) $(MLX42_INC) $(MLX42_FLAGS) -o $(NAME)
 
 $(LIBFT):
-	make -C libft bonus
+	make -C lib bonus
 
 $(MLX42_LIB):
 	cmake -B $(MLX42_DIR)/build $(MLX42_DIR)
@@ -56,11 +56,11 @@ $(GNL_OBJS): %.o: %.c $(GNL_HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	make -C libft clean
+	make -C lib clean
 	rm -f $(OBJ) $(GNL_OBJS)
 
 fclean: clean
-	make -C libft fclean
+	make -C lib fclean
 	rm -f $(NAME)
 
 re: fclean all

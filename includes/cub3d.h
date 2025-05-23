@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/22 16:48:59 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/23 09:31:46 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define CUB3D_H
 
 # include "../gnl/get_next_line.h"
-# include "../libft/libft.h"
+# include "../lib/libft.h"
 # include <stdbool.h>
 # include <fcntl.h>
 # include <stdio.h>
@@ -25,6 +25,7 @@
 
 # define WIDTH 1200
 # define HEIGHT 800
+#define PI 3.14159265358979323846
 
 typedef struct s_vector
 {
@@ -32,10 +33,11 @@ typedef struct s_vector
 	int	y;
 }	t_vector;
 
+
 typedef struct s_raycast
 {
 	double	camera_x;
-	t_vec	ray;
+	t_vector	ray;
 }	t_raycast;
 
 typedef struct s_line

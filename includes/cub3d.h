@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/22 20:45:58 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/23 00:54:06 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,13 @@
 # include <math.h>
 # include "../MLX42/include/MLX42/MLX42.h"
 
-# define WIDTH 1200
-# define HEIGHT 800
+# define WIDTH 832
+# define HEIGHT 512
 # define PI 3.14159265358979323846
+# define TILE 64
+# define MOVE_SPEED 5
+# define ROTATION_SPEED 0.25
+# define PLAYER_SIZE 30
 
 typedef struct s_line
 {
@@ -74,8 +78,6 @@ typedef struct s_map
 	char		**map;
 	int			width;
 	int			height;
-	int			tile_width;
-	int			tile_height;
 	t_player	player;
 }	t_map;
 

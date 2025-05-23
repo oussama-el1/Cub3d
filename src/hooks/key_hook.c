@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 17:38:59 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/22 23:48:59 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@ bool	is_walkable(t_game *game, float x, float y)
 	int	j;
 
 	i = 0;
-	while (i < game->map.tile_height / 2)
+	while (i < TILE / 2)
 	{
 		j = 0;
-		while (j < game->map.tile_width / 2)
+		while (j < TILE / 2)
 		{
-			px = (int)(x + j) / game->map.tile_width;
-			py = (int)(y + i) / game->map.tile_height;
+			px = (int)(x + j) / TILE;
+			py = (int)(y + i) / TILE;
 			if (px < 0 || px >= game->map.width
 				|| py < 0 || py >= game->map.height)
 				return (false);
@@ -42,9 +42,21 @@ bool	is_walkable(t_game *game, float x, float y)
 void	check_key(t_game *game, mlx_key_data_t keydata,
 			float *next_x, float *next_y)
 {
-	if (keydata.key == MLX_KEY_ESCAPE)
-		mlx_close_window(game->mlx);
-	else if (keydata.key == MLX_KEY_UP)
+	if (keydata.key == MLX_KEY_LEFT)
+	{
+		game->map.player.a -= ROTATION_SPEED;
+		if (game->map.player.a < 0)
+			game->map.player.a += 2 * PI;
+	}
+	else if (keydata.key == MLX_KEY_RIGHT)
+	{
+		game->map.player.a += ROTATION_SPEED;
+		if (game->map.player.a > 2 * PI)
+			game->map.player.a -= 2 * PI;
+	}
+	game->map.player.dx = cosf(game->map.player.a) * MOVE_SPEED;
+	game->map.player.dy = sinf(game->map.player.a) * MOVE_SPEED;
+	if (keydata.key == MLX_KEY_UP)
 	{
 		*next_x += game->map.player.dx;
 		*next_y += game->map.player.dy;
@@ -54,34 +66,23 @@ void	check_key(t_game *game, mlx_key_data_t keydata,
 		*next_x -= game->map.player.dx;
 		*next_y -= game->map.player.dy;
 	}
-	else if (keydata.key == MLX_KEY_LEFT)
-	{
-		game->map.player.a -= 0.1;
-		if (game->map.player.a < 0)
-			game->map.player.a += 2 * PI;
-	}
-	else if (keydata.key == MLX_KEY_RIGHT)
-	{
-		game->map.player.a += 0.1;
-		if (game->map.player.a > 2 * PI)
-			game->map.player.a -= 2 * PI;
-	}
 }
+
 
 void	key_hook(mlx_key_data_t keydata, void *param)
 {
+	t_game	*game;
 	float	next_x;
 	float	next_y;
-	t_game	*game;
 
-	if (keydata.action != MLX_PRESS && keydata.action != MLX_REPEAT)
-		return ;
 	game = (t_game *)param;
 	next_x = game->map.player.x;
 	next_y = game->map.player.y;
+	if (keydata.action != MLX_PRESS && keydata.action != MLX_REPEAT)
+		return ;
+	else if (keydata.key == MLX_KEY_ESCAPE)
+		mlx_close_window(game->mlx);
 	check_key(game, keydata, &next_x, &next_y);
-	game->map.player.dx = cosf(game->map.player.a) * 5;
-	game->map.player.dy = sinf(game->map.player.a) * 5;
 	if (keydata.key == MLX_KEY_UP || keydata.key == MLX_KEY_DOWN)
 	{
 		if (is_walkable(game, next_x, next_y))

@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 17:38:07 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/22 23:05:13 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,8 @@ static bool	find_player_helper(t_map *map, int i, int j, int *found)
 		|| map->map[i][j] == 'E' || map->map[i][j] == 'W')
 	{
 		(*found)++;
-		map->player.x = j;
-		map->player.y = i;
+		map->player.x = j * TILE;
+		map->player.y = i * TILE;
 		map->player.dir = map->map[i][j];
 		if (map->player.dir == 'N')
 			map->player.a = 3 * PI / 2;

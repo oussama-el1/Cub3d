@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 18:33:25 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 15:18:23 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/23 01:21:52 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,7 @@ static void	draw_thick_pixel(t_game *game, int x, int y)
 		{
 			px = x + ox;
 			py = y + oy;
-			if (px >= 0 && px < game->map.tile_width / 2
-				&& py >= 0 && py < game->map.tile_height / 2)
+			if (px >= 0 && px < TILE / 2 && py >= 0 && py < TILE / 2)
 				mlx_put_pixel(game->p_img, px, py, (uint32_t)0xFF0000FF);
 			oy++;
 		}
@@ -58,8 +57,8 @@ static void	draw_direction(t_game *game)
 	float	end_x;
 	float	end_y;
 
-	cx = game->map.tile_width / 4;
-	cy = game->map.tile_height / 4;
+	cx = PLAYER_SIZE / 2;
+	cy = PLAYER_SIZE / 2;
 	end_x = cx + cosf(game->map.player.a) * cx;
 	end_y = cy + sinf(game->map.player.a) * cy;
 	line.x = cx;
@@ -74,19 +73,27 @@ void	draw_player(t_game *game)
 {
 	int			x;
 	int			y;
+	int			radius;
+	int			cx;
+	int			cy;
 	mlx_image_t	*player;
 
-	player = mlx_new_image(game->mlx,
-			game->map.tile_width / 2, game->map.tile_height / 2);
+	radius = PLAYER_SIZE / 2;
+	cx = radius;
+	cy = radius;
+	player = mlx_new_image(game->mlx, PLAYER_SIZE, PLAYER_SIZE);
 	if (!player)
 		return ;
 	y = 0;
-	while (y < game->map.tile_height / 2)
+	while (y < PLAYER_SIZE)
 	{
 		x = 0;
-		while (x < game->map.tile_width / 2)
+		while (x < PLAYER_SIZE)
 		{
-			mlx_put_pixel(player, x, y, (uint32_t)0x537D5DFF);
+			int dx = x - cx;
+			int dy = y - cy;
+			if (dx * dx + dy * dy <= radius * radius)
+				mlx_put_pixel(player, x, y, 0x537D5DFF);
 			x++;
 		}
 		y++;
@@ -96,3 +103,4 @@ void	draw_player(t_game *game)
 	mlx_image_to_window(game->mlx, game->p_img,
 		game->map.player.x, game->map.player.y);
 }
+

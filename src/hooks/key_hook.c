@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/22 23:48:59 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/24 23:05:19 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,8 @@ void	key_hook(mlx_key_data_t keydata, void *param)
 			game->map.player.y = next_y;
 		}
 	}
-	if (game->p_img)
-		mlx_delete_image(game->mlx, game->p_img);
+	set_background(game);
+	draw_2dmap(game);
 	draw_player(game);
+	cast_rays(game);
 }

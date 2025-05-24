@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:21:45 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 19:11:06 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/24 21:39:30 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ bool	pad_map_lines(t_map *map)
 void	init_game(t_game *g)
 {
 	g->img = NULL;
-	g->p_img = NULL;
+	// g->p_img = NULL;
 	g->mlx = NULL;
 	g->map.lines = NULL;
 	g->map.map = NULL;

@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/23 00:54:06 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/24 23:04:03 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,15 +21,19 @@
 # include <errno.h>
 # include <string.h>
 # include <math.h>
+# include <limits.h>
 # include "../MLX42/include/MLX42/MLX42.h"
 
-# define WIDTH 832
-# define HEIGHT 512
+# define WIDTH 2000
+# define HEIGHT 2000
 # define PI 3.14159265358979323846
-# define TILE 64
+# define TILE 128
 # define MOVE_SPEED 5
 # define ROTATION_SPEED 0.25
 # define PLAYER_SIZE 30
+# define FOV 60 * (PI / 180)
+# define RAY_WIDTH 1
+# define NUM_RAYS (WIDTH / RAY_WIDTH)
 
 typedef struct s_line
 {
@@ -81,13 +85,25 @@ typedef struct s_map
 	t_player	player;
 }	t_map;
 
+
+typedef struct s_hit {
+	float hit_x;
+	float hit_y;
+	float distance;
+} t_hit;
+
+typedef struct s_ray {
+	float angle;
+	t_hit hit;
+} t_ray;
+
 typedef struct s_game
 {
 	t_map			map;
 	t_config		config;
 	mlx_t			*mlx;
 	mlx_image_t		*img;
-	mlx_image_t		*p_img;
+	t_ray			rays[NUM_RAYS];
 }	t_game;
 
 char	*skip_spaces(char *line);
@@ -125,5 +141,6 @@ void	set_background(t_game *game);
 void	draw_player(t_game *game);
 void	key_hook(mlx_key_data_t keydata, void *param);
 void	draw_2dmap(t_game *game);
+void	cast_rays(t_game *game);
 
 #endif

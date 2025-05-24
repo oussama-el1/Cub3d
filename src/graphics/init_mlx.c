@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/18 11:03:44 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/22 23:05:28 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:40:45 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ bool	init_mlx(t_game *game)
 	set_background(game);
 	draw_2dmap(game);
 	draw_player(game);
+	cast_rays(game);
 	mlx_key_hook(game->mlx, key_hook, game);
 	return (true);
 }

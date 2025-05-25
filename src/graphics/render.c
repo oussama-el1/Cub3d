@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 21:33:54 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/23 00:43:05 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/25 19:10:26 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,47 +14,35 @@
 
 void	set_background(t_game *game)
 {
-	int			x;
-	int			y;
-	uint32_t	color;
+	int width = (int)(WIDTH * SCALE);
+	int height = (int)(HEIGHT * SCALE);
+	uint32_t color = 0x27548AFF;
 
-	x = 0;
-	y = 0;
-	color = 0xDCDCDC;
-	while (y < HEIGHT)
+	for (int y = 0; y < height; y++)
 	{
-		x = 0;
-		while (x < WIDTH)
-		{
-			mlx_put_pixel(game->img, x, y, color);
-			x++;
-		}
-		y++;
+		for (int x = 0; x < width; x++)
+			mlx_put_pixel(game->img, x * SCALE, y * SCALE, color);
 	}
 }
 
-static void	draw_2dmap_helper(t_game *game, int x, int y, uint32_t color)
+static void	draw_2dmap_helper(t_game *game, int map_x,
+		int map_y, uint32_t color)
 {
-	int	dx;
-	int	dy;
-	int	px;
-	int	py;
+	int	px, py;
+	int	tile_scaled = (int)(TILE * SCALE);
 
-	dy = 0;
-	while (dy < TILE)
+	for (int dy = 0; dy < tile_scaled; dy++)
 	{
-		dx = 0;
-		while (dx < TILE)
+		for (int dx = 0; dx < tile_scaled; dx++)
 		{
-			px = x * TILE + dx;
-			py = y * TILE + dy;
+			px = map_x * tile_scaled + dx;
+			py = map_y * tile_scaled + dy;
+
 			if (dx == 0 || dy == 0)
 				mlx_put_pixel(game->img, px, py, 0x000000FF);
 			else
 				mlx_put_pixel(game->img, px, py, color);
-			dx++;
 		}
-		dy++;
 	}
 }
 

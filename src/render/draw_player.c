@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 18:33:25 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/24 21:45:38 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/25 19:08:10 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,28 +71,22 @@
 
 void	draw_player(t_game *game)
 {
-	int			x;
-	int			y;
-	int			radius;
-	int			cx;
-	int			cy;
+	int		radius = (int)(PLAYER_SIZE / 2 * SCALE);
+	int		cx = (int)((game->map.player.x + PLAYER_SIZE / 2) * SCALE);
+	int		cy = (int)((game->map.player.y + PLAYER_SIZE / 2) * SCALE);
+	int		x_start = (int)(game->map.player.x * SCALE);
+	int		y_start = (int)(game->map.player.y * SCALE);
+	int		x_end = x_start + (int)(PLAYER_SIZE * SCALE);
+	int		y_end = y_start + (int)(PLAYER_SIZE * SCALE);
 
-	radius = PLAYER_SIZE / 2;
-	cx = radius + game->map.player.x;
-	cy = radius + game->map.player.y;
-	y = game->map.player.y;
-	while (y < PLAYER_SIZE + game->map.player.y)
+	for (int y = y_start; y < y_end; y++)
 	{
-		x = game->map.player.x;
-		while (x < PLAYER_SIZE + game->map.player.x)
+		for (int x = x_start; x < x_end; x++)
 		{
 			int dx = x - cx;
 			int dy = y - cy;
 			if (dx * dx + dy * dy <= radius * radius)
-				mlx_put_pixel(game->img, x, y, 0x27548AFF);
-			x++;
+				mlx_put_pixel(game->img, x, y, 0xFF0000FF);
 		}
-		y++;
 	}
 }
-

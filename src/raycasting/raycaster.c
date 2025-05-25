@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 00:40:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/24 23:03:08 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/25 23:00:22 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,35 +19,33 @@ void normalize_angle(t_ray *ray)
 		ray->angle += 2 * PI;
 }
 
-void	render_ray(t_game *game, int ray_id)
+void render_ray(t_game *game, int ray_id)
 {
-	t_ray	*ray = &game->rays[ray_id];
+	t_ray *ray = &game->rays[ray_id];
 
-	float	start_x = game->map.player.x + PLAYER_SIZE / 2;
-	float	start_y = game->map.player.y + PLAYER_SIZE / 2;
-	float	end_x = ray->hit.hit_x;
-	float	end_y = ray->hit.hit_y;
+	float start_x = (game->map.player.x + PLAYER_SIZE / 2.0f) * SCALE;
+	float start_y = (game->map.player.y + PLAYER_SIZE / 2.0f) * SCALE;
+	float end_x = ray->hit.hit_x * SCALE;
+	float end_y = ray->hit.hit_y * SCALE;
 
-	float	dx = end_x - start_x;
-	float	dy = end_y - start_y;
-	int		steps = (int)fmaxf(fabsf(dx), fabsf(dy));
+	float dx = end_x - start_x;
+	float dy = end_y - start_y;
+	int steps = (int)fmaxf(fabsf(dx), fabsf(dy));
 	if (steps == 0) steps = 1;
 
-	float	x_inc = dx / steps;
-	float	y_inc = dy / steps;
-	float	x = start_x;
-	float	y = start_y;
+	float x_inc = dx / steps;
+	float y_inc = dy / steps;
+	float x = start_x;
+	float y = start_y;
 
-	int i = 0;
-	while (i <= steps)
+	for (int i = 0; i <= steps; i++)
 	{
 		int px = (int)x;
 		int py = (int)y;
-		if (px >= 0 && px < WIDTH && py >= 0 && py < HEIGHT)
+		if (px >= 0 && px < WIDTH * SCALE && py >= 0 && py < HEIGHT * SCALE)
 			mlx_put_pixel(game->img, px, py, 0x8E1616FF);
 		x += x_inc;
 		y += y_inc;
-		i++;
 	}
 }
 
@@ -135,7 +133,6 @@ t_hit vertical_intersection(t_game *game, int rayId, int facing_down, int facing
 	return hit;
 }
 
-
 void cast_ray(t_game *game, int rayId)
 {
 	t_ray *ray = &game->rays[rayId];
@@ -164,7 +161,7 @@ void	cast_rays(t_game *game)
 		game->rays[i].angle = r_angle;
 		normalize_angle(&game->rays[i]);
 		cast_ray(game, i);
-		render_ray(game, i);
+		// render_ray(game, i);
 		r_angle += FOV / NUM_RAYS; 
 		i++;
 	}

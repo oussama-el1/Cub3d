@@ -6,11 +6,28 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/24 23:05:19 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/25 23:00:08 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
+
+void clear_image(t_game *game, uint32_t color)
+{
+	uint32_t x, y;
+
+	y = 0;
+	while (y < game->img->height)
+	{
+		x = 0;
+		while (x < game->img->width)
+		{
+			mlx_put_pixel(game->img, x, y, color);
+			x++;
+		}
+		y++;
+	}
+}
 
 bool	is_walkable(t_game *game, float x, float y)
 {
@@ -68,7 +85,6 @@ void	check_key(t_game *game, mlx_key_data_t keydata,
 	}
 }
 
-
 void	key_hook(mlx_key_data_t keydata, void *param)
 {
 	t_game	*game;
@@ -91,8 +107,10 @@ void	key_hook(mlx_key_data_t keydata, void *param)
 			game->map.player.y = next_y;
 		}
 	}
-	set_background(game);
-	draw_2dmap(game);
-	draw_player(game);
+	clear_image(game, 0x222831FF);
+	// set_background(game);
+	// draw_2dmap(game);
+	// draw_player(game);
 	cast_rays(game);
+	render_walls(game);
 }

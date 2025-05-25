@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/24 23:04:03 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/25 22:51:53 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,17 @@
 # include <limits.h>
 # include "../MLX42/include/MLX42/MLX42.h"
 
-# define WIDTH 2000
-# define HEIGHT 2000
+# define WIDTH 1800
+# define HEIGHT 1200
 # define PI 3.14159265358979323846
 # define TILE 128
-# define MOVE_SPEED 5
+# define MOVE_SPEED 10
 # define ROTATION_SPEED 0.25
 # define PLAYER_SIZE 30
 # define FOV 60 * (PI / 180)
 # define RAY_WIDTH 1
 # define NUM_RAYS (WIDTH / RAY_WIDTH)
+# define SCALE 0.2
 
 typedef struct s_line
 {
@@ -142,5 +143,7 @@ void	draw_player(t_game *game);
 void	key_hook(mlx_key_data_t keydata, void *param);
 void	draw_2dmap(t_game *game);
 void	cast_rays(t_game *game);
+void	render_walls(t_game *game);
+void	clear_image(t_game *game, uint32_t color);
 
 #endif

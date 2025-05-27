@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/25 22:51:53 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/27 01:30:11 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,17 +24,17 @@
 # include <limits.h>
 # include "../MLX42/include/MLX42/MLX42.h"
 
-# define WIDTH 1800
-# define HEIGHT 1200
+# define WIDTH 1400
+# define HEIGHT 800
 # define PI 3.14159265358979323846
-# define TILE 128
+# define TILE 32
 # define MOVE_SPEED 10
-# define ROTATION_SPEED 0.25
-# define PLAYER_SIZE 30
+# define ROTATION_SPEED 0.2
+# define PLAYER_SIZE 10
 # define FOV 60 * (PI / 180)
 # define RAY_WIDTH 1
 # define NUM_RAYS (WIDTH / RAY_WIDTH)
-# define SCALE 0.2
+# define SCALE 0.1
 
 typedef struct s_line
 {
@@ -88,9 +88,11 @@ typedef struct s_map
 
 
 typedef struct s_hit {
-	float hit_x;
-	float hit_y;
-	float distance;
+	float	hit_x;
+	float	hit_y;
+	float	distance;
+	bool	is_vertical;
+	bool	is_horizontal;
 } t_hit;
 
 typedef struct s_ray {
@@ -145,5 +147,6 @@ void	draw_2dmap(t_game *game);
 void	cast_rays(t_game *game);
 void	render_walls(t_game *game);
 void	clear_image(t_game *game, uint32_t color);
+void	mini_map(t_game *game);
 
 #endif

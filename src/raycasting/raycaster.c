@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 00:40:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/25 23:00:22 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/27 01:33:01 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ t_hit vertical_intersection(t_game *game, int rayId, int facing_down, int facing
 
 	while (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT)
 	{
-		int tile_x = (int)((x - (facing_left ? 1 : 0)) / TILE); // Corrected
+		int tile_x = (int)((x - (facing_left ? 1 : 0)) / TILE);
 		int tile_y = (int)(y / TILE);
 
 		if (tile_y >= 0 && tile_y < game->map.height &&
@@ -133,20 +133,31 @@ t_hit vertical_intersection(t_game *game, int rayId, int facing_down, int facing
 	return hit;
 }
 
-void cast_ray(t_game *game, int rayId)
+static void	cast_ray(t_game *game, int rayId)
 {
-	t_ray *ray = &game->rays[rayId];
+	t_ray	*ray;
+	int		facing_down;
+	int		facing_left;
+	t_hit	hit_h;
+	t_hit	hit_v;
 
-	int facing_down = ray->angle > 0 && ray->angle < PI;
-	int facing_left = ray->angle > 0.5f * PI && ray->angle < 1.5f * PI;
-
-	t_hit hit_h = horizontal_intersection(game, rayId, facing_down, facing_left);
-	t_hit hit_v = vertical_intersection(game, rayId, facing_down, facing_left);
-
+	ray = &game->rays[rayId];
+	facing_down = ray->angle > 0 && ray->angle < PI;
+	facing_left = ray->angle > 0.5f * PI && ray->angle < 1.5f * PI;
+	hit_h = horizontal_intersection(game, rayId, facing_down, facing_left);
+	hit_v = vertical_intersection(game, rayId, facing_down, facing_left);
 	if (hit_v.distance < hit_h.distance)
+	{
+		hit_v.is_vertical = true;
+		hit_v.is_horizontal = false;
 		ray->hit = hit_v;
+	}
 	else
+	{
+		hit_h.is_vertical = false;
+		hit_h.is_horizontal = true;
 		ray->hit = hit_h;
+	}
 }
 
 void	cast_rays(t_game *game)
@@ -161,7 +172,7 @@ void	cast_rays(t_game *game)
 		game->rays[i].angle = r_angle;
 		normalize_angle(&game->rays[i]);
 		cast_ray(game, i);
-		// render_ray(game, i);
+		render_ray(game, i);
 		r_angle += FOV / NUM_RAYS; 
 		i++;
 	}

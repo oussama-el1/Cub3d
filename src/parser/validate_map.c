@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/22 23:05:13 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/26 21:33:36 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,6 @@ static bool	find_player_helper(t_map *map, int i, int j, int *found)
 			map->player.a = 0;
 		else if (map->player.dir == 'W')
 			map->player.a = PI;
-		map->player.dx = cos(map->player.a) * 5;
-		map->player.dx = sin(map->player.a) * 5;
 	}
 	return (true);
 }

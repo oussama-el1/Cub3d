@@ -6,13 +6,13 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/25 23:00:08 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/27 01:30:35 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
-void clear_image(t_game *game, uint32_t color)
+void	clear_image(t_game *game, uint32_t color)
 {
 	uint32_t x, y;
 
@@ -37,10 +37,10 @@ bool	is_walkable(t_game *game, float x, float y)
 	int	j;
 
 	i = 0;
-	while (i < TILE / 2)
+	while (i < PLAYER_SIZE / 2)
 	{
 		j = 0;
-		while (j < TILE / 2)
+		while (j < PLAYER_SIZE / 2)
 		{
 			px = (int)(x + j) / TILE;
 			py = (int)(y + i) / TILE;
@@ -54,6 +54,31 @@ bool	is_walkable(t_game *game, float x, float y)
 		i++;
 	}
 	return (true);
+}
+
+static void	check_key_move(t_game *game, mlx_key_data_t keydata,
+			float *next_x, float *next_y)
+{
+	if (keydata.key == MLX_KEY_W)
+	{
+		*next_x += game->map.player.dx;
+		*next_y += game->map.player.dy;
+	}
+	else if (keydata.key == MLX_KEY_S)
+	{
+		*next_x -= game->map.player.dx;
+		*next_y -= game->map.player.dy;
+	}
+	else if (keydata.key == MLX_KEY_D)
+	{
+		*next_x -= game->map.player.dy;
+		*next_y += game->map.player.dx;
+	}
+	else if (keydata.key == MLX_KEY_A)
+	{
+		*next_x += game->map.player.dy;
+		*next_y -= game->map.player.dx;
+	}
 }
 
 void	check_key(t_game *game, mlx_key_data_t keydata,
@@ -73,16 +98,7 @@ void	check_key(t_game *game, mlx_key_data_t keydata,
 	}
 	game->map.player.dx = cosf(game->map.player.a) * MOVE_SPEED;
 	game->map.player.dy = sinf(game->map.player.a) * MOVE_SPEED;
-	if (keydata.key == MLX_KEY_UP)
-	{
-		*next_x += game->map.player.dx;
-		*next_y += game->map.player.dy;
-	}
-	else if (keydata.key == MLX_KEY_DOWN)
-	{
-		*next_x -= game->map.player.dx;
-		*next_y -= game->map.player.dy;
-	}
+	check_key_move(game, keydata, next_x, next_y);
 }
 
 void	key_hook(mlx_key_data_t keydata, void *param)
@@ -99,7 +115,8 @@ void	key_hook(mlx_key_data_t keydata, void *param)
 	else if (keydata.key == MLX_KEY_ESCAPE)
 		mlx_close_window(game->mlx);
 	check_key(game, keydata, &next_x, &next_y);
-	if (keydata.key == MLX_KEY_UP || keydata.key == MLX_KEY_DOWN)
+	if (keydata.key == MLX_KEY_W || keydata.key == MLX_KEY_A
+		|| keydata.key == MLX_KEY_S || keydata.key == MLX_KEY_D)
 	{
 		if (is_walkable(game, next_x, next_y))
 		{
@@ -108,9 +125,7 @@ void	key_hook(mlx_key_data_t keydata, void *param)
 		}
 	}
 	clear_image(game, 0x222831FF);
-	// set_background(game);
-	// draw_2dmap(game);
-	// draw_player(game);
+	mini_map(game);
 	cast_rays(game);
 	render_walls(game);
 }

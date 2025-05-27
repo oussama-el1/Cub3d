@@ -6,11 +6,19 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/18 11:03:44 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/25 23:00:03 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/27 01:30:32 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
+
+
+void mini_map(t_game *game)
+{
+	set_background(game);
+	draw_2dmap(game);
+	draw_player(game);
+}
 
 bool	init_mlx(t_game *game)
 {
@@ -27,9 +35,7 @@ bool	init_mlx(t_game *game)
 		return (false);
 	}
 	clear_image(game, 0x222831FF);
-	// set_background(game);
-	// draw_2dmap(game);
-	// draw_player(game);
+	mini_map(game);
 	cast_rays(game);
 	render_walls(game);
 	mlx_key_hook(game->mlx, key_hook, game);

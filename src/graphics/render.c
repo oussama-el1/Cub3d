@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 21:33:54 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/25 19:10:26 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/27 01:23:29 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ void	draw_2dmap(t_game *game)
 		{
 			if (game->map.map[y][x] == '1')
 				color = 0x000000FF;
+			else if (game->map.map[y][x] == ' ')
+				color = 0xFFFFFF00;
 			else
 				color = 0xFFFFFFFF;
 			draw_2dmap_helper(game, x, y, color);

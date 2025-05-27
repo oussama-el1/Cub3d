@@ -3,21 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:11:35 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 17:58:19 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/26 19:13:06 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-bool	start_map_parsing(char *line);
-bool	parse_map_lines(int fd, char *first_line, t_map *map);
-bool	add_map_line(t_map *map, char *line);
-
-bool	add_map_line(t_map *map, char *line)
-{	
+static bool	add_map_line(t_map *map, char *line)
+{
 	t_list	*node;
 	char	*dup;
 
@@ -75,4 +71,31 @@ bool	parse_map_lines(int fd, char *first_line, t_map *map)
 		line = get_next_line(fd);
 	}
 	return (true);
+}
+
+bool	validate_file_ext(char *filename)
+{
+	int	len;
+
+	len = ft_strlen(filename);
+	if (len < 4)
+		return (false);
+	return (!ft_strcmp(filename + len - 4, ".cub"));
+}
+
+int	cub_parse(int ac, char **av, t_game *game)
+{
+	if (ac != 2)
+	{
+		printf("Error\nInvalid number of");
+		printf("arguments\nUsage: ./cub3D ./map.cub\n");
+		return (1);
+	}
+	if (!validate_file_ext(av[1]))
+		return (printf("Error\nInvalid file extention\n"), 1);
+	if (!parse_cub_file(av[1], game))
+		return (free_game(game), 1);
+	if (!inherit_from_map(&game->map, &game->data))
+		return (free_game(game), 1);
+	return (0);
 }

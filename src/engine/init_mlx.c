@@ -3,32 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   init_mlx.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/18 11:03:44 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:05:34 by oel-hadr         ###   ########.fr       */
+/*   Created: 2025/05/23 10:34:34 by yslami            #+#    #+#             */
+/*   Updated: 2025/05/27 11:36:20 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-bool	init_mlx(t_game *game)
+int	init_mlx(t_data *data, t_map map)
 {
-	game->mlx = mlx_init(WIDTH, HEIGHT, "Cub3D", true);
-	if (!game->mlx)
+	data->mlx.mlx_ptr = mlx_init(WIDTH, HEIGHT, "Cub3D", false);
+	if (!data->mlx.mlx_ptr)
 	{
 		printf("Error\n%s\n", mlx_strerror(mlx_errno));
-		return (false);
+		return (0);
 	}
-	game->img = mlx_new_image(game->mlx, WIDTH, HEIGHT);
-	if (!game->img || mlx_image_to_window(game->mlx, game->img, 0, 0) == -1)
+	data->mlx.img = mlx_new_image(data->mlx.mlx_ptr, map.width, map.height);
+	if (!data->mlx.img)
 	{
 		printf("Error\n%s\n", mlx_strerror(mlx_errno));
-		return (false);
+		return (0);
 	}
-	set_background(game);
-	draw_2dmap(game);
-	draw_player(game);
-	mlx_key_hook(game->mlx, key_hook, game);
-	return (true);
+	if (mlx_image_to_window(data->mlx.mlx_ptr, data->mlx.img, 0, 0) == -1)
+	{
+		printf("Error\n%s\n", mlx_strerror(mlx_errno));
+		return (0);
+	}
+	return (1);
 }

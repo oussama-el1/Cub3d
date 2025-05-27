@@ -3,26 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   parse_config.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:27:10 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/25 18:00:18 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-bool	parse_config_line(char *line, t_config *config);
+bool	parse_config_line(char *line, t_data *data);
 bool	is_config_line(const char *line);
 
-bool	load_textures(t_game *game)
+bool	load_textures(t_game *g)
 {
-	game->config.n_texture_ptr = mlx_load_png(game->config.n_texture);
-	game->config.s_texture_ptr = mlx_load_png(game->config.s_texture);
-	game->config.e_texture_ptr = mlx_load_png(game->config.e_texture);
-	game->config.w_texture_ptr = mlx_load_png(game->config.w_texture);
-	if (!game->config.n_texture_ptr || !game->config.s_texture_ptr
-		|| !game->config.e_texture_ptr || !game->config.w_texture_ptr)
+	g->data.texs = (t_tex *)malloc(4 * sizeof(t_tex));
+	if (!g->data.texs)
+		rerturn (0);
+	g->data.texs[NO].tex = mlx_load_png(g->data.texs[NO].path);
+	g->data.texs[SO].tex = mlx_load_png(g->data.texs[SO].path);
+	g->data.texs[WE].tex = mlx_load_png(g->data.texs[WE].path);
+	g->data.texs[EA].tex = mlx_load_png(g->data.texs[EA].path);
+	if (!g->data.texs[NO].tex || !g->data.texs[SO].tex ||
+		!g->data.texs[WE].tex || !g->data.texs[EA].tex)
 	{
 		printf("Error\n%s\n", mlx_strerror(mlx_errno));
 		return (0);
@@ -61,7 +64,7 @@ bool	is_config_line(const char *line)
 	return (false);
 }
 
-bool	parse_config_line(char *line, t_config *config)
+bool	parse_config_line(char *line, t_data *data)
 {
 	char	**splitted;
 
@@ -70,21 +73,21 @@ bool	parse_config_line(char *line, t_config *config)
 		return (free_split(splitted), false);
 	if (texture_identifier(splitted[0]))
 	{
-		if (!ft_strcmp(splitted[0], "NO") && !config->n_texture)
-			return (parse_texture(splitted, &config->n_texture));
-		else if (!ft_strcmp(splitted[0], "SO") && !config->s_texture)
-			return (parse_texture(splitted, &config->s_texture));
-		else if (!ft_strcmp(splitted[0], "EA") && !config->e_texture)
-			return (parse_texture(splitted, &config->e_texture));
-		else if (!ft_strcmp(splitted[0], "WE") && !config->w_texture)
-			return (parse_texture(splitted, &config->w_texture));
+		if (!ft_strcmp(splitted[0], "NO") && !data->texs[NO].path)
+			return (parse_texture(splitted, &data->texs[NO].path));
+		else if (!ft_strcmp(splitted[0], "SO") && !data->texs[SO].path)
+			return (parse_texture(splitted, &data->texs[SO].path));
+		else if (!ft_strcmp(splitted[0], "EA") && !data->texs[EA].path)
+			return (parse_texture(splitted, &data->texs[EA].path));
+		else if (!ft_strcmp(splitted[0], "WE") && !data->texs[WE].path)
+			return (parse_texture(splitted, &data->texs[WE].path));
 	}
 	else if (color_identifier(splitted[0]))
 	{
-		if (!ft_strcmp(splitted[0], "F") && config->floor_color.r == -1)
-			return (parse_color(splitted, &config->floor_color));
-		else if (!ft_strcmp(splitted[0], "C") && config->ceiling_color.r == -1)
-			return (parse_color(splitted, &config->ceiling_color));
+		if (!ft_strcmp(splitted[0], "F") && data->floor.r == -1)
+			return (parse_color(splitted, &data->floor));
+		else if (!ft_strcmp(splitted[0], "C") && data->ceiling.r == -1)
+			return (parse_color(splitted, &data->ceiling));
 	}
 	printf("Error\nDuplicate config identifier: %s\n", splitted[0]);
 	return (free_split(splitted), false);

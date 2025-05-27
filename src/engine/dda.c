@@ -1,0 +1,81 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   dda.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/26 13:06:39 by yslami            #+#    #+#             */
+/*   Updated: 2025/05/26 18:34:00 by yslami           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+static void	calcul_sidedest(t_data *data)
+{
+	if (data->dda.rcst.ray.x > 0)
+	{
+		data->dda.step_x = 1;
+		data->dda.side_dist.x = (1 + data->dda.map_x - data->pl.pos.x) * \
+			data->dda.delta_dist.x;
+	}
+	else
+	{
+		data->dda.step_x = -1;
+		data->dda.side_dist.x = (data->pl.pos.x - data->dda.map_x) * \
+			data->dda.delta_dist.x;
+	}
+	if (data->dda.rcst.ray.y > 0)
+	{
+		data->dda.step_y = 1;
+		data->dda.side_dist.y = (1 + data->dda.map_y - data->pl.pos.y) * \
+			data->dda.delta_dist.y;
+	}
+	else
+	{
+		data->dda.step_y = -1;
+		data->dda.side_dist.y = (data->pl.pos.y - data->dda.map_y) * \
+			data->dda.delta_dist.y;
+	}
+}
+
+static void	dda_init(t_data *data)
+{
+	data->dda.map_x = (int)data->pl.pos.x;
+	data->dda.map_y = (int)data->pl.pos.y;
+	data->dda.delta_dist.x = 1e30;
+	if (data->dda.delta_dist.x)
+		data->dda.delta_dist.x = fabs(1 / data->dda.rcst.ray.x);
+	data->dda.delta_dist.y = 1e30;
+	if (data->dda.delta_dist.y)
+		data->dda.delta_dist.y = fabs(1 / data->dda.rcst.ray.y);
+	calcul_sidedest(data);
+}
+
+void	dda_func(t_data *data)
+{
+	dda_init(data);
+	data->dda.hit = 0;
+	while (!data->dda.hit)
+	{
+		if (data->dda.side_dist.x < data->dda.side_dist.y)
+		{
+			data->dda.side_dist.x += data->dda.delta_dist.x;
+			data->dda.map_x += data->dda.step_x;
+			data->dda.side = X;
+		}
+		else
+		{
+			data->dda.side_dist.y += data->dda.delta_dist.y;
+			data->dda.map_y += data->dda.step_y;
+			data->dda.side = Y;
+		}
+		if (data->map_arr[data->dda.map_x][data->dda.map_y] == 1)
+			data->dda.hit = 1;
+	}
+	if (data->dda.side == X)
+		data->dda.perp_wall_dist = data->dda.side_dist.x - data->dda.delta_dist.x;
+	else
+		data->dda.perp_wall_dist = data->dda.side_dist.y - data->dda.delta_dist.y;
+}

@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 22:32:57 by yslami            #+#    #+#             */
-/*   Updated: 2024/10/31 20:54:03 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/27 11:06:20 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,6 @@ static int	ft_handle_overflow(unsigned long nbr, int ndigit, int sign)
 			return (0);
 	return (1);
 }
-
-/**
- * ft_atoi - Converts string to integer
- * @str: String to convert
- * Return: Converted integer
-*/
 
 int	ft_atoi(const char *str)
 {
@@ -59,15 +53,3 @@ int	ft_atoi(const char *str)
 	}
 	return (result * sign);
 }
-
-/*
-int main()
-{
-	char str1[] = "  +2147484364";
-
-	ft_putnbr_fd(ft_atoi(str1), 1);
-	ft_putchar_fd('\n', 1);
-
-	return (0);
-}
-*/

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   validator_helper.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:21:45 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 19:11:06 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/27 11:36:20 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
 static bool	creat_padding(char **temp, int len)
 {
@@ -58,22 +58,12 @@ bool	pad_map_lines(t_map *map)
 
 void	init_game(t_game *g)
 {
-	g->img = NULL;
-	g->p_img = NULL;
-	g->mlx = NULL;
+	g->mlx.mlx_ptr = NULL;
 	g->map.lines = NULL;
 	g->map.map = NULL;
-	g->config.config_count = 0;
-	g->config.n_texture_ptr = NULL;
-	g->config.s_texture_ptr = NULL;
-	g->config.w_texture_ptr = NULL;
-	g->config.e_texture_ptr = NULL;
-	g->config.n_texture = NULL;
-	g->config.s_texture = NULL;
-	g->config.e_texture = NULL;
-	g->config.w_texture = NULL;
-	g->config.floor_color = (t_color){-1, -1, -1};
-	g->config.ceiling_color = (t_color){-1, -1, -1};
+	g->data.config_count = 0;
+	g->data.floor = (t_color){-1, -1, -1};
+	g->data.ceiling = (t_color){-1, -1, -1};
 	g->map.height = 0;
 	g->map.width = 0;
 	g->map.lines = NULL;

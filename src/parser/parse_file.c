@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_file.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 19:10:27 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/25 18:02:41 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
 static bool	create_2dmap(t_map *map)
 {
@@ -70,14 +70,14 @@ static int	handle_config_line(t_game *game, char *line, int fd)
 	{
 		if (is_config_line(line))
 		{
-			if (!parse_config_line(line, &game->config))
+			if (!parse_config_line(line, &game->data))
 			{
 				free(line);
 				close(fd);
 				return (0);
 			}
 			else
-				game->config.config_count++;
+				game->data.config_count++;
 		}
 		else
 		{
@@ -98,14 +98,14 @@ static int	parse_config_section(t_game *game, int fd)
 	line = get_next_line(fd);
 	if (!line)
 		return (printf("Error\nEmpty file\n"), close(fd), 0);
-	while (line && game->config.config_count < 6)
+	while (line && game->data.config_count < 6)
 	{
 		if (!handle_config_line(game, line, fd))
 			return (0);
-		if (game->config.config_count != 6)
+		if (game->data.config_count != 6)
 			line = get_next_line(fd);
 	}
-	if (game->config.config_count < 6)
+	if (game->data.config_count < 6)
 	{
 		free(line);
 		close(fd);

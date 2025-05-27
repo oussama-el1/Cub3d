@@ -3,50 +3,54 @@
 /*                                                        :::      ::::::::   */
 /*   validate_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 17:38:07 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/26 11:05:13 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-bool	validate_map(t_map *map);
-bool	is_map_char(char c);
-bool	is_map_closed(t_map *map);
-bool	find_player(t_map *map);
-
-bool	is_map_char(char c)
+static bool	is_map_char(char c)
 {
 	return (c == '0' || c == '1' || c == 'N'
 		|| c == 'S' || c == 'E' || c == 'W' || c == ' ');
 }
 
+static bool	is_dir(char c)
+{
+	return (c == 'N' || c == 'E' || c == 'W' || c == 'S');
+}
+
+static void	set_player_dir(t_player *p, char dir)
+{
+	if (dir == 'N')
+		*p = (t_player){{p->pos.x, p->pos.y}, {-1, 0}, {0, 0.66}};
+	else if (dir == 'S')
+		*p = (t_player){{p->pos.x, p->pos.y}, {1, 0}, {0, -0.66}};
+	else if (dir == 'E')
+		*p = (t_player){{p->pos.x, p->pos.y}, {0, 1}, {0.66, 0}};
+	else if (dir == 'W')
+		*p = (t_player){{p->pos.x, p->pos.y}, {0, -1}, {-0.66, 0}};
+}
+
 static bool	find_player_helper(t_map *map, int i, int j, int *found)
 {
-	if (!is_map_char(map->map[i][j]))
+	char	c;
+
+	c = map->map[i][j];
+	if (!is_map_char(c))
 	{
-		printf("Error\nInvalid character in map: %c\n", map->map[i][j]);
+		printf("Error\nInvalid character in map: %c\n", c);
 		return (false);
 	}
-	else if (map->map[i][j] == 'N' || map->map[i][j] == 'S'
-		|| map->map[i][j] == 'E' || map->map[i][j] == 'W')
+	if (is_dir(c))
 	{
 		(*found)++;
-		map->player.x = j;
-		map->player.y = i;
-		map->player.dir = map->map[i][j];
-		if (map->player.dir == 'N')
-			map->player.a = 3 * PI / 2;
-		else if (map->player.dir == 'S')
-			map->player.a = PI / 2;
-		else if (map->player.dir == 'E')
-			map->player.a = 0;
-		else if (map->player.dir == 'W')
-			map->player.a = PI;
-		map->player.dx = cos(map->player.a) * 5;
-		map->player.dx = sin(map->player.a) * 5;
+		map->player.pos.x = i + 0.25;
+		map->player.pos.y = j + 0.25;
+		set_player_dir(&map->player, c);
 	}
 	return (true);
 }

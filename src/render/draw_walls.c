@@ -6,11 +6,12 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/25 14:43:13 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 06:39:46 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/28 21:50:10 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
+
 
 void	render_walls(t_game *game)
 {

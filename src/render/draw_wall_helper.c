@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 00:22:33 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 06:46:04 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/28 22:31:07 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,20 @@ static u_int32_t	generate_color(t_game *game, int id, float distance)
 	return (color);
 }
 
+static mlx_texture_t	*get_wall_texture(t_game *game, t_ray *ray)
+{
+	if (ray->wall_dir == NORTH)
+		return (game->config.n_texture_ptr);
+	if (ray->wall_dir == SOUTH)
+		return (game->config.s_texture_ptr);
+	if (ray->wall_dir == EAST)
+		return (game->config.e_texture_ptr);
+	return (game->config.w_texture_ptr);
+}
+
 void	draw_column(t_game *game, float wall_height, int id)
 {
+	mlx_texture_t	*tex;
 	uint32_t		color;
 	int				start;
 	int				end;
@@ -78,10 +90,6 @@ void	draw_column(t_game *game, float wall_height, int id)
 	end = (HEIGHT / 2) + (wall_height / 2);
 	draw_ceiling(game, start, id);
 	draw_floor(game, end, id);
-	color = generate_color(game, id, game->rays[id].corrected_d);
-	while (start < end)
-	{
-		mlx_put_pixel(game->img, id, start, color);
-		start++;
-	}
+
+	tex = get_wall_texture(game, &game->rays[id]);
 }

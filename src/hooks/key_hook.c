@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 06:36:46 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/28 21:36:18 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,36 +28,6 @@ void	clear_image(t_game *game, uint32_t color)
 		}
 		y++;
 	}
-}
-
-bool	is_walkable(t_game *game, float x, float y)
-{
-	int		map_x;
-	int		map_y;
-	float	check_x;
-	float	check_y;
-
-	check_x = x - PLAYER_SIZE / 2;
-	while (check_x <= x + PLAYER_SIZE / 2)
-	{
-		check_y = y - PLAYER_SIZE / 2;
-		while (check_y <= y + PLAYER_SIZE / 2)
-		{
-			if ((check_x - x) * (check_x - x) + (check_y - y)
-				* (check_y - y) <= PLAYER_SIZE / 2 * PLAYER_SIZE / 2)
-			{
-				map_x = (int)(check_x / TILE);
-				map_y = (int)(check_y / TILE);
-				if (map_x < 0 || map_x >= game->map.width
-					|| map_y < 0 || map_y >= game->map.height
-					|| game->map.map[map_y][map_x] == '1')
-					return (false);
-			}
-			check_y++;
-		}
-		check_x++;
-	}
-	return (true);
 }
 
 static void	check_key_move(t_game *game,
@@ -105,6 +75,15 @@ void	check_key(t_game *game,
 	check_key_move(game, next_x, next_y);
 }
 
+bool check_bounds(t_game *game, float x, float y)
+{
+	x = (int)(x / TILE);
+	y = (int)(y / TILE);
+	if (x < 0 || x >= game->map.width || y < 0 || y >= game->map.height)
+		return (false);
+	return (true);
+}
+
 void	key_hook(void *param)
 {
 	t_game	*game;
@@ -123,12 +102,11 @@ void	key_hook(void *param)
 	if (next_x != game->map.player.x
 		|| next_y != game->map.player.y)
 	{
-		if (is_walkable(game, next_x, game->map.player.y))
+		if (check_bounds(game, next_x, game->map.player.y) && game->map.map
+			[(int)(game->map.player.y / TILE)][(int)(next_x / TILE)] != '1')
 			game->map.player.x = next_x;
-		if (is_walkable(game, game->map.player.x, next_y))
+		if (check_bounds(game, game->map.player.x, next_y) && game->map.map
+			[(int)(next_y / TILE)][(int)(game->map.player.x / TILE)] != '1')
 			game->map.player.y = next_y;
 	}
-	clear_image(game, 0x222831FF);
-	cast_rays(game);
-	render_walls(game);
 }

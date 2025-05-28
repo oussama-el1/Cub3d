@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/18 11:03:44 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 06:28:42 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/28 20:42:44 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,17 @@ void	mini_map(t_game *game)
 	set_background(game);
 	draw_2dmap(game);
 	draw_player(game);
+}
+
+
+void render_graphics(void *game)
+{
+	t_game	*game_ptr;
+
+	game_ptr = (t_game *)game;
+	clear_image(game_ptr, 0x000000FF);
+	cast_rays(game_ptr);
+	render_walls(game_ptr);
 }
 
 bool	init_mlx(t_game *game)
@@ -33,9 +44,8 @@ bool	init_mlx(t_game *game)
 		printf("Error\n%s\n", mlx_strerror(mlx_errno));
 		return (false);
 	}
-	clear_image(game, 0x222831FF);
-	cast_rays(game);
-	render_walls(game);
+	if (!mlx_loop_hook(game->mlx, render_graphics, game))
+		return (printf("Error\n%s\n", mlx_strerror(mlx_errno)), false);
 	if (!mlx_loop_hook(game->mlx, key_hook, game))
 		return (printf("Error\n%s\n", mlx_strerror(mlx_errno)), false);
 	mlx_loop(game->mlx);

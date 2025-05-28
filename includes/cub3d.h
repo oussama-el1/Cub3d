@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/27 18:50:04 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 22:39:53 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,24 @@
 # include <math.h>
 # include "../MLX42/include/MLX42/MLX42.h"
 
-# define WIDTH 1930
+# define WIDTH 1920
 # define HEIGHT 1080
+
+# define MOVESPEED 0.09
+# define ROTSPEED 0.06
+
+#define INVALID_COLOR ((uint8_t)255)
 
 # define X		0
 # define Y		1
+
+// In some header (e.g. cleanup.h)
+#define ALLOC_MAP 1
+#define ALLOC_TEXTURES 2
+#define ALLOC_WINDOW 4
+#define ALLOC_IMAGE 8
+#define ALLOC_TEXS 16
+
 
 typedef enum e_dir
 {
@@ -69,12 +82,6 @@ typedef struct s_mlx
 	mlx_image_t	*img;
 }	t_mlx;
 
-typedef struct s_raycast
-{
-	double	camera_x;
-	t_vector	ray;
-}	t_raycast;
-
 typedef struct s_player
 {
 	t_vector	pos;
@@ -99,6 +106,31 @@ typedef struct s_dda
 	int			draw_end;
 }	t_dda;
 
+typedef struct s_info_text
+{
+	double	wall_hit_x;
+	int		tex_h;
+	int		tex_w;
+	int		text_offset;
+	int		tex_y;
+	int		side;
+	// here minimap
+	unsigned int	map_width;
+	unsigned int	map_height;
+	unsigned int	x;
+	unsigned int	y;
+	int				keycode;
+	int				keycode_move;
+	int				keycode_rotate;
+	int				keycode_sides;
+	t_vector		pos_mini;
+	double			rot;
+	int				mouse_move;
+	int				turn_direction;
+	int				minimap_tile;
+	uint32_t		alloc;
+}	t_info_text;
+
 typedef struct s_data
 {
 	t_mlx			mlx;
@@ -108,8 +140,7 @@ typedef struct s_data
 	t_dda			dda;
 	t_color			floor;
 	t_color			ceiling;
-	int				tex_h;
-	int				tex_w;
+	t_info_text		text_info;
 	int				config_count;
 }	t_data;
 
@@ -120,6 +151,7 @@ typedef struct s_map
 	t_player	player;
 	int			width;
 	int			height;
+	uint32_t	alloc;
 }	t_map;
 
 typedef struct s_game
@@ -136,7 +168,7 @@ void		free_split(char **arr);
 int			ft_size(char **arr);
 void		remove_newline(char **line);
 bool		is_valid_number(char *str);
-void		init_game(t_game *g);
+int			init_game(t_game *g);
 int			parse_cub_file(const char *filepath, t_game *game);
 bool		load_textures(t_game *game);
 bool		parse_config_line(char *line, t_data *config);
@@ -157,7 +189,13 @@ void	free_game(t_game *game);
 // mlx
 int		init_mlx(t_data *data, t_map map);
 
-int		raycast(void *param);
+void	raycast(void *param);
 void	dda_func(t_data *data);
+
+void	move_shape(void *param);
+void	move_back_and_forth(t_data *data, int keycode);
+void	move_sideways(t_data *data, int keycode);
+void	draw_text(t_data *data, int x);
+bool	is_color_set(t_color color);
 
 #endif

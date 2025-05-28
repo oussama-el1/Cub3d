@@ -11,7 +11,12 @@ SRC = src/parser/parse_config.c \
       src/parser/validator_helper.c \
       src/utils/errors.c \
 	  src/utils/clean.c \
+	  src/utils/util.c \
       src/engine/init_mlx.c \
+	  src/engine/dda.c \
+	  src/engine/movement.c \
+	  src/engine/rayc_setup.c \
+	  src/engine/raycast.c \
       src/main.c
 
 OBJ = $(SRC:.c=.o)

@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:05:39 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/23 13:36:51 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 18:39:07 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,9 +70,9 @@ static bool	validate_rgb_values(char **rgb, t_color *color)
 		printf("Error\nRGB values must be between 0 and 255\n");
 		return (false);
 	}
-	color->r = r;
-	color->g = g;
-	color->b = b;
+	color->r = (uint8_t)r;
+	color->g = (uint8_t)g;
+	color->b = (uint8_t)b;
 	return (true);
 }
 

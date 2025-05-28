@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/25 18:02:41 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 22:53:29 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,17 @@ static bool	create_2dmap(t_map *map)
 	char	**newmap;
 	int		i;
 
-	newmap = (char **)malloc(sizeof(char *) * map->height + 1);
+	newmap = (char **)malloc(sizeof(char *) * (map->height + 1));
 	if (!newmap)
 		return (false);
+	map->alloc |= ALLOC_MAP;
 	i = 0;
 	curr = map->lines;
 	while (curr)
 	{
 		newmap[i] = ft_strdup((char *)curr->content);
+		if (newmap[i])
+			
 		curr = curr->next;
 		i++;
 	}
@@ -118,7 +121,8 @@ int	parse_cub_file(const char *filepath, t_game *game)
 {
 	int		fd;
 
-	init_game(game);
+	if (!init_game(game))
+		return (0);
 	fd = open(filepath, O_RDONLY);
 	if (fd < 0)
 		return (printf("Error\n%s\n", strerror(errno)), 0);

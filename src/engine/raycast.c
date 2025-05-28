@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/25 20:57:06 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/27 18:41:11 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 20:07:05 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,19 @@
 static void	ray_init(t_data *data, int x);
 static void	update_start_end_draw(t_data *data);
 
-int	raycast(void *param)
+void	raycast(void *param)
 {
 	t_data	*data;
 	int		x;
 
 	data = (t_data *)param;
-	player_moves();
+	x = 0;
 	while (x < WIDTH)
 	{
 		ray_init(data, x);
-		if (data->dda.draw_start < 0)
-			data->dda.draw_start = 0;
 		update_start_end_draw(data);
 		draw_text(data, x);
+		x++;
 	}
 }
 

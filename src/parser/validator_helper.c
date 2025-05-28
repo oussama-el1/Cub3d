@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:21:45 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/27 11:36:20 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 22:40:07 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,15 +56,27 @@ bool	pad_map_lines(t_map *map)
 	return (true);
 }
 
-void	init_game(t_game *g)
+int	init_game(t_game *g)
 {
-	g->mlx.mlx_ptr = NULL;
+	int	i;
+
+	g->data.text_info.alloc = 0;
+	g->map.alloc = 0;
+	g->data.mlx.mlx_ptr = NULL;
 	g->map.lines = NULL;
 	g->map.map = NULL;
 	g->data.config_count = 0;
-	g->data.floor = (t_color){-1, -1, -1};
-	g->data.ceiling = (t_color){-1, -1, -1};
+	g->data.floor = (t_color){INVALID_COLOR, INVALID_COLOR, INVALID_COLOR};
+	g->data.ceiling = (t_color){INVALID_COLOR, INVALID_COLOR, INVALID_COLOR};
 	g->map.height = 0;
 	g->map.width = 0;
 	g->map.lines = NULL;
+	g->data.texs = (t_tex *)malloc(4 * sizeof(t_tex));
+	if (!g->data.texs)
+		return (0);
+	i = 0;
+	while (i < 4)
+		g->data.texs[i++].path = NULL;
+	g->data.text_info.alloc |= ALLOC_TEXS;
+	return (1);
 }

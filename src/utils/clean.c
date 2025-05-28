@@ -6,9 +6,16 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/23 13:30:35 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/27 11:01:08 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 22:53:43 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+
+void free_game(t_game *game)
+{
+	(void)game;
+	printf("free game....\n");
+	// map -> child
+}

@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/25 18:00:18 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 16:54:08 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,6 @@ bool	is_config_line(const char *line);
 
 bool	load_textures(t_game *g)
 {
-	g->data.texs = (t_tex *)malloc(4 * sizeof(t_tex));
-	if (!g->data.texs)
-		rerturn (0);
 	g->data.texs[NO].tex = mlx_load_png(g->data.texs[NO].path);
 	g->data.texs[SO].tex = mlx_load_png(g->data.texs[SO].path);
 	g->data.texs[WE].tex = mlx_load_png(g->data.texs[WE].path);
@@ -84,9 +81,9 @@ bool	parse_config_line(char *line, t_data *data)
 	}
 	else if (color_identifier(splitted[0]))
 	{
-		if (!ft_strcmp(splitted[0], "F") && data->floor.r == -1)
+		if (!ft_strcmp(splitted[0], "F") && !is_color_set(data->floor))
 			return (parse_color(splitted, &data->floor));
-		else if (!ft_strcmp(splitted[0], "C") && data->ceiling.r == -1)
+		else if (!ft_strcmp(splitted[0], "C") && !is_color_set(data->ceiling))
 			return (parse_color(splitted, &data->ceiling));
 	}
 	printf("Error\nDuplicate config identifier: %s\n", splitted[0]);

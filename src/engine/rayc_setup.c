@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 18:37:45 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/27 21:28:25 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 19:22:09 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,64 +14,92 @@
 
 static void	draw_limits(t_data *data, int x);
 static void	hitted_side(t_data *data);
+static void	draw_text0(t_data *data);
 
-static void	draw_text0(t_data *data)
+
+static uint32_t	get_col(t_data *data, int texx, int texy)
 {
-	double	wall_hit_x;
+	int				index;
+	t_color			color;
+	mlx_texture_t	*tex = data->texs[data->text_info.side].tex;
 
-	if (data->dda.side == X)
-		wall_hit_x = data->pl.pos.y + data->dda.perp_wall_dist * data->dda.rcst.ray.y;
-	else
-		wall_hit_x = data->pl.pos.x + data->dda.perp_wall_dist * data->dda.rcst.ray.x;
-	wall_hit_x -= floor(wall_hit_x);
-	// text_hit_offset
+	index = (texy * tex->width + texx) * 4;
+	color.r = tex->pixels[index + 0];
+	color.g = tex->pixels[index + 1];
+	color.b = tex->pixels[index + 2];
+	return (get_rgba(color));
 }
 
 void	draw_text(t_data *data, int x)
 {
-	double	step;
-	double	texpos;
-	int		y;
-	int		color;
+	double		step;
+	double		texpos;
+	int			y;
+	uint32_t	color;
 
 	draw_limits(data, x);
 	draw_text0(data);
-	step = 1.0 * data-> / dda_->line_height;
-	texpos = (dda_->draw_start - HEIGHT / 2 + data->dda.line_height / 2) * step;
-	y = dda_->draw_start;
-	while (y < dda_->draw_end + 1)
+	step = 1.0 * data->text_info.tex_h / data->dda.line_height;
+	texpos = (data->dda.draw_start - HEIGHT / 2 + data->dda.line_height / 2) * step;
+	y = data->dda.draw_start;
+	while (y < data->dda.draw_end + 1)
 	{
-		data->texy = (int)texpos & (data->tex_h - 1);
+		data->text_info.tex_y = (int)texpos & (data->text_info.tex_h - 1);
 		texpos += step;
-		color = get_color(data, dda_, rc);
-		if (dda_->side == 1)
+		color = get_col(data, data->text_info.text_offset, data->text_info.tex_y);
+		if (data->dda.side == Y)
 			color = (color >> 1) & 8355711;
-		data->addr[y * WIN_WIDTH + x] = color;
+		mlx_put_pixel(data->mlx.img, x, y, color);
 		y++;
 	}
 }
 
+static void	draw_text0(t_data *data)
+{
+	if (data->dda.side == X)
+		data->text_info.wall_hit_x = data->pl.pos.y + data->dda.perp_wall_dist \
+			* data->dda.rcst.ray.y;
+	else
+		data->text_info.wall_hit_x = data->pl.pos.x + data->dda.perp_wall_dist \
+			* data->dda.rcst.ray.x;
+	data->text_info.wall_hit_x -= floor(data->text_info.wall_hit_x);
+	hitted_side(data);
+	data->text_info.text_offset = (int)(data->text_info.wall_hit_x * \
+		(double)data->text_info.tex_w);
+	// correction for edge case (the other side)
+	if (data->dda.side == X && data->dda.rcst.ray.x > 0)//SO
+		data->text_info.text_offset = (double)data->text_info.tex_w - \
+			data->text_info.text_offset - 1;
+	if (data->dda.side == Y && data->dda.rcst.ray.y < 0)//WE
+		data->text_info.text_offset = (double)data->text_info.tex_w - \
+			data->text_info.text_offset - 1;
+}
+
 static void	hitted_side(t_data *data)
 {
-	if (data->dda.side == X && data->dda.rcst.ray.x > 0)// sud
+	if (data->dda.side == X && data->dda.rcst.ray.x > 0)
 	{
-		data->tex_h = data->texs[WE].tex->height;
-		data->tex_w = data->texs[WE].tex->width;
+		data->text_info.tex_h = data->texs[SO].tex->height;
+		data->text_info.tex_w = data->texs[SO].tex->width;
+		data->text_info.side = SO;
 	}
 	else if (data->dda.side == X && data->dda.rcst.ray.x < 0)
 	{
-		data->tex_h = data->texs[EA].tex->height;
-		data->tex_w = data->texs[EA].tex->width;
+		data->text_info.tex_h = data->texs[NO].tex->height;
+		data->text_info.tex_w = data->texs[NO].tex->width;
+		data->text_info.side = NO;
 	}
 	else if (data->dda.side == Y && data->dda.rcst.ray.y > 0)
 	{
-		data->tex_h = data->texs[SO].tex->height;
-		data->tex_w = data->texs[SO].tex->width;
+		data->text_info.tex_h = data->texs[EA].tex->height;
+		data->text_info.tex_w = data->texs[EA].tex->width;
+		data->text_info.side = EA;
 	}
 	else if (data->dda.side == Y && data->dda.rcst.ray.y < 0)
 	{
-		data->tex_h = data->texs[NO].tex->height;
-		data->tex_w = data->texs[NO].tex->width;
+		data->text_info.tex_h = data->texs[WE].tex->height;
+		data->text_info.tex_w= data->texs[WE].tex->width;
+		data->text_info.side = WE;
 	}
 }
 

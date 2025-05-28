@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 18:57:01 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/27 11:03:27 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/28 19:21:26 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,14 @@
 static int char_to_int_arr(t_map *map, t_data *data);
 static int alloc_formap(t_map *map, t_data *data);
 
+bool	is_color_set(t_color color)
+{
+	return !(color.r == 255 && color.g == 255 && color.b == 255);
+}
+
 uint32_t	get_rgba(t_color color)
 {
-	return ((255 << 24) | (color.r << 16) | (color.g << 8) | color.b);
+	return ((color.r << 24) | (color.g << 16) | color.b << 8 | 255);
 }
 
 int	inherit_from_map(t_map *map, t_data *data)
@@ -30,7 +35,7 @@ int	inherit_from_map(t_map *map, t_data *data)
 
 static int	alloc_formap(t_map *map, t_data *data)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	data->map_arr = malloc(sizeof(int *) * map->height);

@@ -13,9 +13,11 @@ SRC = src/parser/parse_config.c \
       src/graphics/init_mlx.c \
       src/graphics/render.c \
 	  src/raycasting/raycaster.c \
+	  src/raycasting/raycaster_helpers.c \
 	  src/hooks/key_hook.c \
 	  src/render/draw_player.c \
 	  src/render/draw_walls.c \
+	  src/render/draw_wall_helper.c \
       src/main.c
 
 OBJ = $(SRC:.c=.o)

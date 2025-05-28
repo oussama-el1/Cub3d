@@ -6,13 +6,13 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/26 21:40:33 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/28 00:37:39 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
 
-bool	validate_file_ext(char *filename)
+static bool	validate_file_ext(char *filename)
 {
 	int	len;
 
@@ -22,19 +22,7 @@ bool	validate_file_ext(char *filename)
 	return (!ft_strcmp(filename + len - 4, ".cub"));
 }
 
-void	delete_textures(t_game *game)
-{
-	if (game->config.n_texture_ptr)
-		mlx_delete_texture(game->config.n_texture_ptr);
-	if (game->config.s_texture_ptr)
-		mlx_delete_texture(game->config.s_texture_ptr);
-	if (game->config.e_texture_ptr)
-		mlx_delete_texture(game->config.e_texture_ptr);
-	if (game->config.w_texture_ptr)
-		mlx_delete_texture(game->config.w_texture_ptr);
-}
-
-void	free_game(t_game *game)
+static void	free_game(t_game *game)
 {
 	int	i;
 
@@ -56,35 +44,35 @@ void	free_game(t_game *game)
 		}
 	}
 	delete_textures(game);
-	if (game->mlx)
-		mlx_terminate(game->mlx);
 	if (game->img)
 		mlx_delete_image(game->mlx, game->img);
+	if (game->mlx)
+		mlx_terminate(game->mlx);
 }
 
-void	print_map(t_game game)
-{
-	int	i;
+// static void	print_map(t_game game)
+// {
+// 	int	i;
 
-	i = 0;
-	printf("---------- parsing result ----------\n");
-	printf("North texture: %s\n", game.config.n_texture);
-	printf("South texture: %s\n", game.config.s_texture);
-	printf("East texture: %s\n", game.config.e_texture);
-	printf("West texture: %s\n", game.config.w_texture);
-	printf("Floor color: %d, %d, %d\n", game.config.floor_color.r,
-		game.config.floor_color.g, game.config.floor_color.b);
-	printf("Ceiling color: %d, %d, %d\n", game.config.ceiling_color.r,
-		game.config.ceiling_color.g, game.config.ceiling_color.b);
-	printf("Map height: %d\n", game.map.height);
-	printf("Map width: %d\n", game.map.width);
-	while (i < game.map.height)
-	{
-		printf("Map line %d: %s|\n", i + 1, game.map.map[i]);
-		i++;
-	}
-	printf("---------- end of parsing result ----------\n");
-}
+// 	i = 0;
+// 	printf("---------- parsing result ----------\n");
+// 	printf("North texture: %s\n", game.config.n_texture);
+// 	printf("South texture: %s\n", game.config.s_texture);
+// 	printf("East texture: %s\n", game.config.e_texture);
+// 	printf("West texture: %s\n", game.config.w_texture);
+// 	printf("Floor color: %d, %d, %d\n", game.config.floor_color.r,
+// 		game.config.floor_color.g, game.config.floor_color.b);
+// 	printf("Ceiling color: %d, %d, %d\n", game.config.ceiling_color.r,
+// 		game.config.ceiling_color.g, game.config.ceiling_color.b);
+// 	printf("Map height: %d\n", game.map.height);
+// 	printf("Map width: %d\n", game.map.width);
+// 	while (i < game.map.height)
+// 	{
+// 		printf("Map line %d: %s|\n", i + 1, game.map.map[i]);
+// 		i++;
+// 	}
+// 	printf("---------- end of parsing result ----------\n");
+// }
 
 int	main(int ac, char **av)
 {
@@ -108,8 +96,7 @@ int	main(int ac, char **av)
 		free_game(&game);
 		return (1);
 	}
-	print_map(game);
-	mlx_loop(game.mlx);
+	// print_map(game);
 	free_game(&game);
 	return (0);
 }

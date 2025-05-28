@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:42:22 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/21 19:10:27 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/27 17:53:35 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static bool	create_2dmap(t_map *map)
 	return (true);
 }
 
-static int	parse_map_lines_helper(t_game *game, int fd)
+static int	parse_map_section(t_game *game, int fd)
 {
 	char	*line;
 
@@ -49,7 +49,6 @@ static int	parse_map_lines_helper(t_game *game, int fd)
 		return (printf("Error\nEmpty map\n"), close(fd), 0);
 	if (!parse_map_lines(fd, line, &game->map))
 		return (free(line), close(fd), 0);
-	free(line);
 	close(fd);
 	if (!create_2dmap(&game->map))
 		return (false);
@@ -116,7 +115,7 @@ static int	parse_config_section(t_game *game, int fd)
 
 int	parse_cub_file(const char *filepath, t_game *game)
 {
-	int		fd;
+	int	fd;
 
 	init_game(game);
 	fd = open(filepath, O_RDONLY);
@@ -124,7 +123,7 @@ int	parse_cub_file(const char *filepath, t_game *game)
 		return (printf("Error\n%s\n", strerror(errno)), 0);
 	if (!parse_config_section(game, fd))
 		return (0);
-	if (!parse_map_lines_helper(game, fd))
+	if (!parse_map_section(game, fd))
 		return (0);
 	if (!load_textures(game))
 		return (0);

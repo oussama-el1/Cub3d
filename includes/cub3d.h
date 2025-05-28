@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/27 01:30:11 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/28 06:13:27 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,13 +28,27 @@
 # define HEIGHT 800
 # define PI 3.14159265358979323846
 # define TILE 32
-# define MOVE_SPEED 10
-# define ROTATION_SPEED 0.2
+# define MOVE_SPEED 2
+# define ROTATION_SPEED 0.02
 # define PLAYER_SIZE 10
 # define FOV 60 * (PI / 180)
 # define RAY_WIDTH 1
 # define NUM_RAYS (WIDTH / RAY_WIDTH)
-# define SCALE 0.1
+# define SCALE 1
+
+enum WallOrientation {
+	NORTH, SOUTH, EAST, WEST
+};
+
+typedef struct s_stripe
+{
+	float			step;
+	float			tex_y;
+	int				tex_x;
+	int				start;
+	int				end;
+	mlx_texture_t	*tex;
+}	t_stripe;
 
 typedef struct s_line
 {
@@ -96,8 +110,11 @@ typedef struct s_hit {
 } t_hit;
 
 typedef struct s_ray {
-	float angle;
-	t_hit hit;
+	int		id;
+	int		wall_dir;
+	float	angle;
+	float	corrected_d;
+	t_hit	hit;
 } t_ray;
 
 typedef struct s_game
@@ -139,14 +156,20 @@ bool	find_player(t_map *map);
 // mlx
 void	delete_textures(t_game *game);
 bool	init_mlx(t_game *game);
+void	key_hook(void *param);
 
 void	set_background(t_game *game);
+void	draw_2dmap(t_game *game); 
 void	draw_player(t_game *game);
-void	key_hook(mlx_key_data_t keydata, void *param);
-void	draw_2dmap(t_game *game);
+void	mini_map(t_game *game);
+
+
+void	normalize_angle(t_ray *ray);
+void	render_ray(t_game *game, int ray_id);
 void	cast_rays(t_game *game);
 void	render_walls(t_game *game);
+void	draw_column(t_game *game, float wall_height, int id);
+
 void	clear_image(t_game *game, uint32_t color);
-void	mini_map(t_game *game);
 
 #endif

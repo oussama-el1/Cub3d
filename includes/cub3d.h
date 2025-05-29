@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 17:46:46 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 20:34:57 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 # define MOVESPEED 0.08
 # define ROTSPEED 0.05
 
-#define INVALID_COLOR ((uint8_t)255)
+# define INVALID_COLOR -1
 
 # define X		0
 # define Y		1
@@ -41,7 +41,6 @@
 # define ALLOC_IMAGE 8
 # define ALLOC_TEXS 16
 # define ALLOC_MAP_ARR 32
-
 
 typedef enum e_dir
 {
@@ -73,9 +72,9 @@ typedef struct s_raycast
 
 typedef struct s_color
 {
-	uint8_t	r;
-	uint8_t	g;
-	uint8_t	b;
+	int	r;
+	int	g;
+	int	b;
 }	t_color;
 
 typedef struct s_mlx
@@ -110,13 +109,12 @@ typedef struct s_dda
 
 typedef struct s_info_text
 {
-	double	wall_hit_x;
-	int		tex_h;
-	int		tex_w;
-	int		text_offset;
-	int		tex_y;
-	int		side;
-	// here minimap
+	double			wall_hit_x;
+	int				tex_h;
+	int				tex_w;
+	int				text_offset;
+	int				tex_y;
+	int				side;
 	unsigned int	map_width;
 	unsigned int	map_height;
 	unsigned int	x;
@@ -157,7 +155,6 @@ typedef struct s_game
 	int				config_count;
 }	t_game;
 
-
 // cub_parsing
 char		*skip_spaces(char *line);
 bool		is_empty_line(const char *line);
@@ -180,24 +177,23 @@ bool		give_path(char **arr, t_game *game);
 int			get_dir(char *line);
 
 // clean
-void	exit_game(void);
-void	free_2dmap(void	**map, int max);
-void	free_loaded_textures(t_game *data, int count);
-void	free_texs(t_tex *texs);
+void		exit_game(void);
+void		free_2dmap(void	**map, int max);
+void		free_loaded_textures(t_game *data, int count);
+void		free_texs(t_tex *texs);
 
 // ini funcs
-t_game	*init_game(void);
-void	init_mlx(t_game *data);
-t_game	*game_instance_manager(t_game *game);
+t_game		*init_game(void);
+void		init_mlx(t_game *data);
+t_game		*game_instance_manager(t_game *game);
 
+void		raycast(void *param);
+void		dda_func(t_game *data);
 
-void	raycast(void *param);
-void	dda_func(t_game *data);
-
-void	move_shape(void *param);
-void	move_back_and_forth(t_game *data, int keycode);
-void	move_sideways(t_game *data, int keycode);
-void	draw_text(t_game *data, int x);
-bool	is_color_set(t_color color);
+void		move_shape(void *param);
+void		move_back_and_forth(t_game *data, int keycode);
+void		move_sideways(t_game *data, int keycode);
+void		draw_text(t_game *data, int x);
+bool		is_color_set(t_color color);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 14:46:23 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/29 17:12:54 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 19:53:41 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,10 +99,10 @@ void	move_back_and_forth(t_game *data, int keycode)
 	else if (keycode == MLX_KEY_S)
 	{
 		if (data->map_arr[(int)(data->pl.pos.x - data->pl.dir.x
-				* MOVESPEED)][(int)data->pl.pos.y] == 0)
+				* MOVESPEED)][(int)data->pl.pos.y] != 1)
 			data->pl.pos.x -= data->pl.dir.x * MOVESPEED;
 		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
-			- data->pl.dir.y * MOVESPEED)] == 0)
+			- data->pl.dir.y * MOVESPEED)] != 1)
 			data->pl.pos.y -= data->pl.dir.y * MOVESPEED;
 	}
 }
@@ -112,19 +112,19 @@ void	move_sideways(t_game *data, int keycode)
 	if (keycode == MLX_KEY_D)
 	{
 		if (data->map_arr[(int)(data->pl.pos.x + data->pl.plane.x
-				* MOVESPEED)][(int)data->pl.pos.y] == 0)
+				* MOVESPEED)][(int)data->pl.pos.y] != 1)
 			data->pl.pos.x += data->pl.plane.x * MOVESPEED;
 		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
-			+ data->pl.plane.y * MOVESPEED)] == 0)
+			+ data->pl.plane.y * MOVESPEED)] != 1)
 			data->pl.pos.y += data->pl.plane.y * MOVESPEED;
 	}
 	else if (keycode == MLX_KEY_A)
 	{
 		if (data->map_arr[(int)(data->pl.pos.x - data->pl.plane.x
-				* MOVESPEED)][(int)data->pl.pos.y] == 0)
+				* MOVESPEED)][(int)data->pl.pos.y] != 1)
 			data->pl.pos.x -= data->pl.plane.x * MOVESPEED;
 		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
-			- data->pl.plane.y * MOVESPEED)] == 0)
+			- data->pl.plane.y * MOVESPEED)] != 1)
 			data->pl.pos.y -= data->pl.plane.y * MOVESPEED;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 18:57:01 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/29 15:11:26 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 20:34:37 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	alloc_formap(t_game *data);
 
 bool	is_color_set(t_color color)
 {
-	return !(color.r == 255 && color.g == 255 && color.b == 255);
+	return !(color.r == INVALID_COLOR && color.g == INVALID_COLOR && color.b == INVALID_COLOR);
 }
 
 uint32_t	get_rgba(t_color color)

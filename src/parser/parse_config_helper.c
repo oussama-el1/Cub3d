@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:05:39 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 16:27:43 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 17:56:22 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ bool	give_path(char **arr, t_game *game)
 		printf("Error\nFailed to allocate memory for texture path\n");
 		return (false);
 	}
-
 	free_split(arr);
 	return (true);
 }

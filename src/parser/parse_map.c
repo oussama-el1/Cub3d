@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:11:35 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 16:50:39 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 17:56:59 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	add_map_line(t_map *map, char *line, int fd)
 
 	dup = ft_strdup(line);
 	if (!dup)
-		(free(line), close(fd),ft_lstclear(&map->lines, free), exit_game());
+		(free(line), close(fd), ft_lstclear(&map->lines, free), exit_game());
 	node = ft_lstnew(dup);
 	if (!node)
 	{
@@ -59,7 +59,7 @@ void	parse_map_lines(int fd, char *first_line, t_map *map)
 	len = ft_strlen(first_line);
 	if (len > map->width)
 		map->width = len;
-	add_map_line(map, first_line ,fd);
+	add_map_line(map, first_line, fd);
 	line = get_next_line(fd);
 	while (line)
 	{

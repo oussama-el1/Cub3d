@@ -6,27 +6,32 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:11:35 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 16:54:18 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 16:50:39 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static bool	add_map_line(t_map *map, char *line)
+static void	add_map_line(t_map *map, char *line, int fd)
 {
 	t_list	*node;
 	char	*dup;
 
 	dup = ft_strdup(line);
 	if (!dup)
-		return (false);
+		(free(line), close(fd),ft_lstclear(&map->lines, free), exit_game());
 	node = ft_lstnew(dup);
+	if (!node)
+	{
+		(free(dup), free(line), close(fd), ft_lstclear(&map->lines, free));
+		exit_game();
+	}
 	ft_lstadd_back(&map->lines, node);
 	map->height++;
-	return (true);
+	free(line);
 }
 
-static bool	is_map_last(int fd)
+static bool	is_map_last(int fd, char *line0)
 {
 	char	*line;
 
@@ -38,14 +43,14 @@ static bool	is_map_last(int fd)
 	}
 	if (line)
 	{
-		free(line);
-		printf("Error\nInvalid map format\n");
-		return (false);
+		(free(line), free(line0), printf("Error\nInvalid map format\n"));
+		(close(fd), exit_game());
 	}
+	free(line0);
 	return (true);
 }
 
-bool	parse_map_lines(int fd, char *first_line, t_map *map)
+void	parse_map_lines(int fd, char *first_line, t_map *map)
 {
 	char	*line;
 	int		len;
@@ -54,23 +59,20 @@ bool	parse_map_lines(int fd, char *first_line, t_map *map)
 	len = ft_strlen(first_line);
 	if (len > map->width)
 		map->width = len;
-	if (!add_map_line(map, first_line))
-		return (false);
+	add_map_line(map, first_line ,fd);
 	line = get_next_line(fd);
 	while (line)
 	{
 		remove_newline(&line);
-		if (is_empty_line(line))
-			return (free(line), is_map_last(fd));
+		if (is_empty_line(line) && is_map_last(fd, line))
+			break ;
 		len = ft_strlen(line);
 		if (len > map->width)
 			map->width = len;
-		if (!add_map_line(map, line))
-			return (free(line), false);
-		free(line);
+		add_map_line(map, line, fd);
 		line = get_next_line(fd);
 	}
-	return (true);
+	close(fd);
 }
 
 bool	validate_file_ext(char *filename)
@@ -83,19 +85,18 @@ bool	validate_file_ext(char *filename)
 	return (!ft_strcmp(filename + len - 4, ".cub"));
 }
 
-int	cub_parse(int ac, char **av, t_game *game)
+bool	is_valid_number(char *str)
 {
-	if (ac != 2)
+	int	i;
+
+	i = 0;
+	if (str[i] == '+')
+		i++;
+	while (str[i])
 	{
-		printf("Error\nInvalid number of");
-		printf("arguments\nUsage: ./cub3D ./map.cub\n");
-		return (1);
+		if (!ft_isdigit(str[i]))
+			return (false);
+		i++;
 	}
-	if (!validate_file_ext(av[1]))
-		return (printf("Error\nInvalid file extention\n"), 1);
-	if (!parse_cub_file(av[1], game))
-		return (free_game(game), 1);
-	if (!inherit_from_map(&game->map, &game->data))
-		return (free_game(game), 1);
-	return (0);
+	return (true);
 }

@@ -6,31 +6,32 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 22:56:03 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 17:35:04 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-// void f(void)
-// {
-// 	system("leaks cub3d");
-// }
+void f(void)
+{
+	system("leaks cub3d");
+}
+
+static void	init_hooks(t_game *game)
+{
+	mlx_loop_hook(game->mlx.mlx_ptr, raycast, game);
+	mlx_loop_hook(game->mlx.mlx_ptr, move_shape, game);
+	mlx_close_hook(game->mlx.mlx_ptr, (mlx_closefunc)exit_game, NULL);
+}
 
 int	main(int ac, char **av)
 {
-	t_game	game;
+	t_game	*game;
 
 	// atexit(f);
-	if (cub_parse(ac, av, &game))
-		return (1);
-	printf("finish parsing\n");
-	if (!init_mlx(&game.data, game.map))
-		return (free_game(&game), 1);
-	raycast(&game.data);
-	mlx_loop_hook(game.data.mlx.mlx_ptr, raycast, &game.data);
-	mlx_loop_hook(game.data.mlx.mlx_ptr, move_shape, &game.data);
-	mlx_loop(game.data.mlx.mlx_ptr);
-	free_game(&game);
+	game = cub_parse(ac, av);
+	init_mlx(game);
+	init_hooks(game);
+	mlx_loop(game->mlx.mlx_ptr);
 	return (0);
 }

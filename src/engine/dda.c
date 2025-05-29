@@ -6,13 +6,13 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 13:06:39 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/28 22:56:54 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 14:52:51 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	calcul_sidedest(t_data *data)
+static void	calcul_sidedest(t_game *data)
 {
 	if (data->dda.rcst.ray.x > 0)
 	{
@@ -40,7 +40,7 @@ static void	calcul_sidedest(t_data *data)
 	}
 }
 
-static void	dda_init(t_data *data)
+static void	dda_init(t_game *data)
 {
 	data->dda.map_x = (int)data->pl.pos.x;
 	data->dda.map_y = (int)data->pl.pos.y;
@@ -53,7 +53,7 @@ static void	dda_init(t_data *data)
 	calcul_sidedest(data);
 }
 
-void	dda_func(t_data *data)
+void	dda_func(t_game *data)
 {
 	dda_init(data);
 	data->dda.hit = 0;

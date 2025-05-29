@@ -9,10 +9,10 @@ SRC = src/parser/parse_config.c \
       src/parser/validate_map.c \
       src/parser/parse_config_helper.c \
       src/parser/validator_helper.c \
-      src/utils/errors.c \
 	  src/utils/clean.c \
+      src/utils/clean_t.c \
 	  src/utils/util.c \
-      src/engine/init_mlx.c \
+      src/engine/init_game.c \
 	  src/engine/dda.c \
 	  src/engine/movement.c \
 	  src/engine/rayc_setup.c \
@@ -20,7 +20,9 @@ SRC = src/parser/parse_config.c \
       src/main.c
 
 OBJ = $(SRC:.c=.o)
-HEADER = includes/cub3d.h
+
+HEADER_DIR  = includes
+HEADER 		= includes/cub3d.h
 
 GNL_SRCS = gnl/get_next_line.c gnl/get_next_line_utils.c
 GNL_OBJS = $(GNL_SRCS:.c=.o)
@@ -28,9 +30,9 @@ GNL_HEADER = gnl/get_next_line.h
 
 LIBFT = lib/libft.a
 
-MLX42_DIR = MLX42
+MLX42_DIR = .MLX42
 MLX42_LIB = $(MLX42_DIR)/build/libmlx42.a
-MLX42_INC = -I$(MLX42_DIR)/include
+MLX42_INC = $(MLX42_DIR)/include/MLX42
 
 UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
@@ -42,7 +44,7 @@ endif
 all: $(NAME)
 
 $(NAME): $(OBJ) $(GNL_OBJS) $(LIBFT) $(MLX42_LIB)
-	$(CC) $(CFLAGS) $(OBJ) $(GNL_OBJS) -Llib -lft $(MLX42_LIB) $(MLX42_INC) $(MLX42_FLAGS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJ) $(GNL_OBJS) -Llib -lft $(MLX42_LIB) $(MLX42_FLAGS) -o $(NAME)
 
 $(LIBFT):
 	make -C lib bonus
@@ -52,7 +54,7 @@ $(MLX42_LIB):
 	cmake --build $(MLX42_DIR)/build -j4
 
 %.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) -Iincludes $(MLX42_INC) -c $< -o $@
+	$(CC) $(CFLAGS) -I$(MLX42_INC) -I$(HEADER_DIR) -c $< -o $@
 
 $(GNL_OBJS): %.o: %.c $(GNL_HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@

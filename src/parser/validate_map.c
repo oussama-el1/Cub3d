@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/26 11:05:13 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 11:12:52 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	set_player_dir(t_player *p, char dir)
 		*p = (t_player){{p->pos.x, p->pos.y}, {0, -1}, {-0.66, 0}};
 }
 
-static bool	find_player_helper(t_map *map, int i, int j, int *found)
+static void	find_player_helper(t_map *map, int i, int j, int *found)
 {
 	char	c;
 
@@ -43,7 +43,7 @@ static bool	find_player_helper(t_map *map, int i, int j, int *found)
 	if (!is_map_char(c))
 	{
 		printf("Error\nInvalid character in map: %c\n", c);
-		return (false);
+		exit_game();
 	}
 	if (is_dir(c))
 	{
@@ -52,10 +52,9 @@ static bool	find_player_helper(t_map *map, int i, int j, int *found)
 		map->player.pos.y = j + 0.25;
 		set_player_dir(&map->player, c);
 	}
-	return (true);
 }
 
-bool	find_player(t_map *map)
+void	find_player(t_map *map)
 {
 	int	found;
 	int	i;
@@ -68,8 +67,7 @@ bool	find_player(t_map *map)
 		j = 0;
 		while (j < map->width)
 		{
-			if (!find_player_helper(map, i, j, &found))
-				return (false);
+			find_player_helper(map, i, j, &found);
 			j++;
 		}
 		i++;
@@ -77,9 +75,8 @@ bool	find_player(t_map *map)
 	if (found > 1 || found == 0)
 	{
 		printf("Error\nMap must contain exactly one player\n");
-		return (false);
+		exit_game();
 	}
-	return (true);
 }
 
 bool	is_map_closed(t_map *map)
@@ -111,14 +108,12 @@ bool	is_map_closed(t_map *map)
 	return (true);
 }
 
-bool	validate_map(t_map *map)
+void	validate_map(t_map *map)
 {
-	if (!find_player(map))
-		return (false);
+	find_player(map);
 	if (!is_map_closed(map))
 	{
 		printf("Error\nMap is not surrounded by walls\n");
-		return (false);
+		exit_game();
 	}
-	return (true);
 }

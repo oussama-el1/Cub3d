@@ -6,13 +6,13 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 14:46:23 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/28 22:23:11 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 17:12:54 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	rot_right(t_data *data)
+static void	rot_right(t_game *data)
 {
 	double	olddirx;
 	double	oldplanex;
@@ -36,7 +36,7 @@ static void	rot_right(t_data *data)
 		+ data->pl.plane.y * cos(-ROTSPEED);
 }
 
-static void	rot_left_right(t_data *data, int keycode)
+static void	rot_left_right(t_game *data, int keycode)
 {
 	double	olddirx;
 	double	oldplanex;
@@ -66,35 +66,26 @@ static void	rot_left_right(t_data *data, int keycode)
 
 void	move_shape(void *param)
 {
-	t_data	*data;
+	t_game	*data;
 
-	data = (t_data *)param;
+	data = (t_game *)param;
 	if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_ESCAPE))
-		exit(0);
-	// Forward (W)
+		exit_game();
 	if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_W))
 		move_back_and_forth(data, MLX_KEY_W);
-
-	// Backward (S)
 	if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_S))
 		move_back_and_forth(data, MLX_KEY_S);
-
-	// Right (D)
 	if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_D))
 		move_sideways(data, MLX_KEY_D);
-
-	// Left (A)
 	if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_A))
 		move_sideways(data, MLX_KEY_A);
-
-	// rot
 	if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_LEFT))
 		rot_left_right(data, MLX_KEY_LEFT);
 	else if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_RIGHT))
 		rot_left_right(data, MLX_KEY_RIGHT);
 }
 
-void	move_back_and_forth(t_data *data, int keycode)
+void	move_back_and_forth(t_game *data, int keycode)
 {
 	if (keycode == MLX_KEY_W)
 	{
@@ -116,7 +107,7 @@ void	move_back_and_forth(t_data *data, int keycode)
 	}
 }
 
-void	move_sideways(t_data *data, int keycode)
+void	move_sideways(t_game *data, int keycode)
 {
 	if (keycode == MLX_KEY_D)
 	{

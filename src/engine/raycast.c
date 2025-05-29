@@ -6,21 +6,21 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/25 20:57:06 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/28 20:07:05 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 15:14:32 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	ray_init(t_data *data, int x);
-static void	update_start_end_draw(t_data *data);
+static void	ray_init(t_game *data, int x);
+static void	update_start_end_draw(t_game *data);
 
 void	raycast(void *param)
 {
-	t_data	*data;
+	t_game	*data;
 	int		x;
 
-	data = (t_data *)param;
+	data = (t_game *)param;
 	x = 0;
 	while (x < WIDTH)
 	{
@@ -31,7 +31,7 @@ void	raycast(void *param)
 	}
 }
 
-static void	ray_init(t_data *data, int x)
+static void	ray_init(t_game *data, int x)
 {
 	data->dda.rcst.camera_x = 2.0 * x / (double)WIDTH - 1;
 	data->dda.rcst.ray.x = data->pl.dir.x + (data->pl.plane.x * data->dda.rcst.camera_x);
@@ -40,7 +40,7 @@ static void	ray_init(t_data *data, int x)
 	data->dda.line_height = (int)HEIGHT / data->dda.perp_wall_dist;
 }
 
-static void	update_start_end_draw(t_data *data)
+static void	update_start_end_draw(t_game *data)
 {
 	data->dda.draw_start = (int)(HEIGHT / 2.0) - (int)(data->dda.line_height / 2.0);
 	if (data->dda.draw_start < 0)

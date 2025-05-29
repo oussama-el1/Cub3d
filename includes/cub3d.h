@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 22:39:53 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 17:46:46 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,13 @@
 # include <errno.h>
 # include <string.h>
 # include <math.h>
-# include "../MLX42/include/MLX42/MLX42.h"
+# include "MLX42.h"
 
 # define WIDTH 1920
 # define HEIGHT 1080
 
-# define MOVESPEED 0.09
-# define ROTSPEED 0.06
+# define MOVESPEED 0.08
+# define ROTSPEED 0.05
 
 #define INVALID_COLOR ((uint8_t)255)
 
@@ -35,11 +35,12 @@
 # define Y		1
 
 // In some header (e.g. cleanup.h)
-#define ALLOC_MAP 1
-#define ALLOC_TEXTURES 2
-#define ALLOC_WINDOW 4
-#define ALLOC_IMAGE 8
-#define ALLOC_TEXS 16
+# define ALLOC_MAP 1
+# define ALLOC_TEXTURES 2
+# define ALLOC_WINDOW 4
+# define ALLOC_IMAGE 8
+# define ALLOC_TEXS 16
+# define ALLOC_MAP_ARR 32
 
 
 typedef enum e_dir
@@ -48,6 +49,7 @@ typedef enum e_dir
 	SO,
 	WE,
 	EA,
+	DIR_N,
 }	t_dir;
 
 typedef struct s_vector
@@ -131,8 +133,19 @@ typedef struct s_info_text
 	uint32_t		alloc;
 }	t_info_text;
 
-typedef struct s_data
+typedef struct s_map
 {
+	t_list			*lines;
+	char			**map;
+	t_player		player;
+	int				width;
+	int				height;
+	struct s_game	*game;
+}	t_map;
+
+typedef struct s_game
+{
+	t_map			map;
 	t_mlx			mlx;
 	int				**map_arr;
 	t_tex			*texs;
@@ -142,22 +155,6 @@ typedef struct s_data
 	t_color			ceiling;
 	t_info_text		text_info;
 	int				config_count;
-}	t_data;
-
-typedef struct s_map
-{
-	t_list		*lines;
-	char		**map;
-	t_player	player;
-	int			width;
-	int			height;
-	uint32_t	alloc;
-}	t_map;
-
-typedef struct s_game
-{
-	t_map		map;
-	t_data		data;
 }	t_game;
 
 
@@ -168,34 +165,39 @@ void		free_split(char **arr);
 int			ft_size(char **arr);
 void		remove_newline(char **line);
 bool		is_valid_number(char *str);
-int			init_game(t_game *g);
-int			parse_cub_file(const char *filepath, t_game *game);
-bool		load_textures(t_game *game);
-bool		parse_config_line(char *line, t_data *config);
+void		load_textures(t_game *game);
+bool		parse_config_line(char *line, t_game *config);
 bool		is_config_line(const char *line);
-bool		parse_texture(char **splitted, char **texture_path);
 bool		parse_color(char **splitted, t_color *color);
-bool		parse_map_lines(int fd, char *first_line, t_map *map);
+void		parse_map_lines(int fd, char *first_line, t_map *map);
 bool		pad_map_lines(t_map *map);
-bool		validate_map(t_map *map);
+void		validate_map(t_map *map);
 bool		validate_file_ext(char *filename);
 uint32_t	get_rgba(t_color color);
-int			inherit_from_map(t_map *map, t_data *data);
-int			cub_parse(int ac, char **av, t_game *game);
+void		inherit_from_map(t_game *data);
+t_game		*cub_parse(int ac, char **av);
+bool		give_path(char **arr, t_game *game);
+int			get_dir(char *line);
 
 // clean
-void	free_game(t_game *game);
+void	exit_game(void);
+void	free_2dmap(void	**map, int max);
+void	free_loaded_textures(t_game *data, int count);
+void	free_texs(t_tex *texs);
 
-// mlx
-int		init_mlx(t_data *data, t_map map);
+// ini funcs
+t_game	*init_game(void);
+void	init_mlx(t_game *data);
+t_game	*game_instance_manager(t_game *game);
+
 
 void	raycast(void *param);
-void	dda_func(t_data *data);
+void	dda_func(t_game *data);
 
 void	move_shape(void *param);
-void	move_back_and_forth(t_data *data, int keycode);
-void	move_sideways(t_data *data, int keycode);
-void	draw_text(t_data *data, int x);
+void	move_back_and_forth(t_game *data, int keycode);
+void	move_sideways(t_game *data, int keycode);
+void	draw_text(t_game *data, int x);
 bool	is_color_set(t_color color);
 
 #endif

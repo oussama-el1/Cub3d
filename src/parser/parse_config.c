@@ -6,28 +6,30 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 16:54:08 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 16:28:15 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-bool	parse_config_line(char *line, t_data *data);
-bool	is_config_line(const char *line);
-
-bool	load_textures(t_game *g)
+void	load_textures(t_game *g)
 {
-	g->data.texs[NO].tex = mlx_load_png(g->data.texs[NO].path);
-	g->data.texs[SO].tex = mlx_load_png(g->data.texs[SO].path);
-	g->data.texs[WE].tex = mlx_load_png(g->data.texs[WE].path);
-	g->data.texs[EA].tex = mlx_load_png(g->data.texs[EA].path);
-	if (!g->data.texs[NO].tex || !g->data.texs[SO].tex ||
-		!g->data.texs[WE].tex || !g->data.texs[EA].tex)
-	{
-		printf("Error\n%s\n", mlx_strerror(mlx_errno));
-		return (0);
-	}
-	return (1);
+	g->texs[NO].tex = mlx_load_png(g->texs[NO].path);
+	if (!g->texs[NO].tex)
+		(printf("Error\n%s\n", mlx_strerror(mlx_errno)), exit_game());
+	g->texs[SO].tex = mlx_load_png(g->texs[SO].path);
+	if (!g->texs[SO].tex)
+		(free_loaded_textures(g, 1), printf("Error\n%s\n", \
+			mlx_strerror(mlx_errno)), exit_game());
+	g->texs[WE].tex = mlx_load_png(g->texs[WE].path);
+	if (!g->texs[WE].tex)
+		(free_loaded_textures(g, 2), printf("Error\n%s\n", \
+			mlx_strerror(mlx_errno)), exit_game());
+	g->texs[EA].tex = mlx_load_png(g->texs[EA].path);
+	if (!g->texs[EA].tex)
+		(free_loaded_textures(g, 3), printf("Error\n%s\n", \
+			mlx_strerror(mlx_errno)), exit_game());
+	g->text_info.alloc |= ALLOC_TEXTURES;
 }
 
 static bool	texture_identifier(char *id)
@@ -61,7 +63,7 @@ bool	is_config_line(const char *line)
 	return (false);
 }
 
-bool	parse_config_line(char *line, t_data *data)
+bool	parse_config_line(char *line, t_game *data)
 {
 	char	**splitted;
 
@@ -69,16 +71,7 @@ bool	parse_config_line(char *line, t_data *data)
 	if (!splitted || !*splitted)
 		return (free_split(splitted), false);
 	if (texture_identifier(splitted[0]))
-	{
-		if (!ft_strcmp(splitted[0], "NO") && !data->texs[NO].path)
-			return (parse_texture(splitted, &data->texs[NO].path));
-		else if (!ft_strcmp(splitted[0], "SO") && !data->texs[SO].path)
-			return (parse_texture(splitted, &data->texs[SO].path));
-		else if (!ft_strcmp(splitted[0], "EA") && !data->texs[EA].path)
-			return (parse_texture(splitted, &data->texs[EA].path));
-		else if (!ft_strcmp(splitted[0], "WE") && !data->texs[WE].path)
-			return (parse_texture(splitted, &data->texs[WE].path));
-	}
+		return (give_path(splitted, data));
 	else if (color_identifier(splitted[0]))
 	{
 		if (!ft_strcmp(splitted[0], "F") && !is_color_set(data->floor))

@@ -6,18 +6,18 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 18:37:45 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/28 19:22:09 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 10:40:46 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	draw_limits(t_data *data, int x);
-static void	hitted_side(t_data *data);
-static void	draw_text0(t_data *data);
+static void	draw_limits(t_game *data, int x);
+static void	hitted_side(t_game *data);
+static void	draw_text0(t_game *data);
 
 
-static uint32_t	get_col(t_data *data, int texx, int texy)
+static uint32_t	get_col(t_game *data, int texx, int texy)
 {
 	int				index;
 	t_color			color;
@@ -30,7 +30,7 @@ static uint32_t	get_col(t_data *data, int texx, int texy)
 	return (get_rgba(color));
 }
 
-void	draw_text(t_data *data, int x)
+void	draw_text(t_game *data, int x)
 {
 	double		step;
 	double		texpos;
@@ -54,7 +54,7 @@ void	draw_text(t_data *data, int x)
 	}
 }
 
-static void	draw_text0(t_data *data)
+static void	draw_text0(t_game *data)
 {
 	if (data->dda.side == X)
 		data->text_info.wall_hit_x = data->pl.pos.y + data->dda.perp_wall_dist \
@@ -75,7 +75,7 @@ static void	draw_text0(t_data *data)
 			data->text_info.text_offset - 1;
 }
 
-static void	hitted_side(t_data *data)
+static void	hitted_side(t_game *data)
 {
 	if (data->dda.side == X && data->dda.rcst.ray.x > 0)
 	{
@@ -103,7 +103,7 @@ static void	hitted_side(t_data *data)
 	}
 }
 
-static void	draw_limits(t_data *data, int x)
+static void	draw_limits(t_game *data, int x)
 {
 	uint32_t	floor_col;
 	uint32_t	ceil_col;

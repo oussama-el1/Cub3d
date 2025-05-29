@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 20:34:57 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 22:54:51 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,12 @@
 # define WIDTH 1920
 # define HEIGHT 1080
 
-# define MOVESPEED 0.08
+# define MOVESPEED 0.1
 # define ROTSPEED 0.05
+
+#define MAX_DIST 10.0
+#define MIN_ALPHA 50     // max transparency (close to wall)
+#define MAX_ALPHA 255    // full opacity (far from wall)
 
 # define INVALID_COLOR -1
 
@@ -128,6 +132,8 @@ typedef struct s_info_text
 	int				mouse_move;
 	int				turn_direction;
 	int				minimap_tile;
+	inls -la
+	
 	uint32_t		alloc;
 }	t_info_text;
 

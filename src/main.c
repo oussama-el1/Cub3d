@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 19:46:53 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 22:40:46 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ void	f(void)
 
 static void	init_hooks(t_game *game)
 {
-	mlx_loop_hook(game->mlx.mlx_ptr, raycast, game);
 	mlx_loop_hook(game->mlx.mlx_ptr, move_shape, game);
 	mlx_close_hook(game->mlx.mlx_ptr, (mlx_closefunc)exit_game, NULL);
 }

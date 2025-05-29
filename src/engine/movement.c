@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 14:46:23 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/29 19:53:41 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 22:51:54 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ static void	rot_left_right(t_game *data, int keycode)
 		data->pl.plane.y = oldplanex * sin(ROTSPEED)
 			+ data->pl.plane.y * cos(ROTSPEED);
 	}
+	data->text_info.move = 1;
 }
 
 void	move_shape(void *param)
@@ -83,6 +84,8 @@ void	move_shape(void *param)
 		rot_left_right(data, MLX_KEY_LEFT);
 	else if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_RIGHT))
 		rot_left_right(data, MLX_KEY_RIGHT);
+	if (data->text_info.move)
+		(data->text_info.move = 0, raycast(data));
 }
 
 void	move_back_and_forth(t_game *data, int keycode)
@@ -91,19 +94,31 @@ void	move_back_and_forth(t_game *data, int keycode)
 	{
 		if (data->map_arr[(int)(data->pl.pos.x + data->pl.dir.x
 				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		{
 			data->pl.pos.x += data->pl.dir.x * MOVESPEED;
+			data->text_info.move = 1;
+		}
 		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
 			+ data->pl.dir.y * MOVESPEED)] != 1)
+		{
 			data->pl.pos.y += data->pl.dir.y * MOVESPEED;
+			data->text_info.move = 1;
+		}
 	}
 	else if (keycode == MLX_KEY_S)
 	{
 		if (data->map_arr[(int)(data->pl.pos.x - data->pl.dir.x
 				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		{
 			data->pl.pos.x -= data->pl.dir.x * MOVESPEED;
+			data->text_info.move = 1;
+		}
 		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
 			- data->pl.dir.y * MOVESPEED)] != 1)
+		{
 			data->pl.pos.y -= data->pl.dir.y * MOVESPEED;
+			data->text_info.move = 1;
+		}
 	}
 }
 
@@ -113,18 +128,30 @@ void	move_sideways(t_game *data, int keycode)
 	{
 		if (data->map_arr[(int)(data->pl.pos.x + data->pl.plane.x
 				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		{
 			data->pl.pos.x += data->pl.plane.x * MOVESPEED;
+			data->text_info.move = 1;
+		}
 		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
 			+ data->pl.plane.y * MOVESPEED)] != 1)
+		{
 			data->pl.pos.y += data->pl.plane.y * MOVESPEED;
+			data->text_info.move = 1;
+		}
 	}
 	else if (keycode == MLX_KEY_A)
 	{
 		if (data->map_arr[(int)(data->pl.pos.x - data->pl.plane.x
 				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		{
 			data->pl.pos.x -= data->pl.plane.x * MOVESPEED;
+			data->text_info.move = 1;
+		}
 		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
 			- data->pl.plane.y * MOVESPEED)] != 1)
+		{
 			data->pl.pos.y -= data->pl.plane.y * MOVESPEED;
+			data->text_info.move = 1;
+		}
 	}
 }

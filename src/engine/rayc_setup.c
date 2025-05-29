@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 18:37:45 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/29 10:40:46 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 22:20:35 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,28 @@ static void	draw_limits(t_game *data, int x);
 static void	hitted_side(t_game *data);
 static void	draw_text0(t_game *data);
 
+// static uint8_t    get_alpha(t_game *game)
+// {
+//     uint8_t    alpha;
+
+//     alpha = fmaxf(100, fminf(255, 255
+//                 - (game->dda.perp_wall_dist * 100000) * 205));
+//     if (alpha < 50)
+//         alpha = 50;
+//     return (alpha);
+// }
+
+// static uint8_t	get_alpha(double dist)
+// {
+// 	if (dist < 0.0)
+// 		dist = 0.0;
+// 	if (dist > MAX_DIST)
+// 		dist = MAX_DIST;
+
+// 	double t = dist / MAX_DIST;  // normalize distance to [0, 1]
+// 	uint8_t alpha = (uint8_t)(MIN_ALPHA + (1.0 - t) * (MAX_ALPHA - MIN_ALPHA));
+// 	return alpha;
+// }
 
 static uint32_t	get_col(t_game *data, int texx, int texy)
 {
@@ -27,7 +49,8 @@ static uint32_t	get_col(t_game *data, int texx, int texy)
 	color.r = tex->pixels[index + 0];
 	color.g = tex->pixels[index + 1];
 	color.b = tex->pixels[index + 2];
-	return (get_rgba(color));
+
+	return (color.r << 24 | color.g << 16 | color.b << 8 | 0);
 }
 
 void	draw_text(t_game *data, int x)
@@ -47,9 +70,8 @@ void	draw_text(t_game *data, int x)
 		data->text_info.tex_y = (int)texpos & (data->text_info.tex_h - 1);
 		texpos += step;
 		color = get_col(data, data->text_info.text_offset, data->text_info.tex_y);
-		if (data->dda.side == Y)
-			color = (color >> 1) & 8355711;
-		mlx_put_pixel(data->mlx.img, x, y, color);
+		mlx_put_pixel(data->mlx.img, x, y, color | 	\
+			255);
 		y++;
 	}
 }

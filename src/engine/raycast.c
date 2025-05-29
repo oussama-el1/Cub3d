@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/25 20:57:06 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/29 15:14:32 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/29 22:35:31 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,9 @@ static void	update_start_end_draw(t_game *data);
 
 void	raycast(void *param)
 {
+	static int i;
+
+	printf("%d\n", i++);
 	t_game	*data;
 	int		x;
 

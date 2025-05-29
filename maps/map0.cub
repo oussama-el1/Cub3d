@@ -3,10 +3,8 @@ SO ./textures/south.png
 WE ./textures/west.png
 EA ./textures/east.png
 
-F       112, 112, 112
-
-
-C     56, 56, 56
+F 53,69,76
+C 160,222,255
 
 
 

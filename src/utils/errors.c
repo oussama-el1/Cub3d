@@ -6,14 +6,11 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:22:29 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 17:22:45 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 06:23:27 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
-
-void	print_error(const char *message);
-void	exit_error(const char *message, t_game *game);
 
 bool	is_valid_number(char *str)
 {

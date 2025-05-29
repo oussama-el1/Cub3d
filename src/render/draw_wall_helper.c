@@ -6,18 +6,13 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 00:22:33 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 22:31:07 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 06:27:23 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
-static uint32_t	get_color(int r, int g, int b, int alpha)
-{
-	return (r << 24 | g << 16 | b << 8 | alpha);
-}
-
-static void	draw_ceiling(t_game *game, int start, int x)
+static void	draw_ceiling(t_game *game, int end, int x)
 {
 	int			y;
 	uint32_t	color;
@@ -27,7 +22,7 @@ static void	draw_ceiling(t_game *game, int start, int x)
 			game->config.ceiling_color.g,
 			game->config.ceiling_color.b, 255);
 	y = 0;
-	while (y < start)
+	while (y < end)
 	{
 		mlx_put_pixel(game->img, x, y, color);
 		y++;
@@ -37,59 +32,74 @@ static void	draw_ceiling(t_game *game, int start, int x)
 static void	draw_floor(t_game *game, int start, int x)
 {
 	uint32_t	color;
+	int			y;
 
 	color = get_color(
 			game->config.floor_color.r,
 			game->config.floor_color.g,
 			game->config.floor_color.b, 255);
-	while (start < HEIGHT)
+	y = start;
+	while (y < HEIGHT)
 	{
-		mlx_put_pixel(game->img, x, start, color);
-		start++;
+		mlx_put_pixel(game->img, x, y, color);
+		y++;
 	}
 }
 
-static u_int32_t	generate_color(t_game *game, int id, float distance)
+static int	get_x_offset(t_game *game, t_ray ray)
 {
-	float		max_dist;
-	uint8_t		alpha;
-	uint32_t	color;
+	float	hit;
+	float	offset_ratio;
 
-	max_dist = 600.0f;
-	alpha = fmaxf(100, fminf(255, 255 - (distance / max_dist) * 205));
-	if (alpha < 50)
-		alpha = 50;
-	if (game->rays[id].hit.is_horizontal)
-		color = (0x3A4B6A << 8) | alpha;
+	if (ray.hit.is_horizontal)
+		hit = ray.hit.hit_x;
 	else
-		color = (0x4E6688 << 8) | alpha;
-	return (color);
+		hit = ray.hit.hit_y;
+	offset_ratio = fmodf(hit, TILE) / TILE;
+	return (offset_ratio * game->textures[ray.wall_dir]->width);
 }
 
-static mlx_texture_t	*get_wall_texture(t_game *game, t_ray *ray)
+static uint32_t	get_ray_pixel(mlx_texture_t *tex, int x_offset,
+			int y, int wall_height)
 {
-	if (ray->wall_dir == NORTH)
-		return (game->config.n_texture_ptr);
-	if (ray->wall_dir == SOUTH)
-		return (game->config.s_texture_ptr);
-	if (ray->wall_dir == EAST)
-		return (game->config.e_texture_ptr);
-	return (game->config.w_texture_ptr);
+	uint8_t	*px;
+	int		d_top;
+	int		y_offset;
+	int		index;
+
+	d_top = y + (wall_height / 2) - (HEIGHT / 2);
+	y_offset = (d_top / (float)wall_height) * tex->height;
+	if (y_offset >= (int)tex->height)
+		y_offset = tex->height - 1;
+	index = ((y_offset * tex->width) + x_offset) * tex->bytes_per_pixel;
+	px = &tex->pixels[index];
+	return (get_color(px[0], px[1], px[2], 0));
 }
 
-void	draw_column(t_game *game, float wall_height, int id)
+void	draw_column(t_game *game, int wall_height, int id)
 {
-	mlx_texture_t	*tex;
-	uint32_t		color;
 	int				start;
 	int				end;
+	int				x_offset;
+	mlx_texture_t	*tex;
 
-	if (wall_height > HEIGHT)
-		wall_height = HEIGHT;
 	start = (HEIGHT / 2) - (wall_height / 2);
+	if (start < 0)
+		start = 0;
 	end = (HEIGHT / 2) + (wall_height / 2);
+	if (end > HEIGHT)
+		end = HEIGHT;
 	draw_ceiling(game, start, id);
 	draw_floor(game, end, id);
-
-	tex = get_wall_texture(game, &game->rays[id]);
+	tex = game->textures[game->rays[id].wall_dir];
+	x_offset = get_x_offset(game, game->rays[id]);
+	if (x_offset >= (int)tex->width)
+		x_offset = tex->width - 1;
+	while (start < end)
+	{
+		mlx_put_pixel(game->img, id, start,
+			get_ray_pixel(tex, x_offset, start, wall_height)
+			| get_alpha(game, id));
+		start++;
+	}
 }

@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 06:13:27 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 07:19:46 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,12 @@
 enum WallOrientation {
 	NORTH, SOUTH, EAST, WEST
 };
+
+
+typedef struct s_point {
+	float	x;
+	float	y;
+} t_point;
 
 typedef struct s_stripe
 {
@@ -124,6 +130,7 @@ typedef struct s_game
 	mlx_t			*mlx;
 	mlx_image_t		*img;
 	t_ray			rays[NUM_RAYS];
+	mlx_texture_t	*textures[4];
 }	t_game;
 
 char	*skip_spaces(char *line);
@@ -158,18 +165,19 @@ void	delete_textures(t_game *game);
 bool	init_mlx(t_game *game);
 void	key_hook(void *param);
 
-void	set_background(t_game *game);
-void	draw_2dmap(t_game *game); 
-void	draw_player(t_game *game);
-void	mini_map(t_game *game);
-
-
-void	normalize_angle(t_ray *ray);
-void	render_ray(t_game *game, int ray_id);
 void	cast_rays(t_game *game);
 void	render_walls(t_game *game);
-void	draw_column(t_game *game, float wall_height, int id);
+void	draw_column(t_game *game, int wall_height, int id);
 
 void	clear_image(t_game *game, uint32_t color);
+
+uint8_t		get_alpha(t_game *game, int id);
+uint32_t	get_color(int r, int g, int b, int alpha);
+
+int	check_h_hit(t_game *game, int facing_down, int x, int y);
+t_hit	horizontal_intersection(t_game *game, int rayId,
+			int facing_down, int facing_left);
+t_hit	vertical_intersection(t_game *game, int rayId,
+			int facing_down, int facing_left);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 16:38:55 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 00:37:39 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 01:15:01 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,30 +50,6 @@ static void	free_game(t_game *game)
 		mlx_terminate(game->mlx);
 }
 
-// static void	print_map(t_game game)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	printf("---------- parsing result ----------\n");
-// 	printf("North texture: %s\n", game.config.n_texture);
-// 	printf("South texture: %s\n", game.config.s_texture);
-// 	printf("East texture: %s\n", game.config.e_texture);
-// 	printf("West texture: %s\n", game.config.w_texture);
-// 	printf("Floor color: %d, %d, %d\n", game.config.floor_color.r,
-// 		game.config.floor_color.g, game.config.floor_color.b);
-// 	printf("Ceiling color: %d, %d, %d\n", game.config.ceiling_color.r,
-// 		game.config.ceiling_color.g, game.config.ceiling_color.b);
-// 	printf("Map height: %d\n", game.map.height);
-// 	printf("Map width: %d\n", game.map.width);
-// 	while (i < game.map.height)
-// 	{
-// 		printf("Map line %d: %s|\n", i + 1, game.map.map[i]);
-// 		i++;
-// 	}
-// 	printf("---------- end of parsing result ----------\n");
-// }
-
 int	main(int ac, char **av)
 {
 	t_game	game;
@@ -96,7 +72,6 @@ int	main(int ac, char **av)
 		free_game(&game);
 		return (1);
 	}
-	// print_map(game);
 	free_game(&game);
 	return (0);
 }

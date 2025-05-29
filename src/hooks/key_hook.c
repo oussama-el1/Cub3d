@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 11:47:02 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/28 21:36:18 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 06:31:18 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static void	check_key_move(t_game *game,
 	}
 }
 
-void	check_key(t_game *game,
+static void	check_key(t_game *game,
 			float *next_x, float *next_y)
 {
 	if (mlx_is_key_down(game->mlx, MLX_KEY_LEFT))
@@ -75,7 +75,7 @@ void	check_key(t_game *game,
 	check_key_move(game, next_x, next_y);
 }
 
-bool check_bounds(t_game *game, float x, float y)
+static bool	check_bounds(t_game *game, float x, float y)
 {
 	x = (int)(x / TILE);
 	y = (int)(y / TILE);

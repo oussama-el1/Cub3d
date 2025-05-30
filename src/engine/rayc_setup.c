@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 18:37:45 by yslami            #+#    #+#             */
-/*   Updated: 2025/05/29 22:20:35 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/30 09:54:03 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,28 +16,17 @@ static void	draw_limits(t_game *data, int x);
 static void	hitted_side(t_game *data);
 static void	draw_text0(t_game *data);
 
-// static uint8_t    get_alpha(t_game *game)
-// {
-//     uint8_t    alpha;
+static uint8_t	get_alpha(double dist)
+{
+	if (dist < 0.0)
+		dist = 0.0;
+	if (dist > MAX_DIST)
+		dist = MAX_DIST;
 
-//     alpha = fmaxf(100, fminf(255, 255
-//                 - (game->dda.perp_wall_dist * 100000) * 205));
-//     if (alpha < 50)
-//         alpha = 50;
-//     return (alpha);
-// }
-
-// static uint8_t	get_alpha(double dist)
-// {
-// 	if (dist < 0.0)
-// 		dist = 0.0;
-// 	if (dist > MAX_DIST)
-// 		dist = MAX_DIST;
-
-// 	double t = dist / MAX_DIST;  // normalize distance to [0, 1]
-// 	uint8_t alpha = (uint8_t)(MIN_ALPHA + (1.0 - t) * (MAX_ALPHA - MIN_ALPHA));
-// 	return alpha;
-// }
+	double t = dist / MAX_DIST;  // normalize distance to [0, 1]
+	uint8_t alpha = (uint8_t)(MIN_ALPHA + (1.0 - t) * (MAX_ALPHA - MIN_ALPHA));
+	return alpha;
+}
 
 static uint32_t	get_col(t_game *data, int texx, int texy)
 {
@@ -71,7 +60,7 @@ void	draw_text(t_game *data, int x)
 		texpos += step;
 		color = get_col(data, data->text_info.text_offset, data->text_info.tex_y);
 		mlx_put_pixel(data->mlx.img, x, y, color | 	\
-			255);
+			get_alpha(data->dda.perp_wall_dist));
 		y++;
 	}
 }

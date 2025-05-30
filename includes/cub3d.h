@@ -6,7 +6,7 @@
 /*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 22:54:51 by yslami           ###   ########.fr       */
+/*   Updated: 2025/05/30 09:27:57 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,8 +132,7 @@ typedef struct s_info_text
 	int				mouse_move;
 	int				turn_direction;
 	int				minimap_tile;
-	inls -la
-	
+	int				move;
 	uint32_t		alloc;
 }	t_info_text;
 

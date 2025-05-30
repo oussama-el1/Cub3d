@@ -6,13 +6,13 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/18 11:03:44 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 06:29:15 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/30 09:30:02 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
-static void	render_graphics(void *game)
+void	render_graphics(void *game)
 {
 	t_game	*game_ptr;
 
@@ -45,8 +45,7 @@ bool	init_mlx(t_game *game)
 		return (false);
 	}
 	setup_texture(game);
-	if (!mlx_loop_hook(game->mlx, render_graphics, game))
-		return (printf("Error\n%s\n", mlx_strerror(mlx_errno)), false);
+	render_graphics(game);
 	if (!mlx_loop_hook(game->mlx, key_hook, game))
 		return (printf("Error\n%s\n", mlx_strerror(mlx_errno)), false);
 	mlx_loop(game->mlx);

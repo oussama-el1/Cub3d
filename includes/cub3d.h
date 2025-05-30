@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:23:28 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/29 07:19:46 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 22:26:13 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,5 +179,6 @@ t_hit	horizontal_intersection(t_game *game, int rayId,
 			int facing_down, int facing_left);
 t_hit	vertical_intersection(t_game *game, int rayId,
 			int facing_down, int facing_left);
+void	render_graphics(void *game);
 
 #endif

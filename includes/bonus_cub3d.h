@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 10:24:59 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/03 02:42:27 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/03 14:28:02 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ typedef enum e_status
 	CLOSED,
 	OPEN,
 	OPENING,
+	CLOSING,
 } t_status;
 
 typedef enum e_dir
@@ -188,6 +189,7 @@ typedef struct s_game
 	t_door			doors;
 	t_info_text		text_info;
 	int				config_count;
+	int 			door_key_down;
 }	t_game;
 
 // cub_parsing

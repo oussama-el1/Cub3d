@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 14:46:23 by yslami            #+#    #+#             */
-/*   Updated: 2025/06/03 02:36:51 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/03 14:29:30 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,22 +65,39 @@ static void	rot_left_right(t_game *data, int keycode)
 	data->text_info.move = 1;
 }
 
-void	open_door(t_game *g)
+void	toggle_door(t_game *g)
 {
-	printf("door opening\n");
 	if (g->doors.status == CLOSED)
 	{
 		g->doors.status = OPENING;
 		g->doors.current_frame = 0;
 		g->doors.last_update_time = mlx_get_time();
 	}
+	else if (g->doors.status == OPEN)
+	{
+		g->doors.status = CLOSING;
+		g->doors.current_frame = g->doors.doors_count - 1;
+		g->doors.last_update_time = mlx_get_time();
+	}
+	else if (g->doors.status == OPENING)
+	{
+		g->doors.status = CLOSING;
+		g->doors.current_frame = g->doors.doors_count - 1 - g->doors.current_frame;
+		g->doors.last_update_time = mlx_get_time();
+	}
+	else if (g->doors.status == CLOSING)
+	{
+		g->doors.status = OPENING;
+		g->doors.current_frame = g->doors.doors_count - 1 - g->doors.current_frame;
+		g->doors.last_update_time = mlx_get_time();
+	}
 }
+
 
 void	update_door_animation(t_game *g)
 {
-	double	now;
+	double	now = mlx_get_time();
 
-	now = mlx_get_time();
 	if (g->doors.status == OPENING)
 	{
 		if (now - g->doors.last_update_time >= 0.1)
@@ -94,8 +111,20 @@ void	update_door_animation(t_game *g)
 			}
 		}
 	}
+	else if (g->doors.status == CLOSING)
+	{
+		if (now - g->doors.last_update_time >= 0.1)
+		{
+			if (g->doors.current_frame > 0)
+				g->doors.current_frame--;
+			g->doors.last_update_time = now;
+			if (g->doors.current_frame == 0)
+				g->doors.status = CLOSED;
+		}
+	}
 	g->text_info.move = 1;
 }
+
 
 
 void	move_shape(void *param)
@@ -117,8 +146,16 @@ void	move_shape(void *param)
 		rot_left_right(data, MLX_KEY_LEFT);
 	else if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_RIGHT))
 		rot_left_right(data, MLX_KEY_RIGHT);
-	else if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_O))
-		open_door(data);
+	if (mlx_is_key_down(data->mlx.mlx_ptr, MLX_KEY_O))
+	{
+		if (!data->door_key_down)
+		{
+			data->door_key_down = true;
+			toggle_door(data);
+		}
+	}
+	else
+		data->door_key_down = false;
 	update_door_animation(data);
 	if (data->text_info.move)
 		(data->text_info.move = 0, raycast(data));
@@ -191,3 +228,4 @@ void	move_sideways(t_game *data, int keycode)
 		}
 	}
 }
+	

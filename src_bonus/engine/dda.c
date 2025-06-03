@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 13:06:39 by yslami            #+#    #+#             */
-/*   Updated: 2025/06/03 02:44:14 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/03 14:04:57 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	dda_func(t_game *data)
 	dda_init(data);
 	data->dda.hit = 0;
 	data->dda.door_hit = 0;
-	while (!data->dda.hit)
+	while (!data->dda.hit && !data->dda.door_hit)
 	{
 		if (data->dda.side_dist.x < data->dda.side_dist.y)
 		{
@@ -79,15 +79,6 @@ void	dda_func(t_game *data)
 			data->dda.door_hit = 1;
 			data->dda.door_x = data->dda.map_x;
 			data->dda.door_y = data->dda.map_y;
-			data->dda.door_dist = (data->dda.side == X) ?
-				data->dda.side_dist.x - data->dda.delta_dist.x :
-				data->dda.side_dist.y - data->dda.delta_dist.y;
-
-			if (data->doors.status == CLOSED)
-			{
-				data->dda.hit = 2;
-				break;
-			}
 		}
 	}
 	if (data->dda.side == X)

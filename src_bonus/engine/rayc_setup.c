@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 18:37:45 by yslami            #+#    #+#             */
-/*   Updated: 2025/06/03 02:45:10 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/03 14:07:43 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,68 +44,6 @@ void	draw_text(t_game *data, int x)
 		mlx_put_pixel(data->mlx.img, x, y, color | 	alpha);
 		y++;
 	}
-	if (data->dda.door_hit && data->doors.status != CLOSED)
-	{
-		// --------- draw door ----------
-		draw_limits(data, x); // if needed
-		data->dda.perp_wall_dist = data->dda.door_dist;
-		data->dda.map_x = data->dda.door_x;
-		data->dda.map_y = data->dda.door_y;
-		update_start_end_draw(data);
-		draw_text0(data);
-		double step = 1.0 * data->text_info.tex_h / data->dda.line_height;
-		double texpos = (data->dda.draw_start - HEIGHT / 2 + data->dda.line_height / 2) * step;
-		int y = data->dda.draw_start;
-		while (y < data->dda.draw_end)
-		{
-			data->text_info.tex_y = (int)texpos;
-			texpos += step;
-			uint32_t color = get_col(data, data->text_info.text_offset, data->text_info.tex_y);
-			mlx_put_pixel(data->mlx.img, x, y, color);
-			y++;
-		}
-
-		// --------- draw wall behind door ----------
-		// Resume DDA from door tile
-		int wall_found = 0;
-		while (!wall_found)
-		{
-			if (data->dda.side_dist.x < data->dda.side_dist.y)
-			{
-				data->dda.side_dist.x += data->dda.delta_dist.x;
-				data->dda.map_x += data->dda.step_x;
-				data->dda.side = X;
-			}
-			else
-			{
-				data->dda.side_dist.y += data->dda.delta_dist.y;
-				data->dda.map_y += data->dda.step_y;
-				data->dda.side = Y;
-			}
-
-			if (data->map_arr[data->dda.map_x][data->dda.map_y] == 1)
-			{
-				data->dda.perp_wall_dist = (data->dda.side == X)
-					? data->dda.side_dist.x - data->dda.delta_dist.x
-					: data->dda.side_dist.y - data->dda.delta_dist.y;
-				wall_found = 1;
-			}
-		}
-
-		update_start_end_draw(data);
-		draw_text0(data);
-		step = 1.0 * data->text_info.tex_h / data->dda.line_height;
-		texpos = (data->dda.draw_start - HEIGHT / 2 + data->dda.line_height / 2) * step;
-		y = data->dda.draw_start;
-		while (y < data->dda.draw_end)
-		{
-			data->text_info.tex_y = (int)texpos;
-			texpos += step;
-			uint32_t color = get_col(data, data->text_info.text_offset, data->text_info.tex_y);
-			mlx_put_pixel(data->mlx.img, x, y, color);
-			y++;
-		}
-	}
 }
 
 static void	draw_text0(t_game *data)
@@ -130,7 +68,7 @@ static void	draw_text0(t_game *data)
 
 static void	hitted_side(t_game *data)
 {
-	if (data->dda.hit == 2 && data->doors.assets)
+	if (data->dda.door_hit && data->doors.assets)
 	{
 		data->text_info.tex_h = data->doors.assets[data->doors.current_frame]->height;
 		data->text_info.tex_w = data->doors.assets[data->doors.current_frame]->width;

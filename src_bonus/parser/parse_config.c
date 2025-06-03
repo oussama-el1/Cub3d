@@ -6,7 +6,7 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/03 01:21:20 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/03 14:28:25 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ static void	load_doors_assets(t_game *g)
 
 void	load_textures(t_game *g)
 {
+	g->door_key_down = 0;
 	g->texs[NO].tex = mlx_load_png(g->texs[NO].path);
 	if (!g->texs[NO].tex)
 		(printf("Error\n%s\n", mlx_strerror(mlx_errno)), exit_game());
@@ -133,4 +134,5 @@ bool	parse_config_line(char *line, t_game *data)
 	}
 	printf("Error\nDuplicate config identifier: %s\n", splitted[0]);
 	return (free_split(splitted), false);
+
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   movement.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 14:46:23 by yslami            #+#    #+#             */
-/*   Updated: 2025/06/03 14:29:30 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/06 18:16:25 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,68 +65,6 @@ static void	rot_left_right(t_game *data, int keycode)
 	data->text_info.move = 1;
 }
 
-void	toggle_door(t_game *g)
-{
-	if (g->doors.status == CLOSED)
-	{
-		g->doors.status = OPENING;
-		g->doors.current_frame = 0;
-		g->doors.last_update_time = mlx_get_time();
-	}
-	else if (g->doors.status == OPEN)
-	{
-		g->doors.status = CLOSING;
-		g->doors.current_frame = g->doors.doors_count - 1;
-		g->doors.last_update_time = mlx_get_time();
-	}
-	else if (g->doors.status == OPENING)
-	{
-		g->doors.status = CLOSING;
-		g->doors.current_frame = g->doors.doors_count - 1 - g->doors.current_frame;
-		g->doors.last_update_time = mlx_get_time();
-	}
-	else if (g->doors.status == CLOSING)
-	{
-		g->doors.status = OPENING;
-		g->doors.current_frame = g->doors.doors_count - 1 - g->doors.current_frame;
-		g->doors.last_update_time = mlx_get_time();
-	}
-}
-
-
-void	update_door_animation(t_game *g)
-{
-	double	now = mlx_get_time();
-
-	if (g->doors.status == OPENING)
-	{
-		if (now - g->doors.last_update_time >= 0.1)
-		{
-			g->doors.current_frame++;
-			g->doors.last_update_time = now;
-			if (g->doors.current_frame >= g->doors.doors_count)
-			{
-				g->doors.current_frame = g->doors.doors_count - 1;
-				g->doors.status = OPEN;
-			}
-		}
-	}
-	else if (g->doors.status == CLOSING)
-	{
-		if (now - g->doors.last_update_time >= 0.1)
-		{
-			if (g->doors.current_frame > 0)
-				g->doors.current_frame--;
-			g->doors.last_update_time = now;
-			if (g->doors.current_frame == 0)
-				g->doors.status = CLOSED;
-		}
-	}
-	g->text_info.move = 1;
-}
-
-
-
 void	move_shape(void *param)
 {
 	t_game	*data;
@@ -161,18 +99,25 @@ void	move_shape(void *param)
 		(data->text_info.move = 0, raycast(data));
 }
 
+bool is_walkable(t_game *data, int x, int y)
+{
+	if (data->map_arr[(int)x][(int)y] == 1)
+		return (false);
+	else if (data->map_arr[(int)x][(int)y] == 2 && data->doors.status == CLOSED)
+		return (false);
+	return (true);
+}
+
 void	move_back_and_forth(t_game *data, int keycode)
 {
 	if (keycode == MLX_KEY_W)
 	{
-		if (data->map_arr[(int)(data->pl.pos.x + data->pl.dir.x
-				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		if (is_walkable(data, data->pl.pos.x + data->pl.dir.x * MOVESPEED, data->pl.pos.y))
 		{
 			data->pl.pos.x += data->pl.dir.x * MOVESPEED;
 			data->text_info.move = 1;
 		}
-		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
-			+ data->pl.dir.y * MOVESPEED)] != 1)
+		if (is_walkable(data, data->pl.pos.x, data->pl.pos.y + data->pl.dir.y * MOVESPEED))
 		{
 			data->pl.pos.y += data->pl.dir.y * MOVESPEED;
 			data->text_info.move = 1;
@@ -180,14 +125,12 @@ void	move_back_and_forth(t_game *data, int keycode)
 	}
 	else if (keycode == MLX_KEY_S)
 	{
-		if (data->map_arr[(int)(data->pl.pos.x - data->pl.dir.x
-				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		if (is_walkable(data, data->pl.pos.x - data->pl.dir.x * MOVESPEED, data->pl.pos.y))
 		{
 			data->pl.pos.x -= data->pl.dir.x * MOVESPEED;
 			data->text_info.move = 1;
 		}
-		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
-			- data->pl.dir.y * MOVESPEED)] != 1)
+		if (is_walkable(data, data->pl.pos.x, data->pl.pos.y - data->pl.dir.y * MOVESPEED))
 		{
 			data->pl.pos.y -= data->pl.dir.y * MOVESPEED;
 			data->text_info.move = 1;
@@ -199,14 +142,14 @@ void	move_sideways(t_game *data, int keycode)
 {
 	if (keycode == MLX_KEY_D)
 	{
-		if (data->map_arr[(int)(data->pl.pos.x + data->pl.plane.x
-				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		if (is_walkable(data, data->pl.pos.x
+			+ data->pl.plane.x * MOVESPEED, data->pl.pos.y))
 		{
 			data->pl.pos.x += data->pl.plane.x * MOVESPEED;
 			data->text_info.move = 1;
 		}
-		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
-			+ data->pl.plane.y * MOVESPEED)] != 1)
+		if (is_walkable(data, data->pl.pos.x,
+			data->pl.pos.y + data->pl.plane.y * MOVESPEED))
 		{
 			data->pl.pos.y += data->pl.plane.y * MOVESPEED;
 			data->text_info.move = 1;
@@ -214,14 +157,14 @@ void	move_sideways(t_game *data, int keycode)
 	}
 	else if (keycode == MLX_KEY_A)
 	{
-		if (data->map_arr[(int)(data->pl.pos.x - data->pl.plane.x
-				* MOVESPEED)][(int)data->pl.pos.y] != 1)
+		if (is_walkable(data, data->pl.pos.x
+			- data->pl.plane.x * MOVESPEED, data->pl.pos.y))
 		{
 			data->pl.pos.x -= data->pl.plane.x * MOVESPEED;
 			data->text_info.move = 1;
 		}
-		if (data->map_arr[(int)data->pl.pos.x][(int)(data->pl.pos.y
-			- data->pl.plane.y * MOVESPEED)] != 1)
+		if (is_walkable(data, data->pl.pos.x,
+			data->pl.pos.y - data->pl.plane.y * MOVESPEED))
 		{
 			data->pl.pos.y -= data->pl.plane.y * MOVESPEED;
 			data->text_info.move = 1;

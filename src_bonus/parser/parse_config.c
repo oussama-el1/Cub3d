@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_config.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/03 14:28:25 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/06 19:19:09 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ static void	load_doors_assets(t_game *g)
 	g->doors.status = CLOSED;
 	g->doors.current_frame = 0;
 	g->doors.last_update_time = 0;
+	g->doors.open_percent = 0;
 	g->doors.assets = malloc(sizeof(mlx_texture_t *) * g->doors.doors_count);
 	if (!g->doors.assets)
 	{
@@ -81,7 +82,7 @@ void	load_textures(t_game *g)
 	if (g->text_info.door)
 		load_doors_assets(g);
 	else
-		g->doors = (t_door){NULL, 0, CLOSED, 0, 0};
+		g->doors = (t_door){NULL, 0, CLOSED, 0, 0, 0};
 	g->text_info.alloc |= ALLOC_TEXTURES;
 }
 

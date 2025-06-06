@@ -37,6 +37,7 @@ BONUS_SRC = src_bonus/parser/parse_config.c \
 	  src_bonus/engine/movement.c \
 	  src_bonus/engine/rayc_setup.c \
 	  src_bonus/engine/raycast.c \
+	  src_bonus/engine/door.c \
 	  src_bonus/graphics/mini_map.c \
 	  src_bonus/graphics/direction.c \
       src_bonus/main.c

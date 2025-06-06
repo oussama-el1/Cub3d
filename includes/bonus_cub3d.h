@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bonus_cub3d.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 10:24:59 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/03 14:28:02 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/06 18:18:14 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@
 # include <math.h>
 # include "MLX42.h"
 
-# define WIDTH 1920
-# define HEIGHT 1080
+# define WIDTH 1000
+# define HEIGHT 600
 
 # define MOVESPEED 0.1
 # define ROTSPEED 0.05
@@ -47,8 +47,8 @@
 # define ALLOC_MAP_ARR 32
 # define ALLOC_MMAP 64
 
-# define TILE_MMAP 25
-# define MMAP_RADIUS 100
+# define TILE_MMAP 10
+# define MMAP_RADIUS 50
 
 # define DOOR 5
 
@@ -114,6 +114,7 @@ typedef struct s_door
 	mlx_texture_t	**assets;
 	t_status		status;
 	double			last_update_time;
+	double			open_percent;
 	int				doors_count;
 	int				current_frame;
 }	t_door;
@@ -240,5 +241,8 @@ void		draw_pixel(mlx_image_t *img, int x, int y, uint32_t color);
 void		draw_fov(t_game *game);
 void		mini_map(t_game *game);
 void		update_start_end_draw(t_game *data);
+
+void		toggle_door(t_game *g);
+void		update_door_animation(t_game *g);
 
 #endif

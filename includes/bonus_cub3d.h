@@ -6,7 +6,7 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 10:24:59 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/06 18:18:14 by root             ###   ########.fr       */
+/*   Updated: 2025/06/10 00:18:47 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,15 +30,14 @@
 # define ROTSPEED 0.05
 
 #define MAX_DIST 10.0
-#define MIN_ALPHA 50     // max transparency (close to wall)
-#define MAX_ALPHA 255    // full opacity (far from wall)
+#define MIN_ALPHA 50
+#define MAX_ALPHA 255
 
 # define INVALID_COLOR -1
 
 # define X		0
 # define Y		1
 
-// In some header (e.g. cleanup.h)
 # define ALLOC_MAP 1
 # define ALLOC_TEXTURES 2
 # define ALLOC_WINDOW 4
@@ -116,7 +115,7 @@ typedef struct s_door
 	double			last_update_time;
 	double			open_percent;
 	int				doors_count;
-	int				current_frame;
+	int				c_frame;
 }	t_door;
 
 typedef struct s_dda
@@ -134,6 +133,7 @@ typedef struct s_dda
 	int			door_hit;
 	int			door_x;
 	int			door_y;
+	int			door_found;
 	double		door_dist;
 	int			side;
 	int			draw_start;
@@ -241,6 +241,7 @@ void		draw_pixel(mlx_image_t *img, int x, int y, uint32_t color);
 void		draw_fov(t_game *game);
 void		mini_map(t_game *game);
 void		update_start_end_draw(t_game *data);
+void		draw_limits(t_game *data, int x);
 
 void		toggle_door(t_game *g);
 void		update_door_animation(t_game *g);

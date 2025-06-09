@@ -6,11 +6,17 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/06 19:19:09 by root             ###   ########.fr       */
+/*   Updated: 2025/06/09 16:55:06 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bonus_cub3d.h"
+
+static void free_loaded_doors(t_game *g, const char *msg, int doors_count)
+{
+	(free_loaded_textures(g, 4, doors_count), printf("Error\n%s\n", \
+		msg), exit_game());
+}
 
 static void	load_doors_assets(t_game *g)
 {
@@ -18,46 +24,26 @@ static void	load_doors_assets(t_game *g)
 	int		idx;
 
 	g->doors.doors_count = 9;
-	g->doors.status = CLOSED;
-	g->doors.current_frame = 0;
-	g->doors.last_update_time = 0;
-	g->doors.open_percent = 0;
 	g->doors.assets = malloc(sizeof(mlx_texture_t *) * g->doors.doors_count);
 	if (!g->doors.assets)
-	{
-		(free_loaded_textures(g, 4, 0), printf("Error\n%s\n", \
-			mlx_strerror(mlx_errno)), exit_game());
-	}
-	idx = 0;
-	while (idx < g->doors.doors_count)
+		free_loaded_doors(g, "malloc Fail", 0);
+	idx = -1;
+	while (++idx < g->doors.doors_count)
 	{
 		file_name = ft_itoa(idx + 1);
 		if (!file_name)
-		{
-			(free_loaded_textures(g, 4, idx), printf("Error\n%s\n", \
-			mlx_strerror(mlx_errno)), exit_game());
-		}
+			free_loaded_doors(g, "malloc Fail", idx);
 		file_name = ft_strjoin_and_free(file_name, ".png");
 		if (!file_name)
-		{
-			(free_loaded_textures(g, 4, idx), printf("Error\n%s\n", \
-			mlx_strerror(mlx_errno)), exit_game());
-		}
+			free_loaded_doors(g, "malloc Fail", idx);
 		file_name = ft_strjoin("./textures/doors/", file_name);
 		if (!file_name)
-		{
-			(free_loaded_textures(g, 4, idx), printf("Error\n%s\n", \
-			mlx_strerror(mlx_errno)), exit_game());
-		}
+			free_loaded_doors(g, "malloc Fail", idx);
 		g->doors.assets[idx] = mlx_load_png(file_name);
 		if (!g->doors.assets[idx])
-		{
-			(free_loaded_textures(g, 4, idx), printf("Error\n%s\n", \
-			mlx_strerror(mlx_errno)), exit_game());
-		}
+			free_loaded_doors(g, mlx_strerror(mlx_errno), idx);
 		free(file_name);
 		file_name = NULL;
-		idx++;
 	}
 }
 
@@ -92,11 +78,6 @@ static bool	texture_identifier(char *id)
 		|| !ft_strcmp(id, "WE") || !ft_strcmp(id, "EA"));
 }
 
-static bool	color_identifier(char *id)
-{
-	return (!ft_strcmp(id, "F") || !ft_strcmp(id, "C"));
-}
-
 bool	is_config_line(const char *line)
 {
 	char	**splitted;
@@ -107,7 +88,8 @@ bool	is_config_line(const char *line)
 	if (!*splitted)
 		return (free_split(splitted), false);
 	if ((texture_identifier(splitted[0])
-			|| color_identifier(splitted[0]))
+			|| (!ft_strcmp(splitted[0], "F")
+			|| !ft_strcmp(splitted[0], "C")))
 		&& (splitted[1] && ft_strlen(splitted[1]) > 0))
 	{
 		free_split(splitted);
@@ -126,7 +108,7 @@ bool	parse_config_line(char *line, t_game *data)
 		return (free_split(splitted), false);
 	if (texture_identifier(splitted[0]))
 		return (give_path(splitted, data));
-	else if (color_identifier(splitted[0]))
+	else if (!ft_strcmp(splitted[0], "F") || !ft_strcmp(splitted[0], "C"))
 	{
 		if (!ft_strcmp(splitted[0], "F") && !is_color_set(data->floor))
 			return (parse_color(splitted, &data->floor));

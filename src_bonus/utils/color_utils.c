@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   color_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 10:07:23 by yslami            #+#    #+#             */
-/*   Updated: 2025/06/03 01:24:37 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/09 23:37:46 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,10 @@ uint32_t	get_col(t_game *data, int texx, int texy)
 	t_color			color;
 	mlx_texture_t	*tex;
 
-	if (data->text_info.side != DOOR)
-		tex = data->texs[data->text_info.side].tex;
+	if (data->text_info.side == DOOR)
+		tex = data->doors.assets[data->doors.c_frame];
 	else
-		tex = data->doors.assets[data->doors.current_frame];
+		tex = data->texs[data->text_info.side].tex;
 	index = (texy * tex->width + texx) * tex->bytes_per_pixel;
 	color.r = tex->pixels[index + 0];
 	color.g = tex->pixels[index + 1];

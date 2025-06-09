@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/01 16:55:50 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/09 17:10:03 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ bool	is_map_closed(t_map *map)
 		while (++x < map->width)
 		{
 			c = map->map[y][x];
-			if (c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W')
+			if (c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W' || c == '2')
 			{
 				if (y == 0 || y == map->height - 1
 					|| x == 0 || x == map->width - 1)

@@ -6,7 +6,7 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 10:24:59 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/10 00:18:47 by root             ###   ########.fr       */
+/*   Updated: 2025/06/10 19:31:31 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,10 @@
 # include <math.h>
 # include "MLX42.h"
 
-# define WIDTH 1000
-# define HEIGHT 600
+# define WIDTH 500
+# define HEIGHT 300
 
-# define MOVESPEED 0.1
+# define MOVESPEED 0.05
 # define ROTSPEED 0.05
 
 #define MAX_DIST 10.0
@@ -211,7 +211,7 @@ bool		validate_file_ext(char *filename);
 uint32_t	get_rgba(t_color color);
 void		inherit_from_map(t_game *data);
 t_game		*cub_parse(int ac, char **av);
-bool		give_path(char **arr, t_game *game);
+bool		give_path(char **arr, char *line, t_game *game);
 int			get_dir(char *line);
 
 // clean

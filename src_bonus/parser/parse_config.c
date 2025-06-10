@@ -6,7 +6,7 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/09 16:55:06 by root             ###   ########.fr       */
+/*   Updated: 2025/06/10 19:32:45 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,7 @@ bool	parse_config_line(char *line, t_game *data)
 	if (!splitted || !*splitted)
 		return (free_split(splitted), false);
 	if (texture_identifier(splitted[0]))
-		return (give_path(splitted, data));
+		return (give_path(splitted, line, data));
 	else if (!ft_strcmp(splitted[0], "F") || !ft_strcmp(splitted[0], "C"))
 	{
 		if (!ft_strcmp(splitted[0], "F") && !is_color_set(data->floor))

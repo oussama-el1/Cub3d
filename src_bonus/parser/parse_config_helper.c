@@ -3,27 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   parse_config_helper.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:05:39 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/31 10:25:42 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/06/10 19:32:18 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bonus_cub3d.h"
 
-bool	give_path(char **arr, t_game *game)
+bool	give_path(char **arr, char *line, t_game *game)
 {
-	int	dir;
+	char	*path;
+	int		dir;
 
-	if (ft_size(arr) != 2)
+	path = ft_strchr(line, ' ');
+	if (!path  || !*path || !*(path + 1))
 	{
 		free_split(arr);
 		printf("Error\nInvalid texture format\n");
 		return (false);
 	}
 	dir = get_dir(arr[0]);
-	game->texs[dir].path = ft_strdup(arr[1]);
+	game->texs[dir].path = ft_strtrim(path + 1, " ");
 	if (!game->texs[get_dir(arr[0])].path)
 	{
 		free_split(arr);
@@ -34,7 +36,7 @@ bool	give_path(char **arr, t_game *game)
 	return (true);
 }
 
-static char	*join_color_tokens(char **tokens)
+static char	*join_tokens(char **tokens)
 {
 	char	*joined;
 
@@ -109,7 +111,7 @@ bool	parse_color(char **splitted, t_color *color)
 	if (ft_size(splitted) < 2)
 		return (printf("Error\nInvalid RGB format\n"), false);
 	if (ft_size(splitted) > 2)
-		rgb_str = join_color_tokens(&splitted[1]);
+		rgb_str = join_tokens(&splitted[1]);
 	else
 		rgb_str = ft_strdup(splitted[1]);
 	if (!rgb_str)

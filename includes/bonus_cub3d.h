@@ -6,7 +6,7 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 10:24:59 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/10 19:31:31 by root             ###   ########.fr       */
+/*   Updated: 2025/06/11 19:38:25 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,6 @@ typedef struct s_door
 	mlx_texture_t	**assets;
 	t_status		status;
 	double			last_update_time;
-	double			open_percent;
 	int				doors_count;
 	int				c_frame;
 }	t_door;
@@ -135,6 +134,7 @@ typedef struct s_dda
 	int			door_y;
 	int			door_found;
 	double		door_dist;
+	int			door_side;
 	int			side;
 	int			draw_start;
 	int			draw_end;

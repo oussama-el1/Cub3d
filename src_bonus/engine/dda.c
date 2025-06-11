@@ -6,7 +6,7 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 13:06:39 by yslami            #+#    #+#             */
-/*   Updated: 2025/06/10 00:34:11 by root             ###   ########.fr       */
+/*   Updated: 2025/06/11 19:28:13 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,8 @@ static void	check_tile(t_game *data)
 		data->dda.door_hit = 2;
 		data->dda.door_x = data->dda.map_x;
 		data->dda.door_y = data->dda.map_y;
-		if (data->dda.side == X)
+		data->dda.door_side = data->dda.side;
+		if (data->dda.door_side == X)
 			data->dda.door_dist = data->dda.side_dist.x
 				- data->dda.delta_dist.x;
 		else

@@ -6,7 +6,7 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/06/10 19:32:45 by root             ###   ########.fr       */
+/*   Updated: 2025/06/11 19:38:37 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void	load_textures(t_game *g)
 	if (g->text_info.door)
 		load_doors_assets(g);
 	else
-		g->doors = (t_door){NULL, 0, CLOSED, 0, 0, 0};
+		g->doors = (t_door){NULL, 0, CLOSED, 0, 0};
 	g->text_info.alloc |= ALLOC_TEXTURES;
 }
 

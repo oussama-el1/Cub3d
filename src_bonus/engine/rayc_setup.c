@@ -6,7 +6,7 @@
 /*   By: root <root@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/27 18:37:45 by yslami            #+#    #+#             */
-/*   Updated: 2025/06/10 00:18:07 by root             ###   ########.fr       */
+/*   Updated: 2025/06/11 19:31:21 by root             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,13 @@ void	draw_text(t_game *data, int x)
 
 static void	draw_text0(t_game *data, int door_flag)
 {
-	if (data->dda.side == X)
+	int	side;
+
+	if (door_flag)
+		side = data->dda.door_side;
+	else
+		side = data->dda.side;
+	if (side == X)
 		data->text_info.wall_hit_x = data->pl.pos.y + data->dda.perp_wall_dist \
 			* data->dda.rcst.ray.y;
 	else
@@ -66,10 +72,10 @@ static void	draw_text0(t_game *data, int door_flag)
 	}
 	data->text_info.text_offset = floor(data->text_info.wall_hit_x * \
 		data->text_info.tex_w);
-	if (data->dda.side == X && data->dda.rcst.ray.x > 0)
+	if (side == X && data->dda.rcst.ray.x > 0)
 		data->text_info.text_offset = (double)data->text_info.tex_w - \
 			data->text_info.text_offset - 1;
-	if (data->dda.side == Y && data->dda.rcst.ray.y < 0)
+	if (side == Y && data->dda.rcst.ray.y < 0)
 		data->text_info.text_offset = (double)data->text_info.tex_w - \
 			data->text_info.text_offset - 1;
 }

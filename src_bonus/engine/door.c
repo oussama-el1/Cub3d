@@ -32,8 +32,6 @@ static void	opening_handler(t_game *g, double time)
 	if (time - g->doors.last_update_time >= 0.1)
 	{
 		g->doors.c_frame++;
-		g->doors.open_percent = 100 - ((g->doors.c_frame
-					/ g->doors.doors_count) * 100);
 		g->doors.last_update_time = time;
 		if (g->doors.c_frame >= g->doors.doors_count)
 		{
@@ -48,11 +46,7 @@ static void	closing_handler(t_game *g, double time)
 	if (time - g->doors.last_update_time >= 0.1)
 	{
 		if (g->doors.c_frame > 0)
-		{
 			g->doors.c_frame--;
-			g->doors.open_percent = 100 - ((g->doors.c_frame
-					/ g->doors.doors_count) * 100);
-		}
 		g->doors.last_update_time = time;
 		if (g->doors.c_frame == 0)
 			g->doors.status = CLOSED;

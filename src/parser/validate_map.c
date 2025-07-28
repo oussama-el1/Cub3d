@@ -6,52 +6,44 @@
 /*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:19:11 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/22 23:05:13 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/07/28 09:16:30 by oel-hadr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-bool	validate_map(t_map *map);
-bool	is_map_char(char c);
-bool	is_map_closed(t_map *map);
-bool	find_player(t_map *map);
-
-bool	is_map_char(char c)
+static void	set_player_dir(t_player *p, char dir)
 {
-	return (c == '0' || c == '1' || c == 'N'
-		|| c == 'S' || c == 'E' || c == 'W' || c == ' ');
+	if (dir == 'N')
+		*p = (t_player){{p->pos.x, p->pos.y}, {-1, 0}, {0, 0.66}};
+	else if (dir == 'S')
+		*p = (t_player){{p->pos.x, p->pos.y}, {1, 0}, {0, -0.66}};
+	else if (dir == 'E')
+		*p = (t_player){{p->pos.x, p->pos.y}, {0, 1}, {0.66, 0}};
+	else if (dir == 'W')
+		*p = (t_player){{p->pos.x, p->pos.y}, {0, -1}, {-0.66, 0}};
 }
 
-static bool	find_player_helper(t_map *map, int i, int j, int *found)
+static void	find_player_helper(t_map *map, int i, int j, int *found)
 {
-	if (!is_map_char(map->map[i][j]))
+	char	c;
+
+	c = map->map[i][j];
+	if (!is_map_char(c))
 	{
-		printf("Error\nInvalid character in map: %c\n", map->map[i][j]);
-		return (false);
+		printf("Error\nInvalid character in map: %c\n", c);
+		exit_game();
 	}
-	else if (map->map[i][j] == 'N' || map->map[i][j] == 'S'
-		|| map->map[i][j] == 'E' || map->map[i][j] == 'W')
+	if (is_dir(c))
 	{
 		(*found)++;
-		map->player.x = j * TILE;
-		map->player.y = i * TILE;
-		map->player.dir = map->map[i][j];
-		if (map->player.dir == 'N')
-			map->player.a = 3 * PI / 2;
-		else if (map->player.dir == 'S')
-			map->player.a = PI / 2;
-		else if (map->player.dir == 'E')
-			map->player.a = 0;
-		else if (map->player.dir == 'W')
-			map->player.a = PI;
-		map->player.dx = cos(map->player.a) * 5;
-		map->player.dx = sin(map->player.a) * 5;
+		map->player.pos.x = i + 0.25;
+		map->player.pos.y = j + 0.25;
+		set_player_dir(&map->player, c);
 	}
-	return (true);
 }
 
-bool	find_player(t_map *map)
+void	find_player(t_map *map)
 {
 	int	found;
 	int	i;
@@ -64,8 +56,7 @@ bool	find_player(t_map *map)
 		j = 0;
 		while (j < map->width)
 		{
-			if (!find_player_helper(map, i, j, &found))
-				return (false);
+			find_player_helper(map, i, j, &found);
 			j++;
 		}
 		i++;
@@ -73,9 +64,8 @@ bool	find_player(t_map *map)
 	if (found > 1 || found == 0)
 	{
 		printf("Error\nMap must contain exactly one player\n");
-		return (false);
+		exit_game();
 	}
-	return (true);
 }
 
 bool	is_map_closed(t_map *map)
@@ -107,14 +97,12 @@ bool	is_map_closed(t_map *map)
 	return (true);
 }
 
-bool	validate_map(t_map *map)
+void	validate_map(t_map *map)
 {
-	if (!find_player(map))
-		return (false);
+	find_player(map);
 	if (!is_map_closed(map))
 	{
 		printf("Error\nMap is not surrounded by walls\n");
-		return (false);
+		exit_game();
 	}
-	return (true);
 }

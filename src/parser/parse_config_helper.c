@@ -3,31 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   parse_config_helper.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:05:39 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/04/24 17:06:19 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 17:56:22 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-bool	parse_texture(char **splitted, char **texture_path)
+bool	give_path(char **arr, t_game *game)
 {
-	if (ft_size(splitted) != 2)
+	int	dir;
+
+	if (ft_size(arr) != 2)
 	{
-		free_split(splitted);
+		free_split(arr);
 		printf("Error\nInvalid texture format\n");
 		return (false);
 	}
-	*texture_path = ft_strdup(splitted[1]);
-	if (!*texture_path)
+	dir = get_dir(arr[0]);
+	game->texs[dir].path = ft_strdup(arr[1]);
+	if (!game->texs[get_dir(arr[0])].path)
 	{
-		free_split(splitted);
+		free_split(arr);
 		printf("Error\nFailed to allocate memory for texture path\n");
 		return (false);
 	}
-	free_split(splitted);
+	free_split(arr);
 	return (true);
 }
 
@@ -70,9 +73,9 @@ static bool	validate_rgb_values(char **rgb, t_color *color)
 		printf("Error\nRGB values must be between 0 and 255\n");
 		return (false);
 	}
-	color->r = r;
-	color->g = g;
-	color->b = b;
+	color->r = (uint8_t)r;
+	color->g = (uint8_t)g;
+	color->b = (uint8_t)b;
 	return (true);
 }
 

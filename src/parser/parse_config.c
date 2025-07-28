@@ -3,31 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   parse_config.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oel-hadr <oel-hadr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yslami <yslami@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 17:08:14 by oel-hadr          #+#    #+#             */
-/*   Updated: 2025/05/18 11:27:10 by oel-hadr         ###   ########.fr       */
+/*   Updated: 2025/05/29 16:28:15 by yslami           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "cub3d.h"
 
-bool	parse_config_line(char *line, t_config *config);
-bool	is_config_line(const char *line);
-
-bool	load_textures(t_game *game)
+void	load_textures(t_game *g)
 {
-	game->config.n_texture_ptr = mlx_load_png(game->config.n_texture);
-	game->config.s_texture_ptr = mlx_load_png(game->config.s_texture);
-	game->config.e_texture_ptr = mlx_load_png(game->config.e_texture);
-	game->config.w_texture_ptr = mlx_load_png(game->config.w_texture);
-	if (!game->config.n_texture_ptr || !game->config.s_texture_ptr
-		|| !game->config.e_texture_ptr || !game->config.w_texture_ptr)
-	{
-		printf("Error\n%s\n", mlx_strerror(mlx_errno));
-		return (0);
-	}
-	return (1);
+	g->texs[NO].tex = mlx_load_png(g->texs[NO].path);
+	if (!g->texs[NO].tex)
+		(printf("Error\n%s\n", mlx_strerror(mlx_errno)), exit_game());
+	g->texs[SO].tex = mlx_load_png(g->texs[SO].path);
+	if (!g->texs[SO].tex)
+		(free_loaded_textures(g, 1), printf("Error\n%s\n", \
+			mlx_strerror(mlx_errno)), exit_game());
+	g->texs[WE].tex = mlx_load_png(g->texs[WE].path);
+	if (!g->texs[WE].tex)
+		(free_loaded_textures(g, 2), printf("Error\n%s\n", \
+			mlx_strerror(mlx_errno)), exit_game());
+	g->texs[EA].tex = mlx_load_png(g->texs[EA].path);
+	if (!g->texs[EA].tex)
+		(free_loaded_textures(g, 3), printf("Error\n%s\n", \
+			mlx_strerror(mlx_errno)), exit_game());
+	g->text_info.alloc |= ALLOC_TEXTURES;
 }
 
 static bool	texture_identifier(char *id)
@@ -61,7 +63,7 @@ bool	is_config_line(const char *line)
 	return (false);
 }
 
-bool	parse_config_line(char *line, t_config *config)
+bool	parse_config_line(char *line, t_game *data)
 {
 	char	**splitted;
 
@@ -69,22 +71,13 @@ bool	parse_config_line(char *line, t_config *config)
 	if (!splitted || !*splitted)
 		return (free_split(splitted), false);
 	if (texture_identifier(splitted[0]))
-	{
-		if (!ft_strcmp(splitted[0], "NO") && !config->n_texture)
-			return (parse_texture(splitted, &config->n_texture));
-		else if (!ft_strcmp(splitted[0], "SO") && !config->s_texture)
-			return (parse_texture(splitted, &config->s_texture));
-		else if (!ft_strcmp(splitted[0], "EA") && !config->e_texture)
-			return (parse_texture(splitted, &config->e_texture));
-		else if (!ft_strcmp(splitted[0], "WE") && !config->w_texture)
-			return (parse_texture(splitted, &config->w_texture));
-	}
+		return (give_path(splitted, data));
 	else if (color_identifier(splitted[0]))
 	{
-		if (!ft_strcmp(splitted[0], "F") && config->floor_color.r == -1)
-			return (parse_color(splitted, &config->floor_color));
-		else if (!ft_strcmp(splitted[0], "C") && config->ceiling_color.r == -1)
-			return (parse_color(splitted, &config->ceiling_color));
+		if (!ft_strcmp(splitted[0], "F") && !is_color_set(data->floor))
+			return (parse_color(splitted, &data->floor));
+		else if (!ft_strcmp(splitted[0], "C") && !is_color_set(data->ceiling))
+			return (parse_color(splitted, &data->ceiling));
 	}
 	printf("Error\nDuplicate config identifier: %s\n", splitted[0]);
 	return (free_split(splitted), false);

@@ -107,14 +107,14 @@ t_game	*cub_parse(int ac, char **av)
 
 	if (ac != 2)
 	{
-		printf("Error\nInvalid number of");
-		(printf("arguments\nUsage: ./cub3D ./map.cub\n"), exit(EXIT_SUCCESS));
+		printf("Error\nInvalid number of ");
+		(printf("arguments\nUsage: ./cub3D ./map.cub\n"), exit(EXIT_FAILURE));
 	}
 	if (!validate_file_ext(av[1]))
-		(printf("Error\nInvalid file extention\n"), exit(EXIT_SUCCESS));
+		(printf("Error\nInvalid file extension\n"), exit(EXIT_FAILURE));
 	fd = open(av[1], O_RDONLY);
 	if (fd < 0)
-		(printf("Error\n%s\n", strerror(errno)), exit(EXIT_SUCCESS));
+		(printf("Error\n%s\n", strerror(errno)), exit(EXIT_FAILURE));
 	game = init_game();
 	parse_config_section(game, fd);
 	parse_map_section(game, fd);

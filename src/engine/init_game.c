@@ -32,7 +32,7 @@ t_game	*init_game(void)
 
 void	init_mlx(t_game *game)
 {
-	game->mlx.mlx_ptr = mlx_init(WIDTH, HEIGHT, "roblox", false);
+	game->mlx.mlx_ptr = mlx_init(WIDTH, HEIGHT, "cub3D", false);
 	if (!game->mlx.mlx_ptr)
 	{
 		printf("Error\n%s\n", mlx_strerror(mlx_errno));

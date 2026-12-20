@@ -157,6 +157,7 @@ typedef struct s_game
 	t_color			floor;
 	t_color			ceiling;
 	t_info_text		text_info;
+	bool			running;
 }	t_game;
 
 // cub_parsing

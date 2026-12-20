@@ -12,11 +12,6 @@
 
 #include "bonus_cub3d.h"
 
-void	f(void)
-{
-	system("leaks cub3d_bonus");
-}
-
 static void	init_hooks(t_game *game)
 {
 	mlx_set_cursor_mode(game->mlx.mlx_ptr, MLX_MOUSE_HIDDEN);
@@ -28,12 +23,12 @@ int	main(int ac, char **av)
 {
 	t_game	*game;
 
-	atexit(f);
 	game = cub_parse(ac, av);
 	init_mlx(game);
 	raycast(game);
 	load_gun_frames(game);
 	init_hooks(game);
+	game->running = true;
 	mlx_loop(game->mlx.mlx_ptr);
 	return (0);
 }

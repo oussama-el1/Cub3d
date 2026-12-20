@@ -208,6 +208,7 @@ typedef struct s_game
 	t_color			ceiling;
 	t_door			doors;
 	t_info_text		text_info;
+	bool			running;
 	t_gun			gun;
 	int				config_count;
 	int				door_key_down;

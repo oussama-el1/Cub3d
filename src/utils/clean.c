@@ -18,10 +18,14 @@ static void	free_maps(t_game *game);
 void	exit_game(void)
 {
 	t_game	*game;
+	int		status;
 
 	game = game_instance_manager(NULL);
 	if (!game)
 		exit(EXIT_FAILURE);
+	status = EXIT_FAILURE;
+	if (game->running)
+		status = EXIT_SUCCESS;
 	free_maps(game);
 	free_textures_and_paths(game);
 	if (game->text_info.alloc & ALLOC_IMAGE)
@@ -29,7 +33,7 @@ void	exit_game(void)
 	if (game->text_info.alloc & ALLOC_WINDOW)
 		mlx_terminate(game->mlx.mlx_ptr);
 	free(game);
-	exit(EXIT_SUCCESS);
+	exit(status);
 }
 
 static void	free_textures_and_paths(t_game *game)

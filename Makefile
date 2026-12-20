@@ -74,7 +74,9 @@ UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
 	MLX42_FLAGS = -framework Cocoa -framework OpenGL -framework IOKit -framework CoreVideo /mnt/homes/${USER}/.brew/opt/glfw/lib/libglfw3.a
 else
-	MLX42_FLAGS = -ldl $(MLX42_DIR)/build/_deps/glfw-build/src/libglfw3.a -pthread -lm -lX11
+	GLFW_LIB = $(MLX42_DIR)/build/_deps/glfw-build/src/libglfw3.a
+	# MLX42 downloads GLFW unless it is installed; link whichever exists
+	MLX42_FLAGS = -ldl `test -f $(GLFW_LIB) && echo $(GLFW_LIB) || echo -lglfw` -pthread -lm -lX11
 endif
 
 all: $(NAME)

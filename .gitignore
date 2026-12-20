@@ -1,2 +1,10 @@
 *.pdf
 *.txt
+!CMakeLists.txt
+.MLX42/build/
+objs/
+objs_bonus/
+*.o
+cub3d
+cub3d_bonus
+lib/libft.a
